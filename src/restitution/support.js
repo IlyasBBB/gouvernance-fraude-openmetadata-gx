@@ -59,13 +59,13 @@ const chiffre = (s, x, y, w, valeur, sous, libelle, couleur = C.petrole) => {
   t(s, "Note au Comité exécutif sur la phase 0 du projet de détection de la fraude aux paiements : catalogue OpenMetadata, contrôles Great Expectations, pseudonymisation.", { x: 0.6, y: 3.9, w: 10, h: 1, fontSize: 18, color: C.surNuit });
   t(s, "Ilyas Ben Alla · École Centrale Casablanca, option S2D · 21/12/2026", { x: 0.6, y: 5.2, w: 10, h: 0.4, fontSize: 14, color: C.surNuit });
   t(s, "Données fictives générées pour l’exercice : 10 180 transactions", { ...piedOpts, w: 10, color: C.surNuit });
-  s.addNotes("Bonjour. Nous présentons la phase 0 du projet de détection de fraude : rendre les données fiables et protégées avant tout modèle. Nous commençons par la demande, puis nous montrons comment on y arrive.");
+  s.addNotes("Bonjour. Je présente la phase 0 du projet de détection de fraude : rendre les données fiables et protégées avant tout modèle. Je commence par ce que je vous demande, puis je montre comment on y arrive.");
 }
 
 // 2. La demande
 {
   const s = page("Nous demandons un GO pour la phase 1 : les quatre critères de passage sont remplis", "Critères de la feuille de route, phase 0 (cours p. 31 et 33)",
-    "Sur les données telles qu’elles arrivent, le score est de 97,83 % : juste sous le seuil, avec 200 lignes en doublon. Après correction, les quatre critères sont remplis. Nous demandons un GO, avec une condition : la monétique corrige à la source les 360 lignes qu’on a dû écarter.");
+    "Sur les données telles qu’elles arrivent, le score est de 97,83 % : juste sous le seuil, avec 200 lignes en doublon. Après correction, les quatre critères sont remplis. Je demande un GO, avec une condition : la monétique corrige à la source les 360 lignes qu’on a dû écarter.");
   filet(s, 0.6, 1.9, 12.13);
   const c = [[pct(ap.score_global, 0), `${pct(av.score_global)} sur les données reçues`, "Score qualité pondéré des 8 règles. Seuil : 98 %."],
     [pct(ap.completude_champs_cles, 0), `${pct(av.completude_champs_cles)} sur les données reçues`, "Complétude des 20 champs clés. Seuil : 98 %."],
@@ -104,7 +104,7 @@ const chiffre = (s, x, y, w, valeur, sous, libelle, couleur = C.petrole) => {
 // 5. Catalogue
 {
   const s = page("On sait d’où vient chaque donnée et qui en répond", "OpenMetadata 2.1.2, service banque_fraude_pg",
-    "Le lineage montre le chemin d’une transaction, du fichier reçu jusqu’à la vue du prestataire. Chaque table a un propriétaire ; dans ce projet, tous les rôles sont tenus par Ilyas Ben Alla.");
+    "Le lineage montre le chemin d’une transaction, du fichier reçu jusqu’à la vue du prestataire. Chaque table a un propriétaire : dans ce projet, je tiens tous les rôles.");
   s.addImage({ path: CAPT("08_lineage_depot_vers_prestataire.png"), x: 0.6, y: 1.65, w: 7.9, h: 4.44,
     altText: "Lineage dans OpenMetadata, du fichier reçu jusqu’à la vue pseudonymisée du prestataire" });
   filet(s, 8.9, 1.7, 3.83);
@@ -199,7 +199,7 @@ const chiffre = (s, x, y, w, valeur, sous, libelle, couleur = C.petrole) => {
   t(s, "GO pour un pilote cartes de 6 mois sur les transactions corrigées", { x: 0.6, y: 1.8, w: 11.5, h: 2, fontFace: TITRE, fontSize: 44, bold: true, color: C.papier });
   t(s, `Score qualité ${pct(ap.score_global, 0)} contre 98 % exigés, 24 mois de fraudes étiquetées, aucun doublon. Condition : les ${imp.lignes_inexploitables} lignes en quarantaine corrigées à la source avant la fin du pilote.`, { x: 0.6, y: 4.0, w: 11, h: 1.2, fontSize: 20, color: C.surNuit });
   t(s, "Décision demandée au Comité exécutif", { ...piedOpts, w: 10, color: C.surNuit });
-  s.addNotes("Nous demandons donc un GO pour le pilote cartes, avec cette condition. Les réponses préparées aux questions de chacun sont en annexe.");
+  s.addNotes("Je vous demande donc un GO pour le pilote cartes, avec cette condition. Les réponses préparées aux questions de chacun sont en annexe.");
 }
 
 // 13. Annexe
