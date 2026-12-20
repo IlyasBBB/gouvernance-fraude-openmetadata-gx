@@ -32,8 +32,8 @@ CAPTURES = [
     (8, "lineage_depot_vers_prestataire", f"/table/{PRESTA}/lineage", "v_transactions_pseudonymisees"),
     (9, "vue_prestataire_pseudonymisee", f"/table/{PRESTA}/schema", "cin_pseudo"),
     (10, "profilage_completude", f"/table/{BASE}.depot.transactions_brutes/profiler/column-profile", "montant"),
-    (11, "data_quality_resultats_gx", f"/table/{BRUT}/profiler/data-quality", "expect_column_values"),
-    (12, "data_quality_apres_correction", f"/table/{CTRL}/profiler/data-quality", "expect_column_values"),
+    (11, "data_quality_resultats_gx", f"/table/{BRUT}/profiler/data-quality", "R1 · Montant"),
+    (12, "data_quality_apres_correction", f"/table/{CTRL}/profiler/data-quality", "R1 · Montant"),
 ]
 
 

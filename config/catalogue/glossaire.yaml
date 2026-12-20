@@ -56,7 +56,7 @@ termes:
       périmètre (carte, virement instantané, mobile). Elle est identifiée par son id_transaction, unique.
     synonymes: [opération]
     statut: Approved
-    colonnes: [id_transaction, type_operation, statut_transaction, horodatage_transaction, date_chargement]
+    colonnes: [id_transaction, type_operation, statut_transaction, horodatage_transaction, horodatage_parse, date_chargement]
     lies: [Canal_de_paiement]
 
   - id: GL-05
@@ -67,7 +67,7 @@ termes:
       opération distincte, jamais un montant négatif.
     abreviation: MNT
     statut: Approved
-    colonnes: [montant, devise]
+    colonnes: [montant, montant_num, devise]
 
   - id: GL-06
     nom: Canal_de_paiement
@@ -190,3 +190,14 @@ termes:
       payé est l'un des signaux de fraude les plus utilisés par le moteur de règles.
     statut: Approved
     colonnes: [ville_transaction, pays_transaction]
+
+  - id: GL-18
+    nom: Score_qualite
+    nom_affiche: Score qualité
+    definition: >
+      Part pondérée des lignes conformes aux 8 règles socle, une règle critique pesant 3 et une majeure 2.
+      Le passage en phase 1 exige au moins 98 %. Chaque exécution des contrôles est gardée avec la règle, sa
+      dimension, le nombre de lignes contrôlées et en défaut.
+    statut: Approved
+    colonnes: [id_execution, date_execution, perimetre, id_regle, dimension, criticite, lignes_controlees, lignes_non_conformes, taux_conformite]
+    lies: [Champ_critique, Quarantaine_qualite]

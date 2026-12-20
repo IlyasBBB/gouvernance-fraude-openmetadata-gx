@@ -29,6 +29,7 @@ bash scripts/ingerer.sh profiler
 
 echo "4. Contrôles qualité, score et publication"
 (cd notebooks && "../$PY" -m jupyter nbconvert --to notebook --execute --inplace controle_qualite_gx.ipynb)
+"$PY" src/qualite/nommer_cas_de_test.py
 
 echo "5. Livrables"
 "$PY" src/restitution/rapport.py

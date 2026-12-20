@@ -2,7 +2,7 @@
 
 Export du catalogue OpenMetadata (service `banque_fraude_pg`) du 20/12/2026, produit par `src/catalogue/exporter_dictionnaire.py`. Pour le modifier, changer `config/catalogue/*.yaml`, pousser avec `src/catalogue/pousser_catalogue.py`, puis relancer l'export.
 
-13 tables et vues, 168 colonnes.
+13 tables et vues, 168 colonnes. Couverture du glossaire : 168 colonnes sur 168 rattachées à au moins un terme, soit 100,0 %.
 
 ## depot.alertes_brutes
 
@@ -99,8 +99,8 @@ Type : View. Propriétaire : Ilyas Ben Alla. Classification : Confidentialite.Se
 | score_moteur_regles | TEXT | Score de risque du moteur de règles actuel, de 0 à 100. Alerte à partir de 70. | Qualite.ChampCritique | Score de risque |
 | alerte_generee | TEXT | Le moteur de règles a-t-il levé une alerte (O/N dans le dépôt, booléen après correction). | Qualite.ChampCritique | Alerte |
 | date_chargement | TEXT | Date d'extraction du fichier source. | Qualite.ChampCritique | Transaction |
-| montant_num | NUMERIC | Montant converti en nombre, NULL si le texte d'origine n'est pas lisible. |  |  |
-| horodatage_parse | TIMESTAMP | Date convertie, NULL si le texte d'origine n'est pas au format attendu. |  |  |
+| montant_num | NUMERIC | Montant converti en nombre, NULL si le texte d'origine n'est pas lisible. |  | Montant de l'opération |
+| horodatage_parse | TIMESTAMP | Date convertie, NULL si le texte d'origine n'est pas au format attendu. |  | Transaction |
 
 ## referentiel.clients
 
@@ -194,8 +194,8 @@ Type : View. Propriétaire : Ilyas Ben Alla. Classification : Confidentialite.Se
 | score_moteur_regles | TEXT | Score de risque du moteur de règles actuel, de 0 à 100. Alerte à partir de 70. | Qualite.ChampCritique | Score de risque |
 | alerte_generee | TEXT | Le moteur de règles a-t-il levé une alerte (O/N dans le dépôt, booléen après correction). | Qualite.ChampCritique | Alerte |
 | date_chargement | TEXT | Date d'extraction du fichier source. | Qualite.ChampCritique | Transaction |
-| montant_num | NUMERIC | Montant converti en nombre, NULL si le texte d'origine n'est pas lisible. |  |  |
-| horodatage_parse | TIMESTAMP | Date convertie, NULL si le texte d'origine n'est pas au format attendu. |  |  |
+| montant_num | NUMERIC | Montant converti en nombre, NULL si le texte d'origine n'est pas lisible. |  | Montant de l'opération |
+| horodatage_parse | TIMESTAMP | Date convertie, NULL si le texte d'origine n'est pas au format attendu. |  | Transaction |
 
 ## fraude.alertes
 
@@ -250,15 +250,15 @@ Type : Regular. Propriétaire : Ilyas Ben Alla. Classification : aucune.
 
 | Colonne | Type | Description | Tags | Terme du glossaire |
 |---|---|---|---|---|
-| id_execution | TEXT | Identifiant d'une exécution des contrôles qualité. |  |  |
-| date_execution | TIMESTAMP | Date et heure de l'exécution des contrôles. |  |  |
-| perimetre | TEXT | Données contrôlées (brutes ou corrigées). |  |  |
-| id_regle | TEXT | Identifiant de la règle qualité (R1 à R8, C1 à C8). |  |  |
-| dimension | TEXT | Dimension qualité du cours (complétude, validité, unicité, exactitude, cohérence, fraîcheur). |  |  |
-| criticite | TEXT | Criticité de la règle (critique, majeure, mineure), qui fixe son poids dans le score. |  |  |
-| lignes_controlees | INT | Nombre de lignes contrôlées par la règle. |  |  |
-| lignes_non_conformes | INT | Nombre de lignes qui ne respectent pas la règle. |  |  |
-| taux_conformite | NUMERIC | Part des lignes conformes, en pourcentage. |  |  |
+| id_execution | TEXT | Identifiant d'une exécution des contrôles qualité. |  | Score qualité |
+| date_execution | TIMESTAMP | Date et heure de l'exécution des contrôles. |  | Score qualité |
+| perimetre | TEXT | Données contrôlées (brutes ou corrigées). |  | Score qualité |
+| id_regle | TEXT | Identifiant de la règle qualité (R1 à R8, C1 à C8). |  | Score qualité |
+| dimension | TEXT | Dimension qualité du cours (complétude, validité, unicité, exactitude, cohérence, fraîcheur). |  | Score qualité |
+| criticite | TEXT | Criticité de la règle (critique, majeure, mineure), qui fixe son poids dans le score. |  | Score qualité |
+| lignes_controlees | INT | Nombre de lignes contrôlées par la règle. |  | Score qualité |
+| lignes_non_conformes | INT | Nombre de lignes qui ne respectent pas la règle. |  | Score qualité |
+| taux_conformite | NUMERIC | Part des lignes conformes, en pourcentage. |  | Score qualité |
 
 ## prestataire.v_transactions_pseudonymisees
 

@@ -24,6 +24,7 @@ pres.layout = "LAYOUT_WIDE"; // 13,33 x 7,5 pouces
 pres.author = "Ilyas Ben Alla";
 pres.company = "École Centrale Casablanca";
 pres.title = "Note au COMEX : données de transactions, phase 0";
+pres.subject = "Restitution de la phase 0, cas fraude";
 pres.theme = { headFontFace: TITRE, bodyFontFace: CORPS };
 
 const piedOpts = { x: 0.6, y: 6.95, h: 0.3, fontFace: CORPS, fontSize: 11, isTextBox: true, margin: 0 };
@@ -58,13 +59,13 @@ const chiffre = (s, x, y, w, valeur, sous, libelle, couleur = C.petrole) => {
   t(s, "Note au Comité exécutif sur la phase 0 du projet de détection de la fraude aux paiements : catalogue OpenMetadata, contrôles Great Expectations, pseudonymisation.", { x: 0.6, y: 3.9, w: 10, h: 1, fontSize: 18, color: C.surNuit });
   t(s, "Ilyas Ben Alla · École Centrale Casablanca, option S2D · 21/12/2026", { x: 0.6, y: 5.2, w: 10, h: 0.4, fontSize: 14, color: C.surNuit });
   t(s, "Données fictives générées pour l’exercice : 10 180 transactions", { ...piedOpts, w: 10, color: C.surNuit });
-  s.addNotes("Bonjour. Je présente la phase 0 du projet de détection de fraude : préparer des données fiables, documentées et protégées avant tout modèle. Je commence par ce que je vous demande, puis je montre comment on y arrive.");
+  s.addNotes("Bonjour. Nous présentons la phase 0 du projet de détection de fraude : rendre les données fiables et protégées avant tout modèle. Nous commençons par la demande, puis nous montrons comment on y arrive.");
 }
 
 // 2. La demande
 {
   const s = page("Nous demandons un GO pour la phase 1 : les quatre critères de passage sont remplis", "Critères de la feuille de route, phase 0 (cours p. 31 et 33)",
-    "Sur les données telles qu’elles arrivent, le score est de 97,83 % : juste sous le seuil, avec 200 lignes en doublon. Après correction, les quatre critères sont remplis. Je demande un GO, avec une condition : la monétique corrige à la source les 360 lignes qu’on a dû écarter.");
+    "Sur les données telles qu’elles arrivent, le score est de 97,83 % : juste sous le seuil, avec 200 lignes en doublon. Après correction, les quatre critères sont remplis. Nous demandons un GO, avec une condition : la monétique corrige à la source les 360 lignes qu’on a dû écarter.");
   filet(s, 0.6, 1.9, 12.13);
   const c = [[pct(ap.score_global, 0), `${pct(av.score_global)} sur les données reçues`, "Score qualité pondéré des 8 règles. Seuil : 98 %."],
     [pct(ap.completude_champs_cles, 0), `${pct(av.completude_champs_cles)} sur les données reçues`, "Complétude des 20 champs clés. Seuil : 98 %."],
@@ -83,7 +84,7 @@ const chiffre = (s, x, y, w, valeur, sous, libelle, couleur = C.petrole) => {
     ["Valeurs manquantes, formats incohérents", "8 règles Great Expectations", "Notebook exécuté, 16 tests publiés"],
     ["Dictionnaire de données long à obtenir", "Dictionnaire exporté du catalogue", "168 colonnes en libre-service"],
     ["Documentation incomplète et pas à jour", "Descriptions versionnées sous Git", "Réappliquées en une commande"],
-    ["Documentation technique, sans définition métier", "Glossaire métier", "17 termes, 100 % des colonnes métier"],
+    ["Documentation technique, sans définition métier", "Glossaire métier", "18 termes, 168 colonnes sur 168"],
     ["Données à anonymiser pour le prestataire", "Vue pseudonymisée", "6 tests automatiques"]], [4.6, 4.1, 3.43], 1.7, { rowH: 0.62 });
 }
 
@@ -103,7 +104,7 @@ const chiffre = (s, x, y, w, valeur, sous, libelle, couleur = C.petrole) => {
 // 5. Catalogue
 {
   const s = page("On sait d’où vient chaque donnée et qui en répond", "OpenMetadata 2.1.2, service banque_fraude_pg",
-    "Le lineage montre le chemin d’une transaction, du fichier reçu jusqu’à la vue du prestataire. Chaque table a un propriétaire : dans ce projet, je tiens tous les rôles.");
+    "Le lineage montre le chemin d’une transaction, du fichier reçu jusqu’à la vue du prestataire. Chaque table a un propriétaire ; dans ce projet, tous les rôles sont tenus par Ilyas Ben Alla.");
   s.addImage({ path: CAPT("08_lineage_depot_vers_prestataire.png"), x: 0.6, y: 1.65, w: 7.9, h: 4.44,
     altText: "Lineage dans OpenMetadata, du fichier reçu jusqu’à la vue pseudonymisée du prestataire" });
   filet(s, 8.9, 1.7, 3.83);
@@ -115,10 +116,10 @@ const chiffre = (s, x, y, w, valeur, sous, libelle, couleur = C.petrole) => {
 // 6. Glossaire
 {
   const s = page("Monétique, fraude et data parlent maintenant le même vocabulaire", "Structure de terme du cours, p. 66",
-    "Fraude avérée, alerte et faux positif sont les trois termes que le plan des prérequis demande de valider ; ils le sont. Les 65 colonnes métier sont rattachées à un terme ; sur toutes les colonnes, la couverture est de 98,5 %.");
+    "Fraude avérée, alerte et faux positif sont les trois termes que le plan des prérequis demande de valider ; ils le sont. Les 168 colonnes du catalogue sont rattachées à au moins un terme.");
   t(s, "« Fraude avérée : opération que l’équipe fraude a confirmée comme frauduleuse après enquête. Une alerte ne devient une fraude avérée qu’une fois l’enquête close. »", { x: 0.6, y: 1.7, w: 5.2, h: 2.4, fontFace: TITRE, fontSize: 20, italic: true });
   filet(s, 0.6, 4.3, 5.2);
-  chiffre(s, 0.6, 4.45, 5.2, "65 / 65", null, "colonnes métier rattachées à l’un des 17 termes approuvés");
+  chiffre(s, 0.6, 4.45, 5.2, "168 / 168", null, "colonnes rattachées à l’un des 18 termes approuvés");
   s.addImage({ path: CAPT("05_glossaire_terme_fraude_averee.png"), x: 6.2, y: 1.7, w: 6.53, h: 3.67,
     altText: "Fiche du terme Fraude avérée dans le glossaire OpenMetadata" });
 }
@@ -198,7 +199,7 @@ const chiffre = (s, x, y, w, valeur, sous, libelle, couleur = C.petrole) => {
   t(s, "GO pour un pilote cartes de 6 mois sur les transactions corrigées", { x: 0.6, y: 1.8, w: 11.5, h: 2, fontFace: TITRE, fontSize: 44, bold: true, color: C.papier });
   t(s, `Score qualité ${pct(ap.score_global, 0)} contre 98 % exigés, 24 mois de fraudes étiquetées, aucun doublon. Condition : les ${imp.lignes_inexploitables} lignes en quarantaine corrigées à la source avant la fin du pilote.`, { x: 0.6, y: 4.0, w: 11, h: 1.2, fontSize: 20, color: C.surNuit });
   t(s, "Décision demandée au Comité exécutif", { ...piedOpts, w: 10, color: C.surNuit });
-  s.addNotes("Je vous demande donc un GO pour le pilote cartes, avec cette condition. Les réponses préparées aux questions de chacun sont en annexe.");
+  s.addNotes("Nous demandons donc un GO pour le pilote cartes, avec cette condition. Les réponses préparées aux questions de chacun sont en annexe.");
 }
 
 // 13. Annexe
@@ -209,7 +210,7 @@ const chiffre = (s, x, y, w, valeur, sous, libelle, couleur = C.petrole) => {
     ["Directeur financier", "Combien ça coûte ?", "Aucune licence (outils open source) ; le coût, c’est l’hébergement et le temps du Data Steward"],
     ["Risques et conformité", "Quel risque légal ?", "CIN soumis à autorisation CNDP ; le prestataire ne voit que des pseudonymes, hébergés au Maroc"],
     ["DSI", "Est-ce maintenable ?", "Tout est décrit dans des fichiers sous Git et se réapplique en une commande"],
-    ["Directeur métier", "Qu’est-ce que ça change ?", "Un vocabulaire commun de 17 termes et une qualité mesurée à chaque chargement"]], [2.7, 2.7, 6.73], 1.65, { rowH: 0.75 });
+    ["Directeur métier", "Qu’est-ce que ça change ?", "Un vocabulaire commun de 18 termes et une qualité mesurée à chaque chargement"]], [2.7, 2.7, 6.73], 1.65, { rowH: 0.75 });
 }
 
 // Écriture sans les entrées de dossier de l'archive, qui gênent l'ouverture depuis un service en ligne

@@ -43,7 +43,7 @@ Chaque difficulté du retour d'expérience (cours p. 32) est reliée au prérequ
 | Valeurs manquantes, formats incohérents | Mesurer la qualité des champs critiques : complétude ≥ 98 % sur les 20 champs clés | 8 règles socle et 9 complémentaires, remédiation, quarantaine, seconde mesure | Notebook, captures 10 à 12, rapport HTML | Oui : 100 % après correction (99,80 % à la réception) |
 | Délai d'obtention du dictionnaire de données | Publier le dictionnaire dans le catalogue : accessible en libre-service | Descriptions de toutes les tables et colonnes dans OpenMetadata, export automatique | Capture 02, `docs/dictionnaire_donnees.md` | Oui : 168 colonnes sur 168 |
 | Documentation incomplète et pas à jour | Publier le dictionnaire dans le catalogue | Documentation écrite en YAML sous Git et poussée par script, rejouable | `config/catalogue/*.yaml`, `src/catalogue/pousser_catalogue.py` | Oui |
-| Documentation technique, sans définition métier | Écrire le glossaire métier : « fraude avérée », « alerte », « faux positif » validés | Glossaire de 17 termes approuvés, reliés entre eux et rattachés aux colonnes | Captures 04, 05, `config/catalogue/glossaire.yaml` | Oui : 65 colonnes métier sur 65 couvertes (98,5 % de toutes les colonnes) |
+| Documentation technique, sans définition métier | Écrire le glossaire métier : « fraude avérée », « alerte », « faux positif » validés | Glossaire de 18 termes approuvés, reliés entre eux et rattachés aux colonnes | Captures 04, 05, `config/catalogue/glossaire.yaml` | Oui : 168 colonnes sur 168 rattachées à un terme (calcul dans `docs/dictionnaire_donnees.md`) |
 | Données à anonymiser pour le prestataire | Pseudonymiser les données du prestataire : règles validées, autorisation CNDP obtenue | Données personnelles taguées (PII, loi 09-08, confidentialité), vue pseudonymisée par HMAC avec clé secrète, 6 tests | Captures 06, 07, 09, `docs/regle_pseudonymisation.md`, `tests/test_pseudonymisation.py` | En partie : règles appliquées et testées ; validation DPO et RSSI et autorisation CNDP restent à obtenir |
 | (prérequis sans difficulté associée) | Étiqueter les fraudes confirmées : 24 mois d'historique étiqueté | Fichier des fraudes avérées sur 24 mois, rapproché des transactions | `fraude.fraudes_averees`, notebook section 7 | Oui |
 
@@ -58,7 +58,7 @@ Le jeu est marocain : CIN au format national, IBAN valides au contrôle modulo 9
 - Sur 587 dates mal formées, 291 n'ont été rétablies qu'au jour près : l'heure ou les secondes avaient disparu dans le fichier source.
 - Le k-anonymat de la vue du prestataire sur le couple (ville, tranche d'âge) est de 2 : 8 combinaisons sur 72 regroupent moins de 5 clients. Il faudrait regrouper les villes rares par région.
 - La détection automatique des données personnelles d'OpenMetadata ne trouve que 4 colonnes personnelles sur 10 et ne reconnaît ni le CIN ni l'IBAN (voir `docs/comparaison_classification.md`).
-- Dans OpenMetadata 2.1, le statut des termes du glossaire passe par un circuit d'approbation : les 17 termes sont approuvés.
+- Dans OpenMetadata 2.1, le statut des termes du glossaire passe par un circuit d'approbation : les 18 termes sont approuvés.
 - Les descriptions affichent « Rédigé par admin » dans l'interface, qui garde le premier auteur d'une description ; les modifications suivantes sont faites avec le compte d'Ilyas Ben Alla.
 
 ## Lancer le projet

@@ -20,6 +20,11 @@ def main():
     h = entetes()
     tables = requests.get(f"{OM}/tables", headers=h, params={"limit": 100, "fields": "columns,owners,tags"}).json()["data"]
     tables.sort(key=lambda t: (ORDRE.index(t["databaseSchema"]["name"]), t["name"]))
+    # couverture du glossaire : colonnes de toutes les tables rattachées à au moins un terme
+    colonnes = [c for t in tables for c in t["columns"]]
+    nb_colonnes = len(colonnes)
+    nb_couvertes = sum(any(x["source"] == "Glossary" for x in c.get("tags", [])) for c in colonnes)
+    print(f"couverture du glossaire : {nb_couvertes}/{nb_colonnes}")
 
     sortie = [
         "# Dictionnaire de données",
@@ -28,7 +33,8 @@ def main():
         "produit par `src/catalogue/exporter_dictionnaire.py`. Pour le modifier, changer "
         "`config/catalogue/*.yaml`, pousser avec `src/catalogue/pousser_catalogue.py`, puis relancer l'export.",
         "",
-        f"{len(tables)} tables et vues, {sum(len(t['columns']) for t in tables)} colonnes.",
+        f"{len(tables)} tables et vues, {nb_colonnes} colonnes. Couverture du glossaire : {nb_couvertes} colonnes sur "
+        f"{nb_colonnes} rattachées à au moins un terme, soit {f'{100 * nb_couvertes / nb_colonnes:.1f}'.replace('.', ',')} %.",
         "",
     ]
     for t in tables:
