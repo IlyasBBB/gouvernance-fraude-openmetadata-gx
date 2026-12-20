@@ -15,3 +15,6 @@ gx/uncommitted/
 # Systeme
 .DS_Store
 Thumbs.db
+
+# Donnees des conteneurs OpenMetadata (volumes locaux)
+docker/docker-volume/
