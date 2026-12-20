@@ -64,7 +64,7 @@ const chiffre = (s, x, y, w, valeur, sous, libelle, couleur = C.petrole) => {
 
 // 2. La demande
 {
-  const s = page("Nous demandons un GO pour la phase 1 : les quatre critères de passage sont remplis", "Critères de la feuille de route, phase 0 (cours p. 31 et 33)",
+  const s = page("Je demande un GO pour la phase 1 : les quatre critères de passage sont remplis", "Critères de la feuille de route, phase 0 (cours p. 31 et 33)",
     "Sur les données telles qu’elles arrivent, le score est de 97,83 % : juste sous le seuil, avec 200 lignes en doublon. Après correction, les quatre critères sont remplis. Je demande un GO, avec une condition : la monétique corrige à la source les 360 lignes qu’on a dû écarter.");
   filet(s, 0.6, 1.9, 12.13);
   const c = [[pct(ap.score_global, 0), `${pct(av.score_global)} sur les données reçues`, "Score qualité pondéré des 8 règles. Seuil : 98 %."],
