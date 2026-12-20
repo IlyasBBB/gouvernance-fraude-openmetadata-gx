@@ -1,0 +1,7 @@
+{
+  "name": "gouvernance-fraude-restitution",
+  "private": true,
+  "description": "Génération du support de restitution COMEX (livrables/restitution_comex.pptx)",
+  "scripts": { "support": "node src/restitution/support.js" },
+  "dependencies": { "pptxgenjs": "3.12.0" }
+}
