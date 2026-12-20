@@ -1,0 +1,24 @@
+# Détection automatique des données personnelles par OpenMetadata, pour comparer avec la classification manuelle
+source:
+  type: postgres
+  serviceName: banque_fraude_pg
+  sourceConfig:
+    config:
+      type: AutoClassification
+      storeSampleData: false
+      enableAutoClassification: true
+      confidence: 80
+      schemaFilterPattern:
+        includes: [depot, operations]
+processor:
+  type: orm-profiler
+  config: {}
+sink:
+  type: metadata-rest
+  config: {}
+workflowConfig:
+  openMetadataServerConfig:
+    hostPort: http://openmetadata-server:8585/api
+    authProvider: openmetadata
+    securityConfig:
+      jwtToken: ${OM_JWT_TOKEN}

@@ -9,6 +9,6 @@ rendu=".workflow_rendu.yaml"   # contient des secrets : ignoré par git, supprim
 python -c "import os,sys; print(os.path.expandvars(open(sys.argv[1],encoding='utf-8').read()))" "$modele" > "$rendu"
 MSYS_NO_PATHCONV=1 docker cp "$rendu" openmetadata_ingestion:/tmp/workflow.yaml
 rm -f "$rendu"
-mode=ingest; [ "$1" = profiler ] && mode=profile
+mode=ingest; [ "$1" = profiler ] && mode=profile; [[ "$1" == *classif* ]] && mode=classify
 MSYS_NO_PATHCONV=1 docker exec openmetadata_ingestion metadata "$mode" -c /tmp/workflow.yaml
 MSYS_NO_PATHCONV=1 docker exec -u root openmetadata_ingestion rm -f /tmp/workflow.yaml
