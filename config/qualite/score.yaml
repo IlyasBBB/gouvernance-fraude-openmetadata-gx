@@ -1,0 +1,24 @@
+# Paramètres du score qualité présenté au COMEX.
+# Score global = somme(poids x taux de conformité) / somme(poids), sur les 8 règles socle.
+
+poids:
+  critique: 3
+  majeure: 2
+  mineure: 1
+
+# Critère de passage de la phase 0 à la phase 1 (cours p. 31 et 33)
+decision:
+  go:
+    score_global_min: 98.0
+    completude_champs_cles_min: 98.0
+    doublons_techniques_max: 0
+    mois_historique_fraude_min: 24
+  go_sous_conditions:
+    score_global_min: 95.0   # entre 95 et 98 % avec un plan de correction daté
+  # en dessous : NO GO
+
+# Hypothèses du cours (p. 28 à 30), reprises pour traduire le score en impact
+hypotheses_cours:
+  pertes_fraude_annuelles_mad: 150000000
+  alertes_traitees_par_an: 250000
+  cout_traitement_alerte_mad: 120

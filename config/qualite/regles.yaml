@@ -1,0 +1,155 @@
+# Règles de contrôle qualité sur les transactions.
+# Les 8 règles socle couvrent les familles demandées : complétude, format, doublons, montants positifs.
+# Les règles complémentaires couvrent les défauts que le socle ne voit pas (manifeste D09, D12 à D16, D08).
+# Poids du score : critique 3, majeure 2, mineure 1 (voir score.yaml).
+# Data Owner de toutes les règles : Directeur de la monétique. Data Steward : Data Steward fraude.
+
+socle:
+  - id: R1
+    famille: completude
+    dimension: Complétude
+    criticite: critique
+    expectation: ExpectColumnValuesToNotBeNull
+    colonne: montant
+    justification: Une transaction sans montant ne peut ni être scorée ni entrer dans le calcul des pertes.
+    defauts_vises: [D03]
+
+  - id: R2
+    famille: completude
+    dimension: Complétude
+    criticite: critique
+    expectation: ExpectColumnValuesToNotBeNull
+    colonne: horodatage_transaction
+    justification: Sans date, impossible de placer l'opération dans l'historique de 24 mois ni de repérer les rafales.
+    defauts_vises: [D07]
+
+  - id: R3
+    famille: format
+    dimension: Validité
+    criticite: critique
+    expectation: ExpectColumnValuesToMatchRegex
+    colonne: horodatage_transaction
+    regex: '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
+    justification: Plusieurs formats de date dans le même champ faussent les tris et les fenêtres de temps du scoring.
+    defauts_vises: [D06]
+
+  - id: R4
+    famille: format
+    dimension: Validité
+    criticite: majeure
+    expectation: ExpectColumnValuesToMatchRegex
+    colonne: cin
+    regex: '^[A-Z]{1,2}[0-9]{5,6}$'
+    justification: Le CIN sert à rapprocher le client entre canaux ; un CIN mal saisi casse le rapprochement des silos.
+    defauts_vises: [D10]
+
+  - id: R5
+    famille: format
+    dimension: Validité
+    criticite: majeure
+    expectation: ExpectColumnValuesToMatchRegex
+    colonne: iban
+    regex: '^MA[0-9]{26}$'
+    justification: L'IBAN identifie le compte débité ; un format faux empêche de relier l'opération au compte.
+    defauts_vises: [D11]
+
+  - id: R6
+    famille: doublons
+    dimension: Unicité
+    criticite: critique
+    expectation: ExpectColumnValuesToBeUnique
+    colonne: id_transaction
+    justification: Une ligne chargée deux fois gonfle les volumes et les montants présentés au COMEX.
+    defauts_vises: [D01]
+
+  - id: R7
+    famille: doublons
+    dimension: Unicité
+    criticite: critique
+    expectation: ExpectCompoundColumnsToBeUnique
+    colonnes: [iban, horodatage_transaction, montant, id_commercant]
+    justification: La même opération rechargée sous un nouvel identifiant échappe à R6 mais compte double dans les pertes.
+    defauts_vises: [D01, D02]
+
+  - id: R8
+    famille: montants_positifs
+    dimension: Exactitude
+    criticite: critique
+    expectation: ExpectColumnValuesToBeBetween
+    colonne: montant_num        # vue depot.v_transactions_typees, montant converti en numérique
+    min_value: 0
+    strict_min: true
+    justification: Un paiement de montant nul ou négatif n'existe pas dans le système monétique ; c'est une erreur de saisie ou d'extraction.
+    defauts_vises: [D04]
+
+complementaires:
+  - id: C1
+    dimension: Complétude
+    criticite: majeure
+    expectation: ExpectColumnValuesToNotBeNull
+    colonne: cin
+    justification: Sans CIN le client ne peut pas être rapproché d'un canal à l'autre.
+    defauts_vises: [D09]
+
+  - id: C2
+    dimension: Validité
+    criticite: majeure
+    expectation: ExpectColumnValuesToBeInSet
+    colonne: canal
+    valeurs: [CARTE, VIREMENT_INSTANTANE, MOBILE]
+    justification: Un canal hors référentiel fait sortir l'opération du périmètre du pilote cartes.
+    defauts_vises: [D13]
+
+  - id: C3
+    dimension: Cohérence
+    criticite: mineure
+    expectation: ExpectColumnValuesToBeInSet
+    colonne: devise
+    valeurs: [MAD]
+    justification: Toutes les opérations du périmètre sont en dirhams ; une autre écriture empêche les agrégats.
+    defauts_vises: [D14]
+
+  - id: C4
+    dimension: Exactitude
+    criticite: majeure
+    expectation: UnexpectedRowsExpectation
+    sql: clé IBAN mod 97 différente de 1
+    justification: Un IBAN bien formé mais avec une clé fausse désigne un compte qui n'existe pas.
+    defauts_vises: [D12]
+
+  - id: C5
+    dimension: Fraîcheur
+    criticite: majeure
+    expectation: ExpectColumnValuesToBeBetween
+    colonne: horodatage_parse
+    min_value: '2025-01-01'
+    max_value: '2026-12-20'
+    justification: Une date dans le futur ou en 1900 sort l'opération de la fenêtre d'historique.
+    defauts_vises: [D08]
+
+  - id: C6
+    dimension: Validité
+    criticite: mineure
+    expectation: ExpectColumnValuesToMatchRegex
+    colonne: email
+    regex: '^[^@\s]+@[^@\s]+\.[a-z]{2,}$'
+    justification: L'e-mail sert à prévenir le client en cas d'opération suspecte.
+    defauts_vises: [D16]
+
+  - id: C7
+    dimension: Complétude
+    criticite: mineure
+    expectation: ExpectColumnValuesToMatchRegex
+    colonne: nom_client
+    regex: '^\S(.*\S)?$'
+    justification: Un nom vide ou entouré d'espaces gêne la recherche du client par les analystes.
+    defauts_vises: [D15]
+
+  - id: C8
+    dimension: Validité
+    criticite: majeure
+    expectation: ExpectColumnValuesToMatchRegex
+    colonne: montant
+    regex: '^-?[0-9]+\.[0-9]{2}$'
+    justification: Un montant écrit à la française (« 1 250,50 ») n'est pas lisible par les traitements et devient vide une fois converti.
+    defauts_vises: [D05]
