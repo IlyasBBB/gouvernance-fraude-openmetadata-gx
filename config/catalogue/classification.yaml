@@ -1,0 +1,61 @@
+# Classification des données (cours p. 75, 81 et 82).
+# PII est la classification fournie par OpenMetadata. Loi_09_08 et Confidentialite sont des classifications internes :
+# les quatre niveaux de confidentialité sont une proposition de la banque, pas les intitulés officiels de la DGSSI.
+
+classifications:
+  Loi_09_08:
+    description: Catégories de données personnelles au sens de la loi marocaine 09-08.
+    tags:
+      DonneePersonnelle: Information relative à une personne physique identifiée ou identifiable (art. 1).
+      IdentifiantNational: Numéro de CIN. Traitement soumis à autorisation préalable de la CNDP (art. 12 e).
+      DonneeBancaire: Identifiant de compte bancaire rattaché à une personne physique.
+  Confidentialite:
+    description: >
+      Niveaux internes de confidentialité, en application de l'article 5 de la loi 05-20 (classification des actifs
+      informationnels, mesures proportionnées). Les données sensibles restent hébergées au Maroc (art. 11).
+    tags:
+      Public: Diffusable sans restriction.
+      Interne: Réservé aux collaborateurs et aux prestataires sous contrat.
+      Confidentiel: Accès limité aux équipes qui en ont besoin pour leur mission.
+      Secret: Accès nominatif, journalisé, validé par le DPO et le RSSI.
+  Qualite:
+    description: Marqueurs de gouvernance de la qualité.
+    tags:
+      ChampCritique: L'un des 20 champs clés dont la complétude doit atteindre 98 % (cours p. 33).
+
+# Tags par nom de colonne, appliqués dans toutes les tables où la colonne existe
+colonnes:
+  nom_client: [PII.Sensitive, Loi_09_08.DonneePersonnelle, Confidentialite.Confidentiel]
+  prenom_client: [PII.Sensitive, Loi_09_08.DonneePersonnelle, Confidentialite.Confidentiel]
+  cin: [PII.Sensitive, Loi_09_08.IdentifiantNational, Confidentialite.Secret]
+  date_naissance: [PII.Sensitive, Loi_09_08.DonneePersonnelle, Confidentialite.Confidentiel]
+  telephone: [PII.Sensitive, Loi_09_08.DonneePersonnelle, Confidentialite.Confidentiel]
+  email: [PII.Sensitive, Loi_09_08.DonneePersonnelle, Confidentialite.Confidentiel]
+  iban: [PII.Sensitive, Loi_09_08.DonneeBancaire, Confidentialite.Secret]
+  adresse_ip: [PII.Sensitive, Loi_09_08.DonneePersonnelle, Confidentialite.Confidentiel]
+  id_client: [PII.NonSensitive, Loi_09_08.DonneePersonnelle, Confidentialite.Interne]
+  id_appareil: [PII.NonSensitive, Loi_09_08.DonneePersonnelle, Confidentialite.Interne]
+  # colonnes pseudonymisées : toujours des données personnelles au sens de la loi, mais de niveau interne
+  client_pseudo: [Loi_09_08.DonneePersonnelle, Confidentialite.Interne]
+  cin_pseudo: [Loi_09_08.DonneePersonnelle, Confidentialite.Interne]
+  compte_pseudo: [Loi_09_08.DonneePersonnelle, Confidentialite.Interne]
+  appareil_pseudo: [Loi_09_08.DonneePersonnelle, Confidentialite.Interne]
+  tranche_age: [Confidentialite.Interne]
+  reseau_ip: [Confidentialite.Interne]
+
+# Niveau de chaque table
+tables:
+  depot.transactions_brutes: Confidentialite.Secret
+  depot.v_transactions_typees: Confidentialite.Secret
+  operations.transactions: Confidentialite.Secret
+  referentiel.clients: Confidentialite.Secret
+  referentiel.comptes: Confidentialite.Secret
+  qualite.quarantaine: Confidentialite.Secret
+  depot.alertes_brutes: Confidentialite.Confidentiel
+  depot.fraudes_averees_brutes: Confidentialite.Confidentiel
+  fraude.alertes: Confidentialite.Confidentiel
+  fraude.fraudes_averees: Confidentialite.Confidentiel
+  prestataire.v_transactions_pseudonymisees: Confidentialite.Interne
+
+# Les 20 champs clés, marqués Qualite.ChampCritique sur les tables de transactions
+champs_critiques_tables: [depot.transactions_brutes, operations.transactions]

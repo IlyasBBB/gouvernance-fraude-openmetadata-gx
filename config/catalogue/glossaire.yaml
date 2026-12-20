@@ -1,5 +1,6 @@
 # Glossaire métier « Monétique et fraude » (structure du cours p. 66)
-# Un terme = une définition validée par le Data Owner. Les colonnes rattachées servent au calcul de couverture.
+# Un terme = une définition validée par le Data Owner. « colonnes » liste des noms de colonnes : le terme est
+# rattaché à cette colonne dans toutes les tables où elle existe. Sert au calcul de couverture.
 glossaire:
   nom: Monetique_et_fraude
   nom_affiche: Monétique et fraude
@@ -21,7 +22,7 @@ termes:
       entraîner un modèle.
     synonymes: [fraude confirmée]
     statut: Approved
-    colonnes: [fraude.fraudes_averees.id_transaction, depot.fraudes_averees_brutes.id_transaction]
+    colonnes: [date_confirmation, type_fraude, montant_perdu, source_detection]
     lies: [Alerte, Faux_positif]
 
   - id: GL-02
@@ -32,7 +33,7 @@ termes:
       L'alerte est traitée à la main par un analyste, qui conclut à une fraude avérée ou à un faux positif.
     synonymes: [alerte fraude]
     statut: Approved
-    colonnes: [fraude.alertes.id_alerte, operations.transactions.alerte_generee, depot.transactions_brutes.alerte_generee]
+    colonnes: [alerte_generee, id_alerte, regle_declenchee, horodatage_alerte]
     lies: [Score_de_risque, Faux_positif]
 
   - id: GL-03
@@ -44,7 +45,7 @@ termes:
       bloquer la carte d'un client à tort.
     synonymes: [fausse alerte]
     statut: Approved
-    colonnes: [fraude.alertes.conclusion]
+    colonnes: [conclusion, statut_investigation]
     lies: [Alerte]
 
   - id: GL-04
@@ -55,7 +56,7 @@ termes:
       périmètre (carte, virement instantané, mobile). Elle est identifiée par son id_transaction, unique.
     synonymes: [opération]
     statut: Approved
-    colonnes: [operations.transactions.id_transaction, operations.transactions.type_operation, operations.transactions.statut_transaction]
+    colonnes: [id_transaction, type_operation, statut_transaction, horodatage_transaction, date_chargement]
     lies: [Canal_de_paiement]
 
   - id: GL-05
@@ -66,7 +67,7 @@ termes:
       opération distincte, jamais un montant négatif.
     abreviation: MNT
     statut: Approved
-    colonnes: [operations.transactions.montant, operations.transactions.devise]
+    colonnes: [montant, devise]
 
   - id: GL-06
     nom: Canal_de_paiement
@@ -75,7 +76,7 @@ termes:
       Moyen par lequel l'opération passe : CARTE, VIREMENT_INSTANTANE ou MOBILE. Le pilote de la phase 1
       porte sur le canal carte seulement (cours p. 29).
     statut: Approved
-    colonnes: [operations.transactions.canal]
+    colonnes: [canal]
 
   - id: GL-07
     nom: Client_particulier
@@ -84,7 +85,7 @@ termes:
       Personne physique titulaire d'un compte de dépôt. Les entreprises sont hors périmètre. Un client est
       identifié en interne par son id_client et, devant la loi, par son CIN.
     statut: Approved
-    colonnes: [referentiel.clients.id_client, operations.transactions.id_client, operations.transactions.nom_client, operations.transactions.prenom_client, operations.transactions.date_naissance]
+    colonnes: [id_client, nom_client, prenom_client, date_naissance, tranche_age]
     lies: [CIN, Donnee_personnelle]
 
   - id: GL-08
@@ -95,7 +96,7 @@ termes:
       ou six chiffres. Son traitement demande une autorisation préalable de la CNDP (loi 09-08, art. 12 e).
     abreviation: CIN
     statut: Approved
-    colonnes: [operations.transactions.cin, referentiel.clients.cin]
+    colonnes: [cin]
     lies: [Donnee_personnelle, Pseudonymisation]
 
   - id: GL-09
@@ -107,7 +108,7 @@ termes:
     abreviation: IBAN
     synonymes: [RIB]
     statut: Approved
-    colonnes: [operations.transactions.iban, referentiel.comptes.iban]
+    colonnes: [iban, code_banque]
     lies: [Donnee_personnelle]
 
   - id: GL-10
@@ -119,7 +120,7 @@ termes:
     abreviation: MCC
     synonymes: [Merchant Category Code]
     statut: Approved
-    colonnes: [operations.transactions.mcc, operations.transactions.id_commercant]
+    colonnes: [mcc, id_commercant]
 
   - id: GL-11
     nom: Score_de_risque
@@ -128,7 +129,7 @@ termes:
       Note de 0 à 100 calculée par le moteur de règles actuel pour chaque opération. Une alerte est levée à
       partir de 70. Le moteur actuel bloque environ 40 % de la fraude (cours p. 28).
     statut: Approved
-    colonnes: [operations.transactions.score_moteur_regles, fraude.alertes.score]
+    colonnes: [score_moteur_regles, score]
     lies: [Alerte]
 
   - id: GL-12
@@ -139,7 +140,7 @@ termes:
       indirectement (loi 09-08) : nom, CIN, téléphone, e-mail, adresse IP, date de naissance, IBAN.
     synonymes: [DCP]
     statut: Approved
-    colonnes: [operations.transactions.telephone, operations.transactions.email, operations.transactions.adresse_ip, operations.transactions.id_appareil]
+    colonnes: [telephone, email, adresse_ip, id_appareil]
     lies: [Pseudonymisation]
 
   - id: GL-13
@@ -150,7 +151,7 @@ termes:
       banque détient. La donnée reste personnelle au sens de la loi, mais elle ne désigne plus personne pour
       qui n'a pas la clé. Règle détaillée dans docs/regle_pseudonymisation.md.
     statut: Approved
-    colonnes: [prestataire.v_transactions_pseudonymisees.cin_pseudo, prestataire.v_transactions_pseudonymisees.client_pseudo, prestataire.v_transactions_pseudonymisees.compte_pseudo]
+    colonnes: [client_pseudo, cin_pseudo, compte_pseudo, appareil_pseudo, reseau_ip]
     lies: [Donnee_personnelle]
 
   - id: GL-14
@@ -170,7 +171,7 @@ termes:
       Zone où sont mises de côté les lignes qu'on ne peut pas corriger sans revenir au système source
       (montant absent ou négatif, date absente ou hors période…). Chaque ligne y garde son motif.
     statut: Approved
-    colonnes: [qualite.quarantaine.motif]
+    colonnes: [motif, action, ligne_source, num_ligne, date_traitement]
 
   - id: GL-16
     nom: Taux_fraude_bloquee
@@ -178,5 +179,14 @@ termes:
     definition: >
       Part du montant de fraude arrêtée avant le débit, sur le montant total de fraude. Indicateur principal
       du cas d'usage : 40 % aujourd'hui, 60 % visés à 18 mois (hypothèses du cours, p. 31).
-    statut: Draft
+    statut: Approved
     lies: [Fraude_averee]
+
+  - id: GL-17
+    nom: Localisation_operation
+    nom_affiche: Localisation de l'opération
+    definition: >
+      Ville et pays où l'opération a été réalisée ou initiée. Une opération dans un pays où le client n'a jamais
+      payé est l'un des signaux de fraude les plus utilisés par le moteur de règles.
+    statut: Approved
+    colonnes: [ville_transaction, pays_transaction]

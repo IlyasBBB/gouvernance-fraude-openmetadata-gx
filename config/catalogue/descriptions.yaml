@@ -17,8 +17,8 @@ tables:
   depot.transactions_brutes: >
     Extraction quotidienne du système monétique telle que reçue (fichier transactions.csv). Contient des
     doublons et des valeurs mal formées ; ne pas l'utiliser pour une analyse. Source : système monétique.
-  depot.alertes_brutes: Alertes du moteur de règles telles que reçues (fichier alertes.csv). Source : moteur de règles.
-  depot.fraudes_averees_brutes: Fraudes confirmées par l'équipe fraude, telles que reçues (fichier fraudes_averees.csv). Source : outil de l'équipe fraude.
+  depot.alertes_brutes: "Alertes du moteur de règles telles que reçues (fichier alertes.csv). Source : moteur de règles."
+  depot.fraudes_averees_brutes: "Fraudes confirmées par l'équipe fraude, telles que reçues (fichier fraudes_averees.csv). Source : outil de l'équipe fraude."
   depot.v_transactions_typees: >
     Vue technique sur depot.transactions_brutes avec le montant et la date convertis quand c'est possible
     (NULL sinon). Sert aux règles qualité numériques.
