@@ -33,7 +33,7 @@ echo "4. Contrôles qualité, score et publication"
 
 echo "5. Livrables"
 "$PY" src/restitution/rapport.py
-npm install --silent && node src/restitution/support.js
+(cd src/restitution && npm install --silent) && node src/restitution/support.js
 "$PY" src/captures/capturer.py
 "$PY" -m pytest -q tests
 echo "Terminé."

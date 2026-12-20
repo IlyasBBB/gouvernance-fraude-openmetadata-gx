@@ -2,7 +2,7 @@
   "expectations": [
     {
       "description": "C1 : Sans CIN le client ne peut pas \u00eatre rapproch\u00e9 d'un canal \u00e0 l'autre.",
-      "id": "3526d21b-3cb4-4339-924c-c068c47a5d6c",
+      "id": "1f31c20e-719a-4f3a-b7e3-bdc381396d43",
       "kwargs": {
         "column": "cin"
       },
@@ -16,7 +16,7 @@
     },
     {
       "description": "C2 : Un canal hors r\u00e9f\u00e9rentiel fait sortir l'op\u00e9ration du p\u00e9rim\u00e8tre du pilote cartes.",
-      "id": "6f6f0235-c08b-415b-b761-f87089cff5e8",
+      "id": "1dc0ec5d-007a-4618-8d7a-9fcea28ce31b",
       "kwargs": {
         "column": "canal",
         "value_set": [
@@ -35,7 +35,7 @@
     },
     {
       "description": "C3 : Toutes les op\u00e9rations du p\u00e9rim\u00e8tre sont en dirhams ; une autre \u00e9criture emp\u00eache les agr\u00e9gats.",
-      "id": "4e5b0ce0-96fb-4bf5-a206-aa1ab0fe160f",
+      "id": "ed26dc7c-7593-488a-9b79-16b21f231055",
       "kwargs": {
         "column": "devise",
         "value_set": [
@@ -52,7 +52,7 @@
     },
     {
       "description": "C5 : Une date dans le futur ou en 1900 sort l'op\u00e9ration de la fen\u00eatre d'historique.",
-      "id": "b86b0287-7925-4f8d-bd0f-4701e6e3a00b",
+      "id": "604b8948-1e8b-426e-b066-7eeb43cf1ccd",
       "kwargs": {
         "column": "horodatage_parse",
         "max_value": "2026-12-20T23:59:59",
@@ -68,7 +68,7 @@
     },
     {
       "description": "C6 : L'e-mail sert \u00e0 pr\u00e9venir le client en cas d'op\u00e9ration suspecte.",
-      "id": "e3d6f08b-4371-495b-9f07-0afe031255a9",
+      "id": "ac3dd847-40e1-49a4-b19b-26ae2c1305f4",
       "kwargs": {
         "column": "email",
         "regex": "^[^@\\s]+@[^@\\s]+\\.[a-z]{2,}$"
@@ -83,7 +83,7 @@
     },
     {
       "description": "C7 : Un nom vide ou entour\u00e9 d'espaces g\u00eane la recherche du client par les analystes.",
-      "id": "bce2938f-e009-4c46-99d1-b751569e9f6b",
+      "id": "c147964d-8cb2-4548-a2f3-f49ccf0da032",
       "kwargs": {
         "column": "nom_client",
         "regex": "^\\S(.*\\S)?$"
@@ -98,7 +98,7 @@
     },
     {
       "description": "C8 : Un montant \u00e9crit \u00e0 la fran\u00e7aise (\u00ab 1 250,50 \u00bb) n'est pas lisible par les traitements et devient vide une fois converti.",
-      "id": "37fef907-14ee-4ab8-9f5b-d602a8bdee65",
+      "id": "0afe612a-71e9-4610-bda2-d44c7a7dc8ca",
       "kwargs": {
         "column": "montant",
         "regex": "^-?[0-9]+\\.[0-9]{2}$"
@@ -113,7 +113,7 @@
     },
     {
       "description": "C9 : Un nom vide arrive en base comme valeur nulle, que la r\u00e8gle C7 ne voit pas.",
-      "id": "40739352-e545-4ca4-bf86-81903fb59108",
+      "id": "6f1f8606-998e-40e9-bc2a-3a6d7dd52d38",
       "kwargs": {
         "column": "nom_client"
       },

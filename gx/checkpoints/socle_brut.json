@@ -6,7 +6,7 @@
       "type": "update_data_docs"
     },
     {
-      "config_file_path": "C:\\Users\\Ilyas BEN ALLA\\documents\\Projet Gouvernance\\gouvernance-fraude\\gx_om",
+      "config_file_path": "../gx/openmetadata",
       "database_name": "banque_fraude",
       "database_service_name": "banque_fraude_pg",
       "expectation_suite_table_config_map": null,

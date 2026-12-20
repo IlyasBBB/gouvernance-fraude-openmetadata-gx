@@ -1,7 +1,7 @@
-// Support de restitution COMEX (15 minutes) : livrables/restitution_comex.pptx
+// Présentation de synthèse pour le COMEX : livrables/restitution_comex.pptx
 // Mise en page de note au COMEX : papier crème, filets fins, un seul accent (pétrole) pour les données corrigées.
 // Les chiffres viennent de livrables/score_qualite.json, comme le rapport HTML.
-// Usage : npm install && node src/restitution/support.js
+// Usage : (cd src/restitution && npm install) && node src/restitution/support.js
 const fs = require("fs");
 const path = require("path");
 const pptxgen = require("pptxgenjs");
