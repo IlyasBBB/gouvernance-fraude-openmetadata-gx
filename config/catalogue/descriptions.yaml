@@ -29,6 +29,9 @@ tables:
   operations.transactions: >
     Transactions prêtes à l'analyse : formats unifiés, doublons retirés, identifiants repris du référentiel.
     Les lignes non corrigeables sont dans qualite.quarantaine.
+  operations.v_transactions_controle: >
+    Vue de contrôle sur operations.transactions, avec les mêmes colonnes texte que la zone de dépôt. Permet de
+    rejouer la même suite de règles qualité avant et après correction.
   fraude.alertes: Alertes du moteur de règles et conclusion de l'enquête de l'analyste.
   fraude.fraudes_averees: Historique des fraudes confirmées sur 24 mois, base de l'étiquetage des données.
   qualite.quarantaine: Lignes écartées lors de la remédiation, avec le motif et la ligne d'origine.

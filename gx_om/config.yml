@@ -1,0 +1,4 @@
+hostPort: http://localhost:8585/api
+authProvider: openmetadata
+securityConfig:
+  jwtToken: {{ env('OM_JWT_TOKEN') }}
