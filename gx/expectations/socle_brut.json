@@ -2,7 +2,7 @@
   "expectations": [
     {
       "description": "R1 : Une transaction sans montant ne peut ni \u00eatre scor\u00e9e ni entrer dans le calcul des pertes.",
-      "id": "d14711d8-41a1-4da6-82d6-124493f98be6",
+      "id": "73e5450e-08ee-4f00-b858-135cc8c8d670",
       "kwargs": {
         "column": "montant"
       },
@@ -16,7 +16,7 @@
     },
     {
       "description": "R2 : Sans date, impossible de placer l'op\u00e9ration dans l'historique de 24 mois ni de rep\u00e9rer les rafales.",
-      "id": "7d357303-acad-4094-bd22-b440e136837e",
+      "id": "61151849-1142-4248-bd47-88f18adc76b6",
       "kwargs": {
         "column": "horodatage_transaction"
       },
@@ -30,7 +30,7 @@
     },
     {
       "description": "R3 : Plusieurs formats de date dans le m\u00eame champ faussent les tris et les fen\u00eatres de temps du scoring.",
-      "id": "cfe52bf7-e47a-4a90-a1f5-b213ae88e6d9",
+      "id": "5b8c7397-00d8-468c-9e0b-4ed9580c7145",
       "kwargs": {
         "column": "horodatage_transaction",
         "regex": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$"
@@ -45,7 +45,7 @@
     },
     {
       "description": "R4 : Le CIN sert \u00e0 rapprocher le client entre canaux ; un CIN mal saisi casse le rapprochement des silos.",
-      "id": "b339cef7-0b1f-4671-a253-4b0eb1ae1e5b",
+      "id": "04b3c1a8-2cf9-411c-849e-eaa2983b491f",
       "kwargs": {
         "column": "cin",
         "regex": "^[A-Z]{1,2}[0-9]{5,6}$"
@@ -60,7 +60,7 @@
     },
     {
       "description": "R5 : L'IBAN identifie le compte d\u00e9bit\u00e9 ; un format faux emp\u00eache de relier l'op\u00e9ration au compte.",
-      "id": "98dee92c-c7af-44c9-a717-a40bd2796a7c",
+      "id": "02f6f267-da9d-460d-8e02-1594192578db",
       "kwargs": {
         "column": "iban",
         "regex": "^MA[0-9]{26}$"
@@ -75,7 +75,7 @@
     },
     {
       "description": "R6 : Une ligne charg\u00e9e deux fois gonfle les volumes et les montants pr\u00e9sent\u00e9s au COMEX.",
-      "id": "3ec95ff9-5d56-4dc4-bf42-0dd5e47c1c27",
+      "id": "0ec4ce39-822c-4bfa-b4c5-0d4b06cb9a7f",
       "kwargs": {
         "column": "id_transaction"
       },
@@ -89,7 +89,7 @@
     },
     {
       "description": "R7 : La m\u00eame op\u00e9ration recharg\u00e9e sous un nouvel identifiant \u00e9chappe \u00e0 R6 mais compte double dans les pertes.",
-      "id": "3300c768-4801-4698-8d8a-29fe24f2b90e",
+      "id": "f3591c75-b7cd-41b7-a32d-c11590120e9d",
       "kwargs": {
         "column_list": [
           "iban",
@@ -108,7 +108,7 @@
     },
     {
       "description": "R8 : Un paiement de montant nul ou n\u00e9gatif n'existe pas dans le syst\u00e8me mon\u00e9tique ; c'est une erreur de saisie ou d'extraction.",
-      "id": "a654a514-9b14-4266-b127-74ebc64ebd77",
+      "id": "4d8be03f-a939-4351-9e9c-99f884c27d09",
       "kwargs": {
         "column": "montant_num",
         "min_value": 0.0,

@@ -212,4 +212,13 @@ const chiffre = (s, x, y, w, valeur, sous, libelle, couleur = C.petrole) => {
     ["Directeur métier", "Qu’est-ce que ça change ?", "Un vocabulaire commun de 17 termes et une qualité mesurée à chaque chargement"]], [2.7, 2.7, 6.73], 1.65, { rowH: 0.75 });
 }
 
-pres.writeFile({ fileName: path.join(RACINE, "livrables", "restitution_comex.pptx") }).then((f) => console.log("écrit :", f));
+// Écriture sans les entrées de dossier de l'archive, qui gênent l'ouverture depuis un service en ligne
+const JSZip = require("jszip");
+(async () => {
+  const brut = await JSZip.loadAsync(await pres.write({ outputType: "nodebuffer" }));
+  const propre = new JSZip();
+  for (const [nom, f] of Object.entries(brut.files)) if (!f.dir) propre.file(nom, await f.async("nodebuffer"), { createFolders: false });
+  const sortie = path.join(RACINE, "livrables", "restitution_comex.pptx");
+  fs.writeFileSync(sortie, await propre.generateAsync({ type: "nodebuffer", compression: "DEFLATE" }));
+  console.log("écrit :", sortie);
+})();

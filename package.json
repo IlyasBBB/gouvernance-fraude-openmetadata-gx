@@ -3,5 +3,5 @@
   "private": true,
   "description": "Génération du support de restitution COMEX (livrables/restitution_comex.pptx)",
   "scripts": { "support": "node src/restitution/support.js" },
-  "dependencies": { "pptxgenjs": "3.12.0" }
+  "dependencies": { "jszip": "3.10.1", "pptxgenjs": "3.12.0" }
 }
