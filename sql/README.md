@@ -1,0 +1,11 @@
+# Scripts SQL
+
+Exécutés dans l'ordre sur la base `banque_fraude` (conteneur `fraude-db`) par `scripts/tout_lancer.sh`. Chaque script est rejouable.
+
+| Script | Rôle |
+|---|---|
+| [`01_schemas.sql`](01_schemas.sql) | Crée les schémas : `depot` (fichiers reçus), `referentiel`, `operations` (données corrigées), `fraude`, `qualite`, `prestataire` |
+| [`02_depot.sql`](02_depot.sql) | Charge les CSV tels quels dans `depot`, toutes les colonnes en texte, et crée la vue `depot.v_transactions_typees` (montant et date convertis) |
+| [`03_remediation.sql`](03_remediation.sql) | Corrige les formats, construit le référentiel clients et comptes, supprime les doublons, met en quarantaine ce qui ne peut pas être corrigé, avec son motif |
+| [`04_prestataire.sql`](04_prestataire.sql) | Applique la règle de pseudonymisation : vue `prestataire.v_transactions_pseudonymisees` (HMAC-SHA256 avec clé secrète, rangée dans un schéma `securite` hors catalogue) |
+| [`05_vue_controle.sql`](05_vue_controle.sql) | Vue `operations.v_transactions_controle` : les données corrigées sous la même forme que les données reçues, pour rejouer les mêmes règles |
