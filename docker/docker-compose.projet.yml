@@ -1,0 +1,31 @@
+# Base des données du projet, séparée de la base interne d'OpenMetadata.
+# Lancement : docker compose --env-file .env -f docker/docker-compose.projet.yml up -d
+services:
+  fraude-db:
+    image: postgres:16
+    container_name: fraude-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "${POSTGRES_PORT}:5432"
+    volumes:
+      - fraude-data:/var/lib/postgresql/data
+      - ../sql:/sql:ro
+      - ../data/raw:/data:ro
+    networks:
+      - om_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      retries: 20
+
+volumes:
+  fraude-data:
+
+networks:
+  # réseau créé par le compose OpenMetadata (projet « openmetadata »)
+  om_net:
+    name: openmetadata_app_net
+    external: true

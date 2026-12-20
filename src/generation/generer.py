@@ -11,7 +11,7 @@ Toutes les données sont fictives. La graine est fixe : deux exécutions donnent
 """
 import csv
 import random
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 GRAINE = 2026
@@ -224,7 +224,7 @@ def generer_alertes_et_fraudes(rng, transactions, fraudes):
 def _date_mauvais_format(rng, valeur):
     d = datetime.strptime(valeur, "%Y-%m-%d %H:%M:%S")
     return rng.choice([d.strftime("%d/%m/%Y %H:%M"), d.strftime("%m-%d-%Y %H:%M:%S"),
-                       d.strftime("%Y%m%d"), str(int(d.timestamp()))])
+                       d.strftime("%Y%m%d"), str(int(d.replace(tzinfo=timezone.utc).timestamp()))])
 
 
 def _montant_fr(valeur):
