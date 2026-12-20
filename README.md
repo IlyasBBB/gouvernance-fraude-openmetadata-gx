@@ -18,7 +18,20 @@ Les données sont fictives. Elles sont produites par `src/generation/generer.py`
 
 Ce que coûtent les défauts : 28 des 111 fraudes avérées (25 %) tombent sur une ligne défectueuse, pour 554 211,96 MAD de pertes. Les 180 doublons font compter 119 187,73 MAD deux fois. 360 opérations inexploitables sont en quarantaine, dont 4 fraudes avérées.
 
+Les 200 lignes en doublon du tableau et les 180 doublons supprimés ne se contredisent pas. 100 opérations ont été chargées deux fois sous le même identifiant : la règle R6 signale les deux copies, d'où 200 lignes, et on en retire une par paire. 80 autres ont été rechargées sous un nouvel identifiant ; R7 les repère par le couple IBAN, date, montant et commerçant. Au total, 180 copies sont supprimées.
+
 Ces chiffres viennent tous de `livrables/score_qualite.json`, écrit par le notebook.
+
+## La chaîne
+
+```
+generer.py ──> CSV et xlsx ──> PostgreSQL fraude-db
+                                 depot (brut) ──> 03_remediation.sql ──> operations (corrigé) + qualite.quarantaine
+                                                                          └─> 04_prestataire.sql ──> prestataire (pseudonymisé)
+PostgreSQL ──> ingestion, lineage, profiler ──> OpenMetadata <── config/catalogue/*.yaml (descriptions, rôles, glossaire, tags)
+depot et operations ──> notebook Great Expectations (8 règles) ──> cas de test dans OpenMetadata
+                                                                └─> score_qualite.json ──> rapport HTML, support pptx
+```
 
 ## Livrables
 

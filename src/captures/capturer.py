@@ -24,10 +24,10 @@ PRESTA = f"{BASE}.prestataire.v_transactions_pseudonymisees"
 CAPTURES = [
     (1, "service_postgres_ingere", f"/database/{BASE}", "prestataire"),
     (2, "table_transactions_description", f"/table/{TX}/schema", "Transactions prêtes"),
-    (3, "data_owner_et_roles", f"/table/{TX}", "Ilyas Ben Alla"),
+    (3, "data_owner_et_roles", "/settings/members/teams", "Équipe fraude"),
     (4, "glossaire_termes", "/glossary/Monetique_et_fraude", "Fraude avérée"),
     (5, "glossaire_terme_fraude_averee", "/glossary/Monetique_et_fraude.Fraude_averee", "enquête"),
-    (6, "tags_donnees_personnelles", "/tags/Loi_09_08", "IdentifiantNational"),
+    (6, "tags_donnees_personnelles", f"/table/{BASE}.referentiel.clients/schema", "IdentifiantNational"),
     (7, "classification_confidentialite", "/tags/Confidentialite", "Secret"),
     (8, "lineage_depot_vers_prestataire", f"/table/{PRESTA}/lineage", "v_transactions_pseudonymisees"),
     (9, "vue_prestataire_pseudonymisee", f"/table/{PRESTA}/schema", "cin_pseudo"),

@@ -98,7 +98,7 @@ colonnes:
   id_execution: Identifiant d'une exécution des contrôles qualité.
   date_execution: Date et heure de l'exécution des contrôles.
   perimetre: Données contrôlées (brutes ou corrigées).
-  id_regle: Identifiant de la règle qualité (R1 à R8, C1 à C8).
+  id_regle: Identifiant de la règle qualité (R1 à R8, C1 à C9).
   dimension: Dimension qualité du cours (complétude, validité, unicité, exactitude, cohérence, fraîcheur).
   criticite: Criticité de la règle (critique, majeure, mineure), qui fixe son poids dans le score.
   lignes_controlees: Nombre de lignes contrôlées par la règle.

@@ -253,7 +253,7 @@ Type : Regular. Propriétaire : Ilyas Ben Alla. Classification : aucune.
 | id_execution | TEXT | Identifiant d'une exécution des contrôles qualité. |  | Score qualité |
 | date_execution | TIMESTAMP | Date et heure de l'exécution des contrôles. |  | Score qualité |
 | perimetre | TEXT | Données contrôlées (brutes ou corrigées). |  | Score qualité |
-| id_regle | TEXT | Identifiant de la règle qualité (R1 à R8, C1 à C8). |  | Score qualité |
+| id_regle | TEXT | Identifiant de la règle qualité (R1 à R8, C1 à C9). |  | Score qualité |
 | dimension | TEXT | Dimension qualité du cours (complétude, validité, unicité, exactitude, cohérence, fraîcheur). |  | Score qualité |
 | criticite | TEXT | Criticité de la règle (critique, majeure, mineure), qui fixe son poids dans le score. |  | Score qualité |
 | lignes_controlees | INT | Nombre de lignes contrôlées par la règle. |  | Score qualité |

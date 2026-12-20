@@ -237,7 +237,7 @@ a:focus-visible {{ outline: 2px solid var(--petrole); outline-offset: 2px; }}
       Ce sont les exemples dont un modèle a le plus besoin, et il les apprendrait mal sur les données brutes.</p>
     </div>
     <ul>
-      <li><b>{nombre(imp['montant_doublons_mad'], 2)} MAD</b>comptés deux fois à cause de {imp['doublons']:.0f} lignes en doublon</li>
+      <li><b>{nombre(imp['montant_doublons_mad'], 2)} MAD</b>comptés deux fois à cause de {imp['doublons']:.0f} lignes en doublon (100 opérations rechargées sous le même identifiant, que R6 signale en double, d’où {av['doublons_techniques']} lignes, et 80 sous un nouvel identifiant, repérées par R7)</li>
       <li><b>{imp['lignes_inexploitables']:.0f} opérations</b>inexploitables, en quarantaine avec leur motif</li>
       <li><b>{imp['fraudes_en_quarantaine']:.0f} fraudes avérées</b>parmi elles ({nombre(imp['pertes_fraudes_en_quarantaine_mad'], 2)} MAD), à récupérer en priorité</li>
     </ul>
