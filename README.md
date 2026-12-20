@@ -49,11 +49,9 @@ Chaque difficulté du retour d'expérience (cours p. 32) est reliée au prérequ
 
 ## Ce qui distingue ce rendu
 
-- **Les défauts du jeu de données sont connus d'avance.** 2 240 défauts de 16 types sont injectés et listés ligne par ligne dans `data/raw/manifeste_defauts.csv`. On mesure donc ce que chaque règle détecte vraiment : les 8 règles socle couvrent entièrement 8 types de défauts, et 16 sur 16 avec les règles complémentaires.
-- **Le contexte est marocain.** CIN au format marocain, IBAN marocains valides (contrôle modulo 97), montants en dirhams, classification ancrée dans les lois 09-08 et 05-20.
-- **La documentation est du code.** Descriptions, rôles, glossaire, tags, lineage et règles qualité vivent dans `config/` et se réappliquent en une commande.
-- **La pseudonymisation est appliquée et testée**, pas seulement décrite.
-- **Le score parle au COMEX** : pondéré par criticité, traduit en décision et en dirhams.
+Les défauts du jeu de données sont connus d'avance : 2 240 défauts de 16 types sont injectés et listés ligne par ligne dans `data/raw/manifeste_defauts.csv`. On peut donc mesurer ce que chaque règle détecte vraiment. Les 8 règles socle couvrent entièrement 8 types de défauts, et les règles complémentaires portent ce chiffre à 16 sur 16.
+
+Le jeu est marocain : CIN au format national, IBAN valides au contrôle modulo 97, montants en dirhams, et une classification qui renvoie aux lois 09-08 et 05-20. Descriptions, rôles, glossaire, tags, lineage et règles qualité sont écrits dans `config/` et se réappliquent en une commande. La pseudonymisation tourne dans la base et six tests la vérifient. Enfin, le score est pondéré par la criticité des règles et traduit en décision et en dirhams pour le COMEX.
 
 ## Limites connues
 
