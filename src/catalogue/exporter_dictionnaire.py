@@ -2,22 +2,22 @@
 
 Le fichier est produit à partir du catalogue, jamais écrit à la main : il reste aligné sur ce qu'affiche OpenMetadata.
 """
-import base64
 import os
+import sys
 from datetime import date
 from pathlib import Path
 
 import requests
 
 RACINE = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(RACINE / "src" / "catalogue"))
+from connexion import entetes  # noqa: E402
 OM = os.environ.get("OM_HOST", "http://localhost:8585") + "/api/v1"
 ORDRE = ["depot", "referentiel", "operations", "fraude", "qualite", "prestataire"]
 
 
 def main():
-    jeton = requests.post(f"{OM}/users/login", json={"email": "admin@open-metadata.org",
-                                                      "password": base64.b64encode(b"admin").decode()}).json()["accessToken"]
-    h = {"Authorization": f"Bearer {jeton}"}
+    h = entetes()
     tables = requests.get(f"{OM}/tables", headers=h, params={"limit": 100, "fields": "columns,owners,tags"}).json()["data"]
     tables.sort(key=lambda t: (ORDRE.index(t["databaseSchema"]["name"]), t["name"]))
 

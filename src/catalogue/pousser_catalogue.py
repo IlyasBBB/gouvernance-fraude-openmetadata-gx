@@ -3,7 +3,6 @@
 Rejouable : les créations utilisent PUT (créer ou mettre à jour), les modifications de tables un JSON Patch.
 Usage : python src/catalogue/pousser_catalogue.py
 """
-import base64
 import json
 import os
 import sys
@@ -18,6 +17,9 @@ OM = os.environ.get("OM_HOST", "http://localhost:8585") + "/api/v1"
 sys.path.insert(0, str(RACINE / "src" / "generation"))
 from generer import CHAMPS_CLES  # noqa: E402
 
+sys.path.insert(0, str(RACINE / "src" / "catalogue"))
+from connexion import entetes  # noqa: E402
+
 
 def lire(nom):
     return yaml.safe_load(open(CONF / nom, encoding="utf-8"))
@@ -25,11 +27,7 @@ def lire(nom):
 
 class Api:
     def __init__(self):
-        # compte administrateur par défaut de l'installation locale
-        r = requests.post(f"{OM}/users/login", json={
-            "email": "admin@open-metadata.org", "password": base64.b64encode(b"admin").decode()})
-        r.raise_for_status()
-        self.h = {"Authorization": f"Bearer {r.json()['accessToken']}"}
+        self.h = entetes()
 
     def get(self, chemin, **params):
         r = requests.get(f"{OM}/{chemin}", headers=self.h, params=params)
@@ -97,8 +95,15 @@ def main():
             "synonyms": t.get("synonymes", []), "owners": owner})
         for c in t.get("colonnes", []):
             colonnes_terme.setdefault(c, []).append(f"{g['nom']}.{t['nom']}")
+    # Les liens entre termes vont dans les deux sens : chaque terme reçoit la liste complète, sinon le
+    # dernier PUT effacerait les liens posés par les précédents.
+    lies = {t["nom"]: set(t.get("lies", [])) for t in glos["termes"]}
+    for nom, autres in list(lies.items()):
+        for autre in autres:
+            lies[autre].add(nom)
     for t in glos["termes"]:
-        if t.get("lies"):
+        t["lies"] = sorted(lies[t["nom"]])
+        if t["lies"]:
             api.put("glossaryTerms", {"glossary": g["nom"], "name": t["nom"], "displayName": t["nom_affiche"],
                                       "description": api.get(f"glossaryTerms/name/{g['nom']}.{t['nom']}")["description"],
                                       "synonyms": t.get("synonymes", []), "owners": owner,
@@ -109,7 +114,16 @@ def main():
             api.patch(f"glossaryTerms/{terme['id']}", [{"op": "replace", "path": "/entityStatus", "value": t["statut"]}])
     print(f"glossaire : {len(glos['termes'])} termes")
 
-    # 4. Schémas : description, owner, domaine
+    # 4. Service et base : owner, domaine
+    for prefixe, nom, texte in (("services/databaseServices", service, desc["description_service"]),
+                                ("databases", f"{service}.{base}", desc["description_base"])):
+        e = api.get(f"{prefixe}/name/{nom}")
+        api.patch(f"{prefixe}/{e['id']}", [
+            {"op": "add", "path": "/description", "value": " ".join(texte.split())},
+            {"op": "add", "path": "/owners", "value": owner},
+            {"op": "add", "path": "/domains", "value": [{"id": domaine["id"], "type": "domain"}]}])
+
+    # 5. Schémas : description, owner, domaine
     for schema, texte in desc["schemas"].items():
         s = api.get(f"databaseSchemas/name/{service}.{base}.{schema}", fields="owners,domains")
         api.patch(f"databaseSchemas/{s['id']}", [
@@ -117,7 +131,7 @@ def main():
             {"op": "add", "path": "/owners", "value": owner},
             {"op": "add", "path": "/domains", "value": [{"id": domaine["id"], "type": "domain"}]}])
 
-    # 5. Tables et colonnes : descriptions, owner, domaine, tags, termes du glossaire
+    # 6. Tables et colonnes : descriptions, owner, domaine, tags, termes du glossaire
     sans_desc = []
     for cle, texte in desc["tables"].items():
         fqn = f"{service}.{base}.{cle}"

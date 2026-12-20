@@ -4,6 +4,12 @@
 
 service: banque_fraude_pg
 base: banque_fraude
+description_service: >
+  Serveur PostgreSQL du projet fraude (conteneur fraude-db). Il regroupe les copies des systèmes sources
+  (monétique, moteur de règles, équipe fraude) et les zones de traitement de la gouvernance.
+description_base: >
+  Base du cas d'usage « détection de la fraude aux paiements ». Six schémas : dépôt des fichiers reçus,
+  référentiel client, opérations corrigées, fraude, qualité et vue du prestataire. Données fictives.
 
 schemas:
   depot: Zone de dépôt. Copie exacte des fichiers reçus des systèmes sources, tout en texte, rien n'y est corrigé.
