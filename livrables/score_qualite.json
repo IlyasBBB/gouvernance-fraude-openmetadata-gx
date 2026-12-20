@@ -1,0 +1,294 @@
+{
+  "date_calcul": "2026-12-20T20:26:25+00:00",
+  "lignes_brutes": 10180,
+  "lignes_corrigees": 9640,
+  "avant": {
+    "score_global": 97.83,
+    "scores_par_dimension": {
+      "Complétude": 99.07,
+      "Exactitude": 99.12,
+      "Unicité": 97.25,
+      "Validité": 96.72
+    },
+    "completude_champs_cles": 99.8,
+    "doublons_techniques": 200,
+    "mois_historique_fraude": 24,
+    "decision": "GO SOUS CONDITIONS",
+    "raisons": [
+      "score global 97.83 % < 98.0 %",
+      "200 doublons techniques"
+    ],
+    "regles": [
+      {
+        "id": "R1",
+        "dimension": "Complétude",
+        "criticite": "critique",
+        "lignes_controlees": 10180,
+        "lignes_non_conformes": 120,
+        "taux_conformite": 98.82
+      },
+      {
+        "id": "R2",
+        "dimension": "Complétude",
+        "criticite": "critique",
+        "lignes_controlees": 10180,
+        "lignes_non_conformes": 70,
+        "taux_conformite": 99.31
+      },
+      {
+        "id": "R3",
+        "dimension": "Validité",
+        "criticite": "critique",
+        "lignes_controlees": 10180,
+        "lignes_non_conformes": 600,
+        "taux_conformite": 94.11
+      },
+      {
+        "id": "R4",
+        "dimension": "Validité",
+        "criticite": "majeure",
+        "lignes_controlees": 10180,
+        "lignes_non_conformes": 150,
+        "taux_conformite": 98.53
+      },
+      {
+        "id": "R5",
+        "dimension": "Validité",
+        "criticite": "majeure",
+        "lignes_controlees": 10180,
+        "lignes_non_conformes": 120,
+        "taux_conformite": 98.82
+      },
+      {
+        "id": "R6",
+        "dimension": "Unicité",
+        "criticite": "critique",
+        "lignes_controlees": 10180,
+        "lignes_non_conformes": 200,
+        "taux_conformite": 98.04
+      },
+      {
+        "id": "R7",
+        "dimension": "Unicité",
+        "criticite": "critique",
+        "lignes_controlees": 10180,
+        "lignes_non_conformes": 360,
+        "taux_conformite": 96.46
+      },
+      {
+        "id": "R8",
+        "dimension": "Exactitude",
+        "criticite": "critique",
+        "lignes_controlees": 10180,
+        "lignes_non_conformes": 90,
+        "taux_conformite": 99.12
+      }
+    ]
+  },
+  "apres": {
+    "score_global": 100.0,
+    "scores_par_dimension": {
+      "Complétude": 100.0,
+      "Exactitude": 100.0,
+      "Unicité": 100.0,
+      "Validité": 100.0
+    },
+    "completude_champs_cles": 100.0,
+    "doublons_techniques": 0,
+    "mois_historique_fraude": 24,
+    "decision": "GO",
+    "raisons": [],
+    "regles": [
+      {
+        "id": "R1",
+        "dimension": "Complétude",
+        "criticite": "critique",
+        "lignes_controlees": 9640,
+        "lignes_non_conformes": 0,
+        "taux_conformite": 100.0
+      },
+      {
+        "id": "R2",
+        "dimension": "Complétude",
+        "criticite": "critique",
+        "lignes_controlees": 9640,
+        "lignes_non_conformes": 0,
+        "taux_conformite": 100.0
+      },
+      {
+        "id": "R3",
+        "dimension": "Validité",
+        "criticite": "critique",
+        "lignes_controlees": 9640,
+        "lignes_non_conformes": 0,
+        "taux_conformite": 100.0
+      },
+      {
+        "id": "R4",
+        "dimension": "Validité",
+        "criticite": "majeure",
+        "lignes_controlees": 9640,
+        "lignes_non_conformes": 0,
+        "taux_conformite": 100.0
+      },
+      {
+        "id": "R5",
+        "dimension": "Validité",
+        "criticite": "majeure",
+        "lignes_controlees": 9640,
+        "lignes_non_conformes": 0,
+        "taux_conformite": 100.0
+      },
+      {
+        "id": "R6",
+        "dimension": "Unicité",
+        "criticite": "critique",
+        "lignes_controlees": 9640,
+        "lignes_non_conformes": 0,
+        "taux_conformite": 100.0
+      },
+      {
+        "id": "R7",
+        "dimension": "Unicité",
+        "criticite": "critique",
+        "lignes_controlees": 9640,
+        "lignes_non_conformes": 0,
+        "taux_conformite": 100.0
+      },
+      {
+        "id": "R8",
+        "dimension": "Exactitude",
+        "criticite": "critique",
+        "lignes_controlees": 9640,
+        "lignes_non_conformes": 0,
+        "taux_conformite": 100.0
+      }
+    ]
+  },
+  "matrice_detection_socle": {
+    "D01": 100,
+    "D02": 100,
+    "D03": 100,
+    "D04": 100,
+    "D05": 11,
+    "D06": 100,
+    "D07": 100,
+    "D08": 3,
+    "D09": 11,
+    "D10": 100,
+    "D11": 100,
+    "D12": 15,
+    "D13": 12,
+    "D14": 12,
+    "D15": 10,
+    "D16": 11
+  },
+  "matrice_detection_avec_complementaires": {
+    "D01": 100,
+    "D02": 100,
+    "D03": 100,
+    "D04": 100,
+    "D05": 100,
+    "D06": 100,
+    "D07": 100,
+    "D08": 100,
+    "D09": 100,
+    "D10": 100,
+    "D11": 100,
+    "D12": 100,
+    "D13": 100,
+    "D14": 100,
+    "D15": 100,
+    "D16": 100
+  },
+  "regles_complementaires": [
+    {
+      "id": "C1",
+      "dimension": "Complétude",
+      "criticite": "majeure",
+      "lignes_controlees": 10180,
+      "lignes_non_conformes": 150,
+      "conformité (%)": 98.53
+    },
+    {
+      "id": "C2",
+      "dimension": "Validité",
+      "criticite": "majeure",
+      "lignes_controlees": 10180,
+      "lignes_non_conformes": 200,
+      "conformité (%)": 98.04
+    },
+    {
+      "id": "C3",
+      "dimension": "Cohérence",
+      "criticite": "mineure",
+      "lignes_controlees": 10180,
+      "lignes_non_conformes": 100,
+      "conformité (%)": 99.02
+    },
+    {
+      "id": "C5",
+      "dimension": "Fraîcheur",
+      "criticite": "majeure",
+      "lignes_controlees": 10180,
+      "lignes_non_conformes": 30,
+      "conformité (%)": 99.71
+    },
+    {
+      "id": "C6",
+      "dimension": "Validité",
+      "criticite": "mineure",
+      "lignes_controlees": 10180,
+      "lignes_non_conformes": 100,
+      "conformité (%)": 99.02
+    },
+    {
+      "id": "C7",
+      "dimension": "Complétude",
+      "criticite": "mineure",
+      "lignes_controlees": 10180,
+      "lignes_non_conformes": 71,
+      "conformité (%)": 99.3
+    },
+    {
+      "id": "C8",
+      "dimension": "Validité",
+      "criticite": "majeure",
+      "lignes_controlees": 10180,
+      "lignes_non_conformes": 150,
+      "conformité (%)": 98.53
+    },
+    {
+      "id": "C9",
+      "dimension": "Complétude",
+      "criticite": "mineure",
+      "lignes_controlees": 10180,
+      "lignes_non_conformes": 29,
+      "conformité (%)": 99.72
+    },
+    {
+      "id": "C4",
+      "dimension": "Exactitude",
+      "criticite": "majeure",
+      "lignes_controlees": 10180,
+      "lignes_non_conformes": 80,
+      "conformité (%)": 99.21
+    }
+  ],
+  "impact": {
+    "doublons": 180.0,
+    "montant_doublons_mad": 119187.73,
+    "lignes_inexploitables": 360.0,
+    "fraudes_en_quarantaine": 4.0,
+    "pertes_fraudes_en_quarantaine_mad": 101559.11,
+    "fraudes_sur_ligne_defectueuse": 28.0,
+    "fraudes_total": 111.0,
+    "pertes_fraudes_sur_ligne_defectueuse_mad": 554211.9600000001
+  },
+  "historique_fraudes": {
+    "debut": "2025-01-09",
+    "fin": "2026-12-19",
+    "mois": 24,
+    "fraudes": 111
+  }
+}

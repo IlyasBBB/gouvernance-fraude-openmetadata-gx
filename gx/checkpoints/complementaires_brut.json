@@ -1,0 +1,24 @@
+{
+  "actions": [
+    {
+      "name": "data_docs",
+      "site_names": [],
+      "type": "update_data_docs"
+    }
+  ],
+  "id": "eedcece2-4bf9-45d3-9a36-12dfcfa96b0c",
+  "name": "complementaires_brut",
+  "result_format": {
+    "partial_unexpected_count": 100000,
+    "result_format": "COMPLETE",
+    "unexpected_index_column_names": [
+      "id_transaction"
+    ]
+  },
+  "validation_definitions": [
+    {
+      "id": "81ebc5ea-1574-4af3-af3b-48b24dc92ce0",
+      "name": "complementaires_brut"
+    }
+  ]
+}

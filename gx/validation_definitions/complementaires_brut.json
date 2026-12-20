@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "4356bfe9-d8ae-4c3a-89ee-3defec8b10c2",
+      "name": "depot.v_transactions_typees"
+    },
+    "batch_definition": {
+      "id": "c69d265e-5f34-4acb-8607-27ec282dc72c",
+      "name": "toute_la_table"
+    },
+    "datasource": {
+      "id": "cb0fe5e8-5a94-4c40-b4a5-de54b26c6896",
+      "name": "fraude_db"
+    }
+  },
+  "id": "81ebc5ea-1574-4af3-af3b-48b24dc92ce0",
+  "name": "complementaires_brut",
+  "suite": {
+    "id": "788d1842-9ac5-46ad-b605-d201d4eafa36",
+    "name": "complementaires_brut"
+  }
+}

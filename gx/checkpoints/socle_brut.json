@@ -1,0 +1,35 @@
+{
+  "actions": [
+    {
+      "name": "data_docs",
+      "site_names": [],
+      "type": "update_data_docs"
+    },
+    {
+      "config_file_path": "C:\\Users\\Ilyas BEN ALLA\\documents\\Projet Gouvernance\\gouvernance-fraude\\gx_om",
+      "database_name": "banque_fraude",
+      "database_service_name": "banque_fraude_pg",
+      "expectation_suite_table_config_map": null,
+      "name": "OpenMetadataValidationAction",
+      "ometa_conn": null,
+      "schema_name": "depot",
+      "table_name": "v_transactions_typees",
+      "type": "open_metadata_validation_action"
+    }
+  ],
+  "id": "f101645c-63a0-4ca7-9c78-25ee3e7032db",
+  "name": "socle_brut",
+  "result_format": {
+    "partial_unexpected_count": 100000,
+    "result_format": "COMPLETE",
+    "unexpected_index_column_names": [
+      "id_transaction"
+    ]
+  },
+  "validation_definitions": [
+    {
+      "id": "0764a20c-c4a7-4c76-8eb0-088aa4c51e9b",
+      "name": "socle_brut"
+    }
+  ]
+}

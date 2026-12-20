@@ -153,3 +153,11 @@ complementaires:
     regex: '^-?[0-9]+\.[0-9]{2}$'
     justification: Un montant écrit à la française (« 1 250,50 ») n'est pas lisible par les traitements et devient vide une fois converti.
     defauts_vises: [D05]
+
+  - id: C9
+    dimension: Complétude
+    criticite: mineure
+    expectation: ExpectColumnValuesToNotBeNull
+    colonne: nom_client
+    justification: Un nom vide arrive en base comme valeur nulle, que la règle C7 ne voit pas.
+    defauts_vises: [D15]

@@ -1,0 +1,132 @@
+{
+  "expectations": [
+    {
+      "description": "R1 : Une transaction sans montant ne peut ni \u00eatre scor\u00e9e ni entrer dans le calcul des pertes.",
+      "id": "d14711d8-41a1-4da6-82d6-124493f98be6",
+      "kwargs": {
+        "column": "montant"
+      },
+      "meta": {
+        "criticite": "critique",
+        "dimension": "Compl\u00e9tude",
+        "id": "R1"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "description": "R2 : Sans date, impossible de placer l'op\u00e9ration dans l'historique de 24 mois ni de rep\u00e9rer les rafales.",
+      "id": "7d357303-acad-4094-bd22-b440e136837e",
+      "kwargs": {
+        "column": "horodatage_transaction"
+      },
+      "meta": {
+        "criticite": "critique",
+        "dimension": "Compl\u00e9tude",
+        "id": "R2"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "description": "R3 : Plusieurs formats de date dans le m\u00eame champ faussent les tris et les fen\u00eatres de temps du scoring.",
+      "id": "cfe52bf7-e47a-4a90-a1f5-b213ae88e6d9",
+      "kwargs": {
+        "column": "horodatage_transaction",
+        "regex": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$"
+      },
+      "meta": {
+        "criticite": "critique",
+        "dimension": "Validit\u00e9",
+        "id": "R3"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_match_regex"
+    },
+    {
+      "description": "R4 : Le CIN sert \u00e0 rapprocher le client entre canaux ; un CIN mal saisi casse le rapprochement des silos.",
+      "id": "b339cef7-0b1f-4671-a253-4b0eb1ae1e5b",
+      "kwargs": {
+        "column": "cin",
+        "regex": "^[A-Z]{1,2}[0-9]{5,6}$"
+      },
+      "meta": {
+        "criticite": "majeure",
+        "dimension": "Validit\u00e9",
+        "id": "R4"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_match_regex"
+    },
+    {
+      "description": "R5 : L'IBAN identifie le compte d\u00e9bit\u00e9 ; un format faux emp\u00eache de relier l'op\u00e9ration au compte.",
+      "id": "98dee92c-c7af-44c9-a717-a40bd2796a7c",
+      "kwargs": {
+        "column": "iban",
+        "regex": "^MA[0-9]{26}$"
+      },
+      "meta": {
+        "criticite": "majeure",
+        "dimension": "Validit\u00e9",
+        "id": "R5"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_match_regex"
+    },
+    {
+      "description": "R6 : Une ligne charg\u00e9e deux fois gonfle les volumes et les montants pr\u00e9sent\u00e9s au COMEX.",
+      "id": "3ec95ff9-5d56-4dc4-bf42-0dd5e47c1c27",
+      "kwargs": {
+        "column": "id_transaction"
+      },
+      "meta": {
+        "criticite": "critique",
+        "dimension": "Unicit\u00e9",
+        "id": "R6"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_unique"
+    },
+    {
+      "description": "R7 : La m\u00eame op\u00e9ration recharg\u00e9e sous un nouvel identifiant \u00e9chappe \u00e0 R6 mais compte double dans les pertes.",
+      "id": "3300c768-4801-4698-8d8a-29fe24f2b90e",
+      "kwargs": {
+        "column_list": [
+          "iban",
+          "horodatage_transaction",
+          "montant",
+          "id_commercant"
+        ]
+      },
+      "meta": {
+        "criticite": "critique",
+        "dimension": "Unicit\u00e9",
+        "id": "R7"
+      },
+      "severity": "critical",
+      "type": "expect_compound_columns_to_be_unique"
+    },
+    {
+      "description": "R8 : Un paiement de montant nul ou n\u00e9gatif n'existe pas dans le syst\u00e8me mon\u00e9tique ; c'est une erreur de saisie ou d'extraction.",
+      "id": "a654a514-9b14-4266-b127-74ebc64ebd77",
+      "kwargs": {
+        "column": "montant_num",
+        "min_value": 0.0,
+        "strict_min": true
+      },
+      "meta": {
+        "criticite": "critique",
+        "dimension": "Exactitude",
+        "id": "R8"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    }
+  ],
+  "id": "847eaf15-a741-4a5d-992e-7f578cf80b36",
+  "meta": {
+    "great_expectations_version": "1.25.0"
+  },
+  "name": "socle_brut",
+  "notes": null
+}

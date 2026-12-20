@@ -1,0 +1,2361 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Data documentation compiled by Great Expectations</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <title></title>
+
+    
+    
+    <link rel="stylesheet" href="https://unpkg.com/bootstrap-table@1.19.1/dist/bootstrap-table.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"/>
+    <link rel="stylesheet" type="text/css" href="https://unpkg.com/bootstrap-table@1.19.0/dist/extensions/filter-control/bootstrap-table-filter-control.css">
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@forevolve/bootstrap-dark@1.1.0/dist/css/bootstrap-prefers-dark.css" />
+
+    <style>
+  
+
+body {
+  position: relative;
+}
+
+.container {
+  padding-top: 50px;
+}
+
+.sticky {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 90px;
+  z-index: 1;
+}
+
+.ge-section {
+  clear: both;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+}
+
+.popover {
+  max-width: 100%;
+}
+
+.cooltip {
+  display: inline-block;
+  position: relative;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cooltip .top {
+  min-width: 200px;
+  top: -6px;
+  left: 50%;
+  transform: translate(-50%, -100%);
+  padding: 10px 20px;
+  color: #FFFFFF;
+  background-color: #222222;
+  font-weight: normal;
+  font-size: 13px;
+  border-radius: 8px;
+  position: absolute;
+  z-index: 99999999 !important;
+  box-sizing: border-box;
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+  display: none;
+}
+
+.cooltip:hover .top {
+  display: block;
+  z-index: 99999999 !important;
+}
+
+.cooltip .top i {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -12px;
+  width: 24px;
+  height: 12px;
+  overflow: hidden;
+}
+
+.cooltip .top i::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background-color: #222222;
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+}
+
+ul {
+  padding-inline-start: 20px;
+}
+
+.show-scrollbars {
+  overflow: auto;
+}
+
+td .show-scrollbars {
+  max-height: 80vh;
+}
+
+/*.show-scrollbars ul {*/
+/*  padding-bottom: 20px*/
+/*}*/
+
+.show-scrollbars::-webkit-scrollbar {
+  -webkit-appearance: none;
+}
+
+.show-scrollbars::-webkit-scrollbar:vertical {
+  width: 11px;
+}
+
+.show-scrollbars::-webkit-scrollbar:horizontal {
+  height: 11px;
+}
+
+.show-scrollbars::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  border: 2px solid white; /* should match background, can't be transparent */
+  background-color: rgba(0, 0, 0, .5);
+}
+
+#ge-cta-footer {
+  opacity: 0.9;
+  border-left-width: 4px
+}
+
+.carousel-caption {
+    position: relative;
+    left: 0;
+    top: 0;
+}
+
+footer {
+  position: fixed;
+  border-top: 1px solid #98989861;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 32px;
+  padding: 4px;
+  font-size: 14px;
+  text-align: right;
+  width: 100%;
+  background: white;
+  z-index: 100000;
+}
+footer a {
+  padding-right: 8px;
+  color: #ff6210;
+  font-weight: 600;
+}
+
+footer a:hover {
+    color: #bc490d;
+    text-decoration: underline;
+}
+
+/* some css overrides for dark mode*/
+@media (prefers-color-scheme: dark) {
+  .table {
+    color: #f1f1f1 !important;
+    background-color: #212529;
+  }
+  .table-bordered{
+    border: #f1f1f1;
+  }
+  .table-hover tbody tr:hover {
+    color: #f1f1f1;
+    background-color: rgba(255,255,255,.075);
+  }
+  .form-control:disabled,
+  .form-control[readonly]{
+    background-color: #343a40;
+    opacity: .8;
+  }
+
+  .bg-light {
+    background: inherit !important;
+  }
+
+  .code-snippet {
+    background: #CDCDCD !important;
+  }
+
+  .alert-secondary a {
+    color: #0062cc;
+  }
+
+  .alert-secondary a:focus, .alert-secondary a:hover{
+    color: #004fa5;
+  }
+
+  .navbar-brand a {
+    background: url('https://great-expectations-web-assets.s3.us-east-2.amazonaws.com/full_logo_dark.png') 0 0 no-repeat;
+    background-size: 228.75px 50px;
+    display: inline-block
+  }
+  .navbar-brand a img {
+    visibility:hidden
+  }
+  footer {
+    border-top: 1px solid #ffffff61;
+    background: black;
+    z-index: 100000;
+  }
+  footer a {
+    color: #ff6210;
+  }
+
+  footer a:hover {
+    color: #ff6210;
+  }
+}</style>
+    <style>/*index page*/
+.ge-index-page-site-name-title {}
+.ge-index-page-table-container {}
+.ge-index-page-table {}
+.ge-index-page-table-profiling-links-header {}
+.ge-index-page-table-expectations-links-header {}
+.ge-index-page-table-validations-links-header {}
+.ge-index-page-table-profiling-links-list {}
+.ge-index-page-table-profiling-links-item {}
+.ge-index-page-table-expectation-suite-link {}
+.ge-index-page-table-validation-links-list {}
+.ge-index-page-table-validation-links-item {}
+
+/*breadcrumbs*/
+.ge-breadcrumbs {}
+.ge-breadcrumbs-item {}
+
+/*navigation sidebar*/
+.ge-navigation-sidebar-container {}
+.ge-navigation-sidebar-content {}
+.ge-navigation-sidebar-title {}
+.ge-navigation-sidebar-link {}</style>
+
+    
+  
+
+<script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/bootstrap-table@1.19.1/dist/bootstrap-table.min.js"></script>
+<script src="https://unpkg.com/bootstrap-table@1.19.1/dist/extensions/filter-control/bootstrap-table-filter-control.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
+    
+  
+
+
+  
+
+<link rel="shortcut icon" href="../../../static/images/favicon.ico" type="image/x-icon"/>
+  </head>
+
+  <body>
+
+    
+  
+
+
+  
+
+<nav class="navbar navbar-expand-md sticky-top border-bottom" style="height: 70px">
+  <div class="mr-auto">
+    <nav class="d-flex align-items-center">
+      <div class="float-left navbar-brand m-0 h-100">
+        <a href="../../../../index.html">
+          <img
+            class="NO-CACHE"
+            src="https://great-expectations-web-assets.s3.us-east-2.amazonaws.com/logo-long.png?d=20261220T202616.257638Z&dataContextId=abc44ea6-e5c0-4c82-a791-f8218793fd97"
+            alt="Great Expectations"
+            style="width: auto; height: 50px"
+          />
+        </a>
+      </div>
+      
+        <ol class="ge-breadcrumbs breadcrumb d-md-inline-flex bg-light ml-2 mr-0 mt-0 mb-0 pt-0 pb-0 d-none">
+            <li class="ge-breadcrumbs-item breadcrumb-item"><a href="../../../../index.html">Home</a></li>
+            <li class="ge-breadcrumbs-item breadcrumb-item active" aria-current="page">Validations / complementaires_brut / depot.v_transactions_typees / __none__ / 2026-12-20T20:26:14Z</li>
+        </ol>
+      
+    </nav>
+  </div>
+</nav>
+    
+      <script>
+        try {
+          if (localStorage.getItem('ge-walkthrough-modal-dismissed') !== 'true') {
+            $(".ge-walkthrough-modal").modal();
+          }
+        }
+        catch(error) {
+          $(".ge-walkthrough-modal").modal();
+          console.log(error);
+        }
+      </script>
+    
+
+    <div class="container-fluid pt-4 pb-4 pl-5 pr-5">
+      <div class="row">
+        <div class="col-lg-2 col-md-2 col-sm-12 d-sm-block px-0">
+  <div class="mb-4">
+  
+    <div class="col-12 p-0">
+      <h4>Expectation Validation Result</h4>
+      <p class="lead">Evaluates whether a batch of data matches expectations.</p>
+    </div>
+  
+</div>
+  <div class="sticky">
+    
+      <script>
+    function showAllValidations() {
+    $(".hide-succeeded-validation-target-child").parent().fadeIn();
+    $(".hide-succeeded-validation-target").fadeIn();
+    $(".hide-succeeded-validations-column-section-target-child").parent().parent().each((idx, el) => {
+      $(el).fadeIn();
+      const elId = el.id;
+      $(`a[href$=${elId}]`).fadeIn();
+    })
+  }
+
+    function hideSucceededValidations() {
+    $(".hide-succeeded-validation-target-child").parent().fadeOut();
+    $(".hide-succeeded-validation-target").fadeOut();
+    $(".hide-succeeded-validations-column-section-target-child").parent().parent().each((idx, el) => {
+      $(el).fadeOut();
+      const elId = el.id;
+      $(`a[href$=${elId}]`).fadeOut();
+    })
+  }
+</script>
+
+<div class="card mb-3">
+  <div class="card-header p-2">
+    <strong>Actions</strong>
+  </div>
+  <div class="card-body p-3">
+    
+      <div class="mb-2">
+        <p class="card-text col-12 p-0 mb-1">
+          Validation Filter:
+        </p>
+        <div class="d-flex justify-content-center">
+          <div class="btn-group btn-group-toggle" data-toggle="buttons">
+            <label class="btn btn-primary active" onclick="showAllValidations()">
+              <input type="radio" name="options" id="option1" autocomplete="off" checked> Show All
+            </label>
+            <label class="btn btn-primary" onclick="hideSucceededValidations()">
+              <input type="radio" name="options" id="option2" autocomplete="off"> Failed Only
+            </label>
+          </div>
+        </div>
+      </div>
+    
+  </div>
+</div>
+    
+    
+      <div class="card d-md-block d-none" style="max-height: 75vh">
+  <div class="card-header p-2">
+    <strong>Table of Contents</strong>
+  </div>
+  <div class="card-body p-0" style="overflow: auto; height: 100%">
+    <nav id="navigation" class="rounded navbar   bg-light ge-navigation-sidebar-container p-1" style="max-height: 65vh;">
+      <ul class="nav nav-pills ge-navigation-sidebar-content col-12 p-0" style="max-height: 65vh">
+        
+          
+            <li class="nav-item col-12">
+              <a class="nav-link ge-navigation-sidebar-link" href="#section-1"
+               style="white-space: normal; word-break: break-all;overflow-wrap: normal;">
+                <strong>Overview</strong>
+              </a>
+            </li>
+          
+        
+          
+            <li class="nav-item col-12">
+              <a class="nav-link ge-navigation-sidebar-link ml-1" href="#section-2"
+                 style="white-space: normal; word-break: break-all;overflow-wrap: normal;">
+                canal
+              </a>
+            </li>
+          
+        
+          
+            <li class="nav-item col-12">
+              <a class="nav-link ge-navigation-sidebar-link ml-1" href="#section-3"
+                 style="white-space: normal; word-break: break-all;overflow-wrap: normal;">
+                cin
+              </a>
+            </li>
+          
+        
+          
+            <li class="nav-item col-12">
+              <a class="nav-link ge-navigation-sidebar-link ml-1" href="#section-4"
+                 style="white-space: normal; word-break: break-all;overflow-wrap: normal;">
+                devise
+              </a>
+            </li>
+          
+        
+          
+            <li class="nav-item col-12">
+              <a class="nav-link ge-navigation-sidebar-link ml-1" href="#section-5"
+                 style="white-space: normal; word-break: break-all;overflow-wrap: normal;">
+                email
+              </a>
+            </li>
+          
+        
+          
+            <li class="nav-item col-12">
+              <a class="nav-link ge-navigation-sidebar-link ml-1" href="#section-6"
+                 style="white-space: normal; word-break: break-all;overflow-wrap: normal;">
+                horodatage_parse
+              </a>
+            </li>
+          
+        
+          
+            <li class="nav-item col-12">
+              <a class="nav-link ge-navigation-sidebar-link ml-1" href="#section-7"
+                 style="white-space: normal; word-break: break-all;overflow-wrap: normal;">
+                montant
+              </a>
+            </li>
+          
+        
+          
+            <li class="nav-item col-12">
+              <a class="nav-link ge-navigation-sidebar-link ml-1" href="#section-8"
+                 style="white-space: normal; word-break: break-all;overflow-wrap: normal;">
+                nom_client
+              </a>
+            </li>
+          
+        
+      </ul>
+    </nav>
+  </div>
+</div>
+    
+  </div>
+</div>
+        <div class="col-md-10 col-lg-10 col-xs-12 pl-md-4 pr-md-3">
+        
+          <div id="section-1" class="ge-section container-fluid mb-1 pb-1 pl-sm-3 px-0">
+    <div class="row" >
+        
+
+<div id="section-1-content-block-1" class="col-12 p-0" >
+
+    <div id="section-1-content-block-1-header" class="alert alert-secondary" >
+        <div>
+          
+                <h5 class="m-0" >
+                    Overview
+                </h5>
+            
+        </div>
+      
+    
+        <div id="section-1-content-block-1-subheader" >
+          
+                <span class="mb-0 mt-1" >
+                    <span class="h6" >Expectation Suite:</span> <a href="..\..\..\..\expectations\complementaires_brut.html" >complementaires_brut</a><br> Data asset: depot.v_transactions_typees<br> <span class="h6" >Status:</span> <i class="fas fa-times text-danger" aria-hidden="true"></i> Failed
+                </span>
+            
+        </div>
+      
+    </div>
+
+</div>
+        
+
+<div id="section-1-content-block-2" class="col-6 table-responsive mt-1 p-1" >
+
+    <div id="section-1-content-block-2-header" >
+        
+          
+            <div>
+              
+                <h6 class="m-0" >
+                    Statistics
+                </h6>
+            
+            </div>
+          
+        </div>
+
+
+
+
+<table
+  id="section-1-content-block-2-body"
+  class="table table-sm" style="margin-bottom:0.5rem !important; margin-top:0.5rem !important;" 
+  data-toggle="table"
+  
+>
+    
+    
+    
+      
+      
+      
+    
+      <thead hidden>
+        <tr>
+            
+                
+                <th
+                  
+                >
+                  
+                </th>
+            
+                
+                <th
+                  
+                >
+                  
+                </th>
+            
+        </tr>
+      </thead>
+
+    <tbody>
+      <tr>
+          <td id="section-1-content-block-2-cell-1-1" ><div class="show-scrollbars">Evaluated Expectations</div></td><td id="section-1-content-block-2-cell-1-2" ><div class="show-scrollbars">8</div></td></tr><tr>
+          <td id="section-1-content-block-2-cell-2-1" ><div class="show-scrollbars">Successful Expectations</div></td><td id="section-1-content-block-2-cell-2-2" ><div class="show-scrollbars">0</div></td></tr><tr>
+          <td id="section-1-content-block-2-cell-3-1" ><div class="show-scrollbars">Unsuccessful Expectations</div></td><td id="section-1-content-block-2-cell-3-2" ><div class="show-scrollbars">8</div></td></tr><tr>
+          <td id="section-1-content-block-2-cell-4-1" ><div class="show-scrollbars">Success Percent</div></td><td id="section-1-content-block-2-cell-4-2" ><div class="show-scrollbars">0%</div></td></tr></tbody>
+</table>
+
+</div>
+        
+
+<div id="section-1-content-block-3" class="col-12 p-1" >
+
+    
+
+
+  
+    
+    
+  
+    
+  
+
+
+
+
+
+
+<div id="section-1-content-block-3-parent" >
+  
+    <p class="m-0">
+      <a data-toggle="collapse" href="#section-1-content-block-3-collapse-body-a44de550-ae84-4745-878a-75986f3b5615" aria-expanded="false" aria-controls="section-1-content-block-3-collapse-body" >
+        Show more info...
+      </a>
+    </p>
+  
+
+  <div id=section-1-content-block-3-collapse-body-a44de550-ae84-4745-878a-75986f3b5615 class="card card-body collapse m-2" >
+    
+    
+    
+      
+      
+      <div id="section-1-content-block-3-collapse-item-1-header" >
+        
+          
+            <div>
+              
+                <h6 class="m-0" >
+                    Info
+                </h6>
+            
+            </div>
+          
+        </div>
+
+
+
+
+<table
+  id="section-1-content-block-3-collapse-item-1-body"
+  class="table table-sm" style="margin-bottom:0.5rem !important; margin-top:0.5rem !important;" 
+  data-toggle="table"
+  
+>
+    
+    
+    
+      
+      
+      
+    
+      <thead hidden>
+        <tr>
+            
+                
+                <th
+                  
+                >
+                  
+                </th>
+            
+                
+                <th
+                  
+                >
+                  
+                </th>
+            
+        </tr>
+      </thead>
+
+    <tbody>
+      <tr>
+          <td id="section-1-content-block-3-collapse-item-1-cell-1-1" ><div class="show-scrollbars">Great Expectations Version</div></td><td id="section-1-content-block-3-collapse-item-1-cell-1-2" ><div class="show-scrollbars">1.25.0</div></td></tr><tr>
+          <td id="section-1-content-block-3-collapse-item-1-cell-2-1" ><div class="show-scrollbars">Run Name</div></td><td id="section-1-content-block-3-collapse-item-1-cell-2-2" ><div class="show-scrollbars">__none__</div></td></tr><tr>
+          <td id="section-1-content-block-3-collapse-item-1-cell-3-1" ><div class="show-scrollbars">Run Time</div></td><td id="section-1-content-block-3-collapse-item-1-cell-3-2" ><div class="show-scrollbars">2026-12-20T20:26:14Z</div></td></tr></tbody>
+</table>
+    
+      
+      
+      <div id="section-1-content-block-3-collapse-item-2-header" >
+        
+          
+            <div>
+              
+                <h6 class="m-0" >
+                    Batch Markers
+                </h6>
+            
+            </div>
+          
+        </div>
+
+
+
+
+<table
+  id="section-1-content-block-3-collapse-item-2-body"
+  class="table table-sm" style="margin-bottom:0.5rem !important; margin-top:0.5rem !important;" 
+  data-toggle="table"
+  
+>
+    
+    
+    
+      
+      
+      
+    
+      <thead hidden>
+        <tr>
+            
+                
+                <th
+                  
+                >
+                  
+                </th>
+            
+                
+                <th
+                  
+                >
+                  
+                </th>
+            
+        </tr>
+      </thead>
+
+    <tbody>
+      <tr>
+          <td id="section-1-content-block-3-collapse-item-2-cell-1-1" class="pr-3" ><div class="show-scrollbars">
+                <span >
+                    <span style="word-break:break-all;" >ge_load_time</span>
+                </span>
+            </div></td><td id="section-1-content-block-3-collapse-item-2-cell-1-2" class="" ><div class="show-scrollbars">
+                <span >
+                    <span style="word-break:break-all;" >20261220T202614.956516Z</span>
+                </span>
+            </div></td></tr></tbody>
+</table>
+    
+      
+      
+      <div id="section-1-content-block-3-collapse-item-3-header" >
+        
+          
+            <div>
+              
+                <h6 class="m-0" >
+                    Batch Spec
+                </h6>
+            
+            </div>
+          
+        </div>
+
+
+
+
+<table
+  id="section-1-content-block-3-collapse-item-3-body"
+  class="table table-sm" style="margin-bottom:0.5rem !important; margin-top:0.5rem !important;" 
+  data-toggle="table"
+  
+>
+    
+    
+    
+      
+      
+      
+    
+      <thead hidden>
+        <tr>
+            
+                
+                <th
+                  
+                >
+                  
+                </th>
+            
+                
+                <th
+                  
+                >
+                  
+                </th>
+            
+        </tr>
+      </thead>
+
+    <tbody>
+      <tr>
+          <td id="section-1-content-block-3-collapse-item-3-cell-1-1" class="pr-3" ><div class="show-scrollbars">
+                <span >
+                    <span style="word-break:break-all;" >batch_identifiers</span>
+                </span>
+            </div></td><td id="section-1-content-block-3-collapse-item-3-cell-1-2" class="pt-0 pl-0 border-top-0" ><div class="show-scrollbars">
+
+
+
+<table
+  id="section-1-content-block-3-collapse-item-3-cell-1-2-content-body"
+  class="table table-sm m-0" 
+  data-toggle="table"
+  
+>
+    
+    
+    
+      
+      
+      
+    
+      <thead hidden>
+        <tr>
+            
+                
+                <th
+                  
+                >
+                  
+                </th>
+            
+        </tr>
+      </thead>
+
+    <tbody>
+      </tbody>
+</table></div></td></tr><tr>
+          <td id="section-1-content-block-3-collapse-item-3-cell-2-1" class="pr-3" ><div class="show-scrollbars">
+                <span >
+                    <span style="word-break:break-all;" >data_asset_name</span>
+                </span>
+            </div></td><td id="section-1-content-block-3-collapse-item-3-cell-2-2" class="" ><div class="show-scrollbars">
+                <span >
+                    <span style="word-break:break-all;" >depot.v_transactions_typees</span>
+                </span>
+            </div></td></tr><tr>
+          <td id="section-1-content-block-3-collapse-item-3-cell-3-1" class="pr-3" ><div class="show-scrollbars">
+                <span >
+                    <span style="word-break:break-all;" >schema_name</span>
+                </span>
+            </div></td><td id="section-1-content-block-3-collapse-item-3-cell-3-2" class="" ><div class="show-scrollbars">
+                <span >
+                    <span style="word-break:break-all;" >depot</span>
+                </span>
+            </div></td></tr><tr>
+          <td id="section-1-content-block-3-collapse-item-3-cell-4-1" class="pr-3" ><div class="show-scrollbars">
+                <span >
+                    <span style="word-break:break-all;" >table_name</span>
+                </span>
+            </div></td><td id="section-1-content-block-3-collapse-item-3-cell-4-2" class="" ><div class="show-scrollbars">
+                <span >
+                    <span style="word-break:break-all;" >v_transactions_typees</span>
+                </span>
+            </div></td></tr><tr>
+          <td id="section-1-content-block-3-collapse-item-3-cell-5-1" class="pr-3" ><div class="show-scrollbars">
+                <span >
+                    <span style="word-break:break-all;" >type</span>
+                </span>
+            </div></td><td id="section-1-content-block-3-collapse-item-3-cell-5-2" class="" ><div class="show-scrollbars">
+                <span >
+                    <span style="word-break:break-all;" >table</span>
+                </span>
+            </div></td></tr></tbody>
+</table>
+    
+  </div>
+</div>
+
+</div>
+        
+    </div>
+</div>
+        
+          <div id="section-2" class="ge-section container-fluid mb-1 pb-1 pl-sm-3 px-0">
+    <div class="row" >
+        
+
+<div id="section-2-content-block-1" class="col-12 p-0" >
+
+    <div id="section-2-content-block-1-header" class="alert alert-secondary" >
+        <div>
+          
+                <h5 class="m-0" >
+                    canal
+                </h5>
+            
+        </div>
+      
+    </div>
+
+</div>
+        
+
+<div id="section-2-content-block-2" class="ml-2 mr-2 mt-0 mb-0 table-responsive" >
+
+    
+
+
+
+<table
+  id="section-2-content-block-2-body"
+  class="table" 
+  data-toggle="table"
+  data-search="True" data-icon-size="sm" 
+>
+    
+    
+    
+      
+    
+      <thead >
+        <tr>
+            
+                
+                <th
+                  data-sortable="True" 
+                >
+                  Status
+                </th>
+            
+                
+                <th
+                  
+                >
+                  Expectation
+                </th>
+            
+                
+                <th
+                  
+                >
+                  Observed Value
+                </th>
+            
+        </tr>
+      </thead>
+
+    <tbody>
+      <tr>
+          <td id="section-2-content-block-2-cell-1-1" ><div class="show-scrollbars">
+                <span >
+                    <i class="fas fa-times text-danger" ></i>
+                </span>
+            </div></td><td id="section-2-content-block-2-cell-1-2" ><div class="show-scrollbars">
+                <span >
+                    C2 : Un canal hors référentiel fait sortir l'opération du périmètre du pilote cartes.
+                </span>
+            
+                <strong class="text-danger" >
+                    <br><br>200 unexpected values found. ≈1.965% of 10180 total rows.
+                </strong>
+            
+
+
+
+<table
+  id="section-2-content-block-2-cell-1-2-content-2-body"
+  class="table-bordered table-sm mt-3" 
+  data-toggle="table"
+  
+>
+    
+    
+    
+      
+    
+      <thead >
+        <tr>
+            
+                
+                <th
+                  
+                >
+                  Unexpected Value
+                </th>
+            
+                
+                <th
+                  
+                >
+                  Count
+                </th>
+            
+                
+                <th
+                  
+                >
+                  id_transaction
+                </th>
+            
+        </tr>
+      </thead>
+
+    <tbody>
+      <tr>
+          <td id="section-2-content-block-2-cell-1-2-content-2-cell-1-1" ><div class="show-scrollbars">Carte</div></td><td id="section-2-content-block-2-cell-1-2-content-2-cell-1-2" ><div class="show-scrollbars">50</div></td><td id="section-2-content-block-2-cell-1-2-content-2-cell-1-3" ><div class="show-scrollbars">TX20260000326, TX20250000600, TX20260000848, TX20260000865, TX20250000980, TX20260001455, TX20250001708, TX20260001808, TX20250001829, TX20250001848, ...</div></td></tr><tr>
+          <td id="section-2-content-block-2-cell-1-2-content-2-cell-2-1" ><div class="show-scrollbars">VIR</div></td><td id="section-2-content-block-2-cell-1-2-content-2-cell-2-2" ><div class="show-scrollbars">50</div></td><td id="section-2-content-block-2-cell-1-2-content-2-cell-2-3" ><div class="show-scrollbars">TX20250000181, TX20260000526, TX20260000684, TX20250000706, TX20260000790, TX20250001191, TX20250001570, TX20260001909, TX20260001947, TX20260002300, ...</div></td></tr><tr>
+          <td id="section-2-content-block-2-cell-1-2-content-2-cell-3-1" ><div class="show-scrollbars">cb</div></td><td id="section-2-content-block-2-cell-1-2-content-2-cell-3-2" ><div class="show-scrollbars">49</div></td><td id="section-2-content-block-2-cell-1-2-content-2-cell-3-3" ><div class="show-scrollbars">TX20260000109, TX20260000289, TX20260000639, TX20250000847, TX20260000854, TX20250001171, TX20260001285, TX20260001711, TX20260001745, TX20260001820, ...</div></td></tr><tr>
+          <td id="section-2-content-block-2-cell-1-2-content-2-cell-4-1" ><div class="show-scrollbars">mobile</div></td><td id="section-2-content-block-2-cell-1-2-content-2-cell-4-2" ><div class="show-scrollbars">51</div></td><td id="section-2-content-block-2-cell-1-2-content-2-cell-4-3" ><div class="show-scrollbars">TX20250000107, TX20260000318, TX20250000823, TX20260000920, TX20260001193, TX20250001268, TX20260001370, TX20260002237, TX20250002239, TX20260002305, ...</div></td></tr></tbody>
+</table>
+
+
+  
+  
+
+
+
+
+
+
+<div id="section-2-content-block-2-cell-1-2-content-3-parent" >
+  
+    <p class="m-0">
+      <a data-toggle="collapse" href="#section-2-content-block-2-cell-1-2-content-3-collapse-body-a44de550-ae84-4745-878a-75986f3b5615" aria-expanded="false" aria-controls="section-2-content-block-2-cell-1-2-content-3-collapse-body" >
+        To retrieve all unexpected values...
+      </a>
+    </p>
+  
+
+  <div id=section-2-content-block-2-cell-1-2-content-3-collapse-body-a44de550-ae84-4745-878a-75986f3b5615 class="collapse m-2" >
+    
+    
+    
+      
+      
+      
+                <code >
+                    SELECT id_transaction, canal <br>FROM depot.v_transactions_typees <br>WHERE canal IS NOT NULL AND (canal NOT IN ('CARTE', 'VIREMENT_INSTANTANE', 'MOBILE'));
+                </code>
+            
+    
+  </div>
+</div></div></td><td id="section-2-content-block-2-cell-1-3" ><div class="show-scrollbars">≈1.9646% unexpected</div></td></tr></tbody>
+</table>
+
+</div>
+        
+    </div>
+</div>
+        
+          <div id="section-3" class="ge-section container-fluid mb-1 pb-1 pl-sm-3 px-0">
+    <div class="row" >
+        
+
+<div id="section-3-content-block-1" class="col-12 p-0" >
+
+    <div id="section-3-content-block-1-header" class="alert alert-secondary" >
+        <div>
+          
+                <h5 class="m-0" >
+                    cin
+                </h5>
+            
+        </div>
+      
+    </div>
+
+</div>
+        
+
+<div id="section-3-content-block-2" class="ml-2 mr-2 mt-0 mb-0 table-responsive" >
+
+    
+
+
+
+<table
+  id="section-3-content-block-2-body"
+  class="table" 
+  data-toggle="table"
+  data-search="True" data-icon-size="sm" 
+>
+    
+    
+    
+      
+    
+      <thead >
+        <tr>
+            
+                
+                <th
+                  data-sortable="True" 
+                >
+                  Status
+                </th>
+            
+                
+                <th
+                  
+                >
+                  Expectation
+                </th>
+            
+                
+                <th
+                  
+                >
+                  Observed Value
+                </th>
+            
+        </tr>
+      </thead>
+
+    <tbody>
+      <tr>
+          <td id="section-3-content-block-2-cell-1-1" ><div class="show-scrollbars">
+                <span >
+                    <i class="fas fa-times text-danger" ></i>
+                </span>
+            </div></td><td id="section-3-content-block-2-cell-1-2" ><div class="show-scrollbars">
+                <span >
+                    C1 : Sans CIN le client ne peut pas être rapproché d'un canal à l'autre.
+                </span>
+            
+                <strong class="text-danger" >
+                    <br><br>150 unexpected values found. ≈1.473% of 10180 total rows.
+                </strong>
+            
+
+
+
+<table
+  id="section-3-content-block-2-cell-1-2-content-2-body"
+  class="table-bordered table-sm mt-3" 
+  data-toggle="table"
+  
+>
+    
+    
+    
+      
+    
+      <thead >
+        <tr>
+            
+                
+                <th
+                  
+                >
+                  Unexpected Value
+                </th>
+            
+                
+                <th
+                  
+                >
+                  Count
+                </th>
+            
+                
+                <th
+                  
+                >
+                  id_transaction
+                </th>
+            
+        </tr>
+      </thead>
+
+    <tbody>
+      <tr>
+          <td id="section-3-content-block-2-cell-1-2-content-2-cell-1-1" ><div class="show-scrollbars">null</div></td><td id="section-3-content-block-2-cell-1-2-content-2-cell-1-2" ><div class="show-scrollbars">150</div></td><td id="section-3-content-block-2-cell-1-2-content-2-cell-1-3" ><div class="show-scrollbars">TX20260000048, TX20260000063, TX20250000070, TX20250000203, TX20260000350, TX20250000367, TX20260000430, TX20260000658, TX20250000689, TX20260000783, ...</div></td></tr></tbody>
+</table>
+
+
+  
+  
+
+
+
+
+
+
+<div id="section-3-content-block-2-cell-1-2-content-3-parent" >
+  
+    <p class="m-0">
+      <a data-toggle="collapse" href="#section-3-content-block-2-cell-1-2-content-3-collapse-body-a44de550-ae84-4745-878a-75986f3b5615" aria-expanded="false" aria-controls="section-3-content-block-2-cell-1-2-content-3-collapse-body" >
+        To retrieve all unexpected values...
+      </a>
+    </p>
+  
+
+  <div id=section-3-content-block-2-cell-1-2-content-3-collapse-body-a44de550-ae84-4745-878a-75986f3b5615 class="collapse m-2" >
+    
+    
+    
+      
+      
+      
+                <code >
+                    SELECT id_transaction, cin <br>FROM depot.v_transactions_typees <br>WHERE cin IS NULL;
+                </code>
+            
+    
+  </div>
+</div></div></td><td id="section-3-content-block-2-cell-1-3" ><div class="show-scrollbars">≈98.527% not null</div></td></tr></tbody>
+</table>
+
+</div>
+        
+    </div>
+</div>
+        
+          <div id="section-4" class="ge-section container-fluid mb-1 pb-1 pl-sm-3 px-0">
+    <div class="row" >
+        
+
+<div id="section-4-content-block-1" class="col-12 p-0" >
+
+    <div id="section-4-content-block-1-header" class="alert alert-secondary" >
+        <div>
+          
+                <h5 class="m-0" >
+                    devise
+                </h5>
+            
+        </div>
+      
+    </div>
+
+</div>
+        
+
+<div id="section-4-content-block-2" class="ml-2 mr-2 mt-0 mb-0 table-responsive" >
+
+    
+
+
+
+<table
+  id="section-4-content-block-2-body"
+  class="table" 
+  data-toggle="table"
+  data-search="True" data-icon-size="sm" 
+>
+    
+    
+    
+      
+    
+      <thead >
+        <tr>
+            
+                
+                <th
+                  data-sortable="True" 
+                >
+                  Status
+                </th>
+            
+                
+                <th
+                  
+                >
+                  Expectation
+                </th>
+            
+                
+                <th
+                  
+                >
+                  Observed Value
+                </th>
+            
+        </tr>
+      </thead>
+
+    <tbody>
+      <tr>
+          <td id="section-4-content-block-2-cell-1-1" ><div class="show-scrollbars">
+                <span >
+                    <i class="fas fa-times text-danger" ></i>
+                </span>
+            </div></td><td id="section-4-content-block-2-cell-1-2" ><div class="show-scrollbars">
+                <span >
+                    C3 : Toutes les opérations du périmètre sont en dirhams ; une autre écriture empêche les agrégats.
+                </span>
+            
+                <strong class="text-danger" >
+                    <br><br>100 unexpected values found. ≈0.9823% of 10180 total rows.
+                </strong>
+            
+
+
+
+<table
+  id="section-4-content-block-2-cell-1-2-content-2-body"
+  class="table-bordered table-sm mt-3" 
+  data-toggle="table"
+  
+>
+    
+    
+    
+      
+    
+      <thead >
+        <tr>
+            
+                
+                <th
+                  
+                >
+                  Unexpected Value
+                </th>
+            
+                
+                <th
+                  
+                >
+                  Count
+                </th>
+            
+                
+                <th
+                  
+                >
+                  id_transaction
+                </th>
+            
+        </tr>
+      </thead>
+
+    <tbody>
+      <tr>
+          <td id="section-4-content-block-2-cell-1-2-content-2-cell-1-1" ><div class="show-scrollbars">DH</div></td><td id="section-4-content-block-2-cell-1-2-content-2-cell-1-2" ><div class="show-scrollbars">28</div></td><td id="section-4-content-block-2-cell-1-2-content-2-cell-1-3" ><div class="show-scrollbars">TX20250000380, TX20250000941, TX20250000954, TX20250001094, TX20250001618, TX20250002008, TX20250002355, TX20250002683, TX20260002810, TX20260002962, ...</div></td></tr><tr>
+          <td id="section-4-content-block-2-cell-1-2-content-2-cell-2-1" ><div class="show-scrollbars">Dh</div></td><td id="section-4-content-block-2-cell-1-2-content-2-cell-2-2" ><div class="show-scrollbars">30</div></td><td id="section-4-content-block-2-cell-1-2-content-2-cell-2-3" ><div class="show-scrollbars">TX20250000004, TX20250000460, TX20250000887, TX20260001110, TX20250001117, TX20250002186, TX20260003521, TX20260003687, TX20260003750, TX20260004123, ...</div></td></tr><tr>
+          <td id="section-4-content-block-2-cell-1-2-content-2-cell-3-1" ><div class="show-scrollbars">mad</div></td><td id="section-4-content-block-2-cell-1-2-content-2-cell-3-2" ><div class="show-scrollbars">17</div></td><td id="section-4-content-block-2-cell-1-2-content-2-cell-3-3" ><div class="show-scrollbars">TX20250000068, TX20260000293, TX20250001317, TX20250001705, TX20250001882, TX20250002932, TX20250003149, TX20260003247, TX20250003344, TX20250004461, ...</div></td></tr><tr>
+          <td id="section-4-content-block-2-cell-1-2-content-2-cell-4-1" ><div class="show-scrollbars">€</div></td><td id="section-4-content-block-2-cell-1-2-content-2-cell-4-2" ><div class="show-scrollbars">25</div></td><td id="section-4-content-block-2-cell-1-2-content-2-cell-4-3" ><div class="show-scrollbars">TX20260000749, TX20250000902, TX20250000911, TX20250001065, TX20250001111, TX20250002019, TX20250002185, TX20260002849, TX20250003135, TX20260003807, ...</div></td></tr></tbody>
+</table>
+
+
+  
+  
+
+
+
+
+
+
+<div id="section-4-content-block-2-cell-1-2-content-3-parent" >
+  
+    <p class="m-0">
+      <a data-toggle="collapse" href="#section-4-content-block-2-cell-1-2-content-3-collapse-body-a44de550-ae84-4745-878a-75986f3b5615" aria-expanded="false" aria-controls="section-4-content-block-2-cell-1-2-content-3-collapse-body" >
+        To retrieve all unexpected values...
+      </a>
+    </p>
+  
+
+  <div id=section-4-content-block-2-cell-1-2-content-3-collapse-body-a44de550-ae84-4745-878a-75986f3b5615 class="collapse m-2" >
+    
+    
+    
+      
+      
+      
+                <code >
+                    SELECT id_transaction, devise <br>FROM depot.v_transactions_typees <br>WHERE devise IS NOT NULL AND (devise NOT IN ('MAD'));
+                </code>
+            
+    
+  </div>
+</div></div></td><td id="section-4-content-block-2-cell-1-3" ><div class="show-scrollbars">≈0.98232% unexpected</div></td></tr></tbody>
+</table>
+
+</div>
+        
+    </div>
+</div>
+        
+          <div id="section-5" class="ge-section container-fluid mb-1 pb-1 pl-sm-3 px-0">
+    <div class="row" >
+        
+
+<div id="section-5-content-block-1" class="col-12 p-0" >
+
+    <div id="section-5-content-block-1-header" class="alert alert-secondary" >
+        <div>
+          
+                <h5 class="m-0" >
+                    email
+                </h5>
+            
+        </div>
+      
+    </div>
+
+</div>
+        
+
+<div id="section-5-content-block-2" class="ml-2 mr-2 mt-0 mb-0 table-responsive" >
+
+    
+
+
+
+<table
+  id="section-5-content-block-2-body"
+  class="table" 
+  data-toggle="table"
+  data-search="True" data-icon-size="sm" 
+>
+    
+    
+    
+      
+    
+      <thead >
+        <tr>
+            
+                
+                <th
+                  data-sortable="True" 
+                >
+                  Status
+                </th>
+            
+                
+                <th
+                  
+                >
+                  Expectation
+                </th>
+            
+                
+                <th
+                  
+                >
+                  Observed Value
+                </th>
+            
+        </tr>
+      </thead>
+
+    <tbody>
+      <tr>
+          <td id="section-5-content-block-2-cell-1-1" ><div class="show-scrollbars">
+                <span >
+                    <i class="fas fa-times text-danger" ></i>
+                </span>
+            </div></td><td id="section-5-content-block-2-cell-1-2" ><div class="show-scrollbars">
+                <span >
+                    C6 : L'e-mail sert à prévenir le client en cas d'opération suspecte.
+                </span>
+            
+                <strong class="text-danger" >
+                    <br><br>100 unexpected values found. ≈0.9823% of 10180 total rows.
+                </strong>
+            
+
+
+
+<table
+  id="section-5-content-block-2-cell-1-2-content-2-body"
+  class="table-bordered table-sm mt-3" 
+  data-toggle="table"
+  
+>
+    
+    
+    
+      
+    
+      <thead >
+        <tr>
+            
+                
+                <th
+                  
+                >
+                  Unexpected Value
+                </th>
+            
+                
+                <th
+                  
+                >
+                  Count
+                </th>
+            
+                
+                <th
+                  
+                >
+                  id_transaction
+                </th>
+            
+        </tr>
+      </thead>
+
+    <tbody>
+      <tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-1-1" ><div class="show-scrollbars">a.amzil23exemple.ma</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-1-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-1-3" ><div class="show-scrollbars">TX20250006669</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-2-1" ><div class="show-scrollbars">a.cherkaoui2@</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-2-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-2-3" ><div class="show-scrollbars">TX20260003142</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-3-1" ><div class="show-scrollbars">a.chraibi2@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-3-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-3-3" ><div class="show-scrollbars">TX20260001658</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-4-1" ><div class="show-scrollbars">a.elidrissi58@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-4-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-4-3" ><div class="show-scrollbars">TX20260009513</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-5-1" ><div class="show-scrollbars">a.elmansouri49exemple.ma</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-5-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-5-3" ><div class="show-scrollbars">TX20260009484</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-6-1" ><div class="show-scrollbars">a.fassifihri39@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-6-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-6-3" ><div class="show-scrollbars">TX20260004092</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-7-1" ><div class="show-scrollbars">a.sqalli18@</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-7-2" ><div class="show-scrollbars">2</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-7-3" ><div class="show-scrollbars">TX20260002456, TX20250006701</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-8-1" ><div class="show-scrollbars">a.squalli75@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-8-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-8-3" ><div class="show-scrollbars">TX20260008021</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-9-1" ><div class="show-scrollbars">f.aitouahmane11exemple.ma</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-9-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-9-3" ><div class="show-scrollbars">TX20260006143</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-10-1" ><div class="show-scrollbars">f.lamrani55@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-10-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-10-3" ><div class="show-scrollbars">TX20250008450</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-11-1" ><div class="show-scrollbars">g.bennani98exemple.ma</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-11-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-11-3" ><div class="show-scrollbars">TX20250004041</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-12-1" ><div class="show-scrollbars">g.fassifihri26@</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-12-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-12-3" ><div class="show-scrollbars">TX20260001845</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-13-1" ><div class="show-scrollbars">g.naciri22@</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-13-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-13-3" ><div class="show-scrollbars">TX20260005234</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-14-1" ><div class="show-scrollbars">h.alaoui50exemple.ma</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-14-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-14-3" ><div class="show-scrollbars">TX20250009260</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-15-1" ><div class="show-scrollbars">h.alaoui75exemple.ma</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-15-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-15-3" ><div class="show-scrollbars">TX20250007535</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-16-1" ><div class="show-scrollbars">h.amzil20@</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-16-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-16-3" ><div class="show-scrollbars">TX20250009426</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-17-1" ><div class="show-scrollbars">h.bakkali27exemple.ma</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-17-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-17-3" ><div class="show-scrollbars">TX20250008436</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-18-1" ><div class="show-scrollbars">h.belkadi50@</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-18-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-18-3" ><div class="show-scrollbars">TX20260000701</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-19-1" ><div class="show-scrollbars">h.benjelloun56@</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-19-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-19-3" ><div class="show-scrollbars">TX20260008897</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-20-1" ><div class="show-scrollbars">h.bennani98@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-20-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-20-3" ><div class="show-scrollbars">TX20250006566</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-21-1" ><div class="show-scrollbars">h.cherkaoui66exemple.ma</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-21-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-21-3" ><div class="show-scrollbars">TX20260002068</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-22-1" ><div class="show-scrollbars">h.elamrani32@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-22-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-22-3" ><div class="show-scrollbars">TX20250001167</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-23-1" ><div class="show-scrollbars">h.elamrani76@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-23-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-23-3" ><div class="show-scrollbars">TX20250009830</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-24-1" ><div class="show-scrollbars">h.lahlou35exemple.ma</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-24-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-24-3" ><div class="show-scrollbars">TX20260009546</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-25-1" ><div class="show-scrollbars">h.lamrani97@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-25-2" ><div class="show-scrollbars">2</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-25-3" ><div class="show-scrollbars">TX20250000662, TX20260007746</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-26-1" ><div class="show-scrollbars">h.naciri66@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-26-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-26-3" ><div class="show-scrollbars">TX20250002996</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-27-1" ><div class="show-scrollbars">h.ouazzani51exemple.ma</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-27-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-27-3" ><div class="show-scrollbars">TX20250008563</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-28-1" ><div class="show-scrollbars">h.tahiri21@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-28-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-28-3" ><div class="show-scrollbars">TX20250005088</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-29-1" ><div class="show-scrollbars">h.tahiri55@</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-29-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-29-3" ><div class="show-scrollbars">TX20260006464</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-30-1" ><div class="show-scrollbars">h.ziani7exemple.ma</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-30-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-30-3" ><div class="show-scrollbars">TX20250006937</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-31-1" ><div class="show-scrollbars">h.ziani93@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-31-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-31-3" ><div class="show-scrollbars">TX20260003290</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-32-1" ><div class="show-scrollbars">i.belkadi32exemple.ma</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-32-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-32-3" ><div class="show-scrollbars">TX20250003765</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-33-1" ><div class="show-scrollbars">i.chraibi27@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-33-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-33-3" ><div class="show-scrollbars">TX20260009975</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-34-1" ><div class="show-scrollbars">i.elouardi73exemple.ma</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-34-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-34-3" ><div class="show-scrollbars">TX20250004028</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-35-1" ><div class="show-scrollbars">k.bakkali56@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-35-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-35-3" ><div class="show-scrollbars">TX20260001146</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-36-1" ><div class="show-scrollbars">k.bakkali98@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-36-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-36-3" ><div class="show-scrollbars">TX20250003257</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-37-1" ><div class="show-scrollbars">k.benjelloun76exemple.ma</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-37-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-37-3" ><div class="show-scrollbars">TX20260009041</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-38-1" ><div class="show-scrollbars">k.elidrissi98@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-38-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-38-3" ><div class="show-scrollbars">TX20260003849</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-39-1" ><div class="show-scrollbars">k.elouardi5exemple.ma</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-39-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-39-3" ><div class="show-scrollbars">TX20260006845</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-40-1" ><div class="show-scrollbars">k.mouline73@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-40-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-40-3" ><div class="show-scrollbars">TX20260005134</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-41-1" ><div class="show-scrollbars">l.belkadi2exemple.ma</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-41-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-41-3" ><div class="show-scrollbars">TX20260000334</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-42-1" ><div class="show-scrollbars">l.bennani79@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-42-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-42-3" ><div class="show-scrollbars">TX20260000544</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-43-1" ><div class="show-scrollbars">l.cherkaoui95@</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-43-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-43-3" ><div class="show-scrollbars">TX20260003855</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-44-1" ><div class="show-scrollbars">l.elmansouri37exemple.ma</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-44-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-44-3" ><div class="show-scrollbars">TX20260007453</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-45-1" ><div class="show-scrollbars">l.mouline3@</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-45-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-45-3" ><div class="show-scrollbars">TX20250008081</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-46-1" ><div class="show-scrollbars">l.mouline3@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-46-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-46-3" ><div class="show-scrollbars">TX20260002120</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-47-1" ><div class="show-scrollbars">l.tazi35@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-47-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-47-3" ><div class="show-scrollbars">TX20260001419</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-48-1" ><div class="show-scrollbars">m.benkirane94@</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-48-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-48-3" ><div class="show-scrollbars">TX20250006161</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-49-1" ><div class="show-scrollbars">m.elamrani99@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-49-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-49-3" ><div class="show-scrollbars">TX20250005300</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-50-1" ><div class="show-scrollbars">m.lahlou53@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-50-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-50-3" ><div class="show-scrollbars">TX20260004509</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-51-1" ><div class="show-scrollbars">m.sqalli72@</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-51-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-51-3" ><div class="show-scrollbars">TX20260006782</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-52-1" ><div class="show-scrollbars">m.squalli28@</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-52-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-52-3" ><div class="show-scrollbars">TX20250005291</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-53-1" ><div class="show-scrollbars">n.bennani3@</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-53-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-53-3" ><div class="show-scrollbars">TX20260008952</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-54-1" ><div class="show-scrollbars">n.berrada97@</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-54-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-54-3" ><div class="show-scrollbars">TX20250009416</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-55-1" ><div class="show-scrollbars">n.squalli9@</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-55-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-55-3" ><div class="show-scrollbars">TX20260002922</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-56-1" ><div class="show-scrollbars">o.alaoui71@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-56-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-56-3" ><div class="show-scrollbars">TX20260009805</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-57-1" ><div class="show-scrollbars">o.belkadi27@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-57-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-57-3" ><div class="show-scrollbars">TX20250000543</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-58-1" ><div class="show-scrollbars">o.cherkaoui24exemple.ma</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-58-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-58-3" ><div class="show-scrollbars">TX20260000153</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-59-1" ><div class="show-scrollbars">o.lahlou2@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-59-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-59-3" ><div class="show-scrollbars">TX20260009831</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-60-1" ><div class="show-scrollbars">o.mouline12@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-60-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-60-3" ><div class="show-scrollbars">TX20250009526</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-61-1" ><div class="show-scrollbars">o.naciri64exemple.ma</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-61-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-61-3" ><div class="show-scrollbars">TX20250002372</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-62-1" ><div class="show-scrollbars">o.ouazzani31@</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-62-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-62-3" ><div class="show-scrollbars">TX20250008636</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-63-1" ><div class="show-scrollbars">r.aitouahmane26@</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-63-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-63-3" ><div class="show-scrollbars">TX20260009456</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-64-1" ><div class="show-scrollbars">r.bakkali31exemple.ma</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-64-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-64-3" ><div class="show-scrollbars">TX20250009843</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-65-1" ><div class="show-scrollbars">r.bennani2@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-65-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-65-3" ><div class="show-scrollbars">TX20250004459</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-66-1" ><div class="show-scrollbars">r.elamrani41@</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-66-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-66-3" ><div class="show-scrollbars">TX20250004485</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-67-1" ><div class="show-scrollbars">r.elouardi59exemple.ma</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-67-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-67-3" ><div class="show-scrollbars">TX20250002742</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-68-1" ><div class="show-scrollbars">r.hajji68@</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-68-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-68-3" ><div class="show-scrollbars">TX20250002039</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-69-1" ><div class="show-scrollbars">r.hajji68exemple.ma</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-69-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-69-3" ><div class="show-scrollbars">TX20250001733</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-70-1" ><div class="show-scrollbars">r.ouazzani23@</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-70-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-70-3" ><div class="show-scrollbars">TX20250006468</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-71-1" ><div class="show-scrollbars">r.tahiri91exemple.ma</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-71-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-71-3" ><div class="show-scrollbars">TX20250005066</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-72-1" ><div class="show-scrollbars">s.amzil26@</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-72-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-72-3" ><div class="show-scrollbars">TX20260002836</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-73-1" ><div class="show-scrollbars">s.bakkali11@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-73-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-73-3" ><div class="show-scrollbars">TX20250007675</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-74-1" ><div class="show-scrollbars">s.bakkali90@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-74-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-74-3" ><div class="show-scrollbars">TX20250006668</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-75-1" ><div class="show-scrollbars">s.benjelloun20exemple.ma</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-75-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-75-3" ><div class="show-scrollbars">TX20260009707</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-76-1" ><div class="show-scrollbars">s.benkirane64exemple.ma</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-76-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-76-3" ><div class="show-scrollbars">TX20260002644</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-77-1" ><div class="show-scrollbars">s.benkirane98exemple.ma</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-77-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-77-3" ><div class="show-scrollbars">TX20250002356</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-78-1" ><div class="show-scrollbars">s.berrada36exemple.ma</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-78-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-78-3" ><div class="show-scrollbars">TX20260007297</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-79-1" ><div class="show-scrollbars">s.bouzid24@</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-79-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-79-3" ><div class="show-scrollbars">TX20250005273</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-80-1" ><div class="show-scrollbars">s.bouzid24exemple.ma</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-80-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-80-3" ><div class="show-scrollbars">TX20250003040</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-81-1" ><div class="show-scrollbars">s.elidrissi23exemple.ma</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-81-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-81-3" ><div class="show-scrollbars">TX20250005613</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-82-1" ><div class="show-scrollbars">s.kettani62@</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-82-2" ><div class="show-scrollbars">2</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-82-3" ><div class="show-scrollbars">TX20250000049, TX20260000487</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-83-1" ><div class="show-scrollbars">s.lahlou34exemple.ma</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-83-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-83-3" ><div class="show-scrollbars">TX20250005981</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-84-1" ><div class="show-scrollbars">s.ouazzani58@</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-84-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-84-3" ><div class="show-scrollbars">TX20250008969</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-85-1" ><div class="show-scrollbars">s.raji65@</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-85-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-85-3" ><div class="show-scrollbars">TX20250005067</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-86-1" ><div class="show-scrollbars">s.sqalli21exemple.ma</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-86-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-86-3" ><div class="show-scrollbars">TX20250001836</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-87-1" ><div class="show-scrollbars">s.squalli87@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-87-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-87-3" ><div class="show-scrollbars">TX20250004590</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-88-1" ><div class="show-scrollbars">s.tahiri26@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-88-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-88-3" ><div class="show-scrollbars">TX20250003778</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-89-1" ><div class="show-scrollbars">s.tazi71@</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-89-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-89-3" ><div class="show-scrollbars">TX20260007566</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-90-1" ><div class="show-scrollbars">s.ziani87@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-90-2" ><div class="show-scrollbars">2</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-90-3" ><div class="show-scrollbars">TX20260001503, TX20260007705</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-91-1" ><div class="show-scrollbars">y.belkadi10@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-91-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-91-3" ><div class="show-scrollbars">TX20250003274</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-92-1" ><div class="show-scrollbars">y.belkadi82@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-92-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-92-3" ><div class="show-scrollbars">TX20250002336</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-93-1" ><div class="show-scrollbars">y.naciri41@</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-93-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-93-3" ><div class="show-scrollbars">TX20250009545</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-94-1" ><div class="show-scrollbars">y.raji45@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-94-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-94-3" ><div class="show-scrollbars">TX20260008364</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-95-1" ><div class="show-scrollbars">z.lahlou8exemple.ma</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-95-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-95-3" ><div class="show-scrollbars">TX20250007894</div></td></tr><tr>
+          <td id="section-5-content-block-2-cell-1-2-content-2-cell-96-1" ><div class="show-scrollbars">z.sqalli56@exemple</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-96-2" ><div class="show-scrollbars">1</div></td><td id="section-5-content-block-2-cell-1-2-content-2-cell-96-3" ><div class="show-scrollbars">TX20250003715</div></td></tr></tbody>
+</table>
+
+
+  
+  
+
+
+
+
+
+
+<div id="section-5-content-block-2-cell-1-2-content-3-parent" >
+  
+    <p class="m-0">
+      <a data-toggle="collapse" href="#section-5-content-block-2-cell-1-2-content-3-collapse-body-a44de550-ae84-4745-878a-75986f3b5615" aria-expanded="false" aria-controls="section-5-content-block-2-cell-1-2-content-3-collapse-body" >
+        To retrieve all unexpected values...
+      </a>
+    </p>
+  
+
+  <div id=section-5-content-block-2-cell-1-2-content-3-collapse-body-a44de550-ae84-4745-878a-75986f3b5615 class="collapse m-2" >
+    
+    
+    
+      
+      
+      
+                <code >
+                    SELECT id_transaction, email <br>FROM depot.v_transactions_typees <br>WHERE email IS NOT NULL AND NOT (email ~ '^[^@\s]+@[^@\s]+\.[a-z]{2,}$');
+                </code>
+            
+    
+  </div>
+</div></div></td><td id="section-5-content-block-2-cell-1-3" ><div class="show-scrollbars">≈0.98232% unexpected</div></td></tr></tbody>
+</table>
+
+</div>
+        
+    </div>
+</div>
+        
+          <div id="section-6" class="ge-section container-fluid mb-1 pb-1 pl-sm-3 px-0">
+    <div class="row" >
+        
+
+<div id="section-6-content-block-1" class="col-12 p-0" >
+
+    <div id="section-6-content-block-1-header" class="alert alert-secondary" >
+        <div>
+          
+                <h5 class="m-0" >
+                    horodatage_parse
+                </h5>
+            
+        </div>
+      
+    </div>
+
+</div>
+        
+
+<div id="section-6-content-block-2" class="ml-2 mr-2 mt-0 mb-0 table-responsive" >
+
+    
+
+
+
+<table
+  id="section-6-content-block-2-body"
+  class="table" 
+  data-toggle="table"
+  data-search="True" data-icon-size="sm" 
+>
+    
+    
+    
+      
+    
+      <thead >
+        <tr>
+            
+                
+                <th
+                  data-sortable="True" 
+                >
+                  Status
+                </th>
+            
+                
+                <th
+                  
+                >
+                  Expectation
+                </th>
+            
+                
+                <th
+                  
+                >
+                  Observed Value
+                </th>
+            
+        </tr>
+      </thead>
+
+    <tbody>
+      <tr>
+          <td id="section-6-content-block-2-cell-1-1" ><div class="show-scrollbars">
+                <span >
+                    <i class="fas fa-times text-danger" ></i>
+                </span>
+            </div></td><td id="section-6-content-block-2-cell-1-2" ><div class="show-scrollbars">
+                <span >
+                    C5 : Une date dans le futur ou en 1900 sort l'opération de la fenêtre d'historique.
+                </span>
+            
+                <strong class="text-danger" >
+                    <br><br>30 unexpected values found. ≈0.3155% of 10180 total rows.
+                </strong>
+            
+
+
+
+<table
+  id="section-6-content-block-2-cell-1-2-content-2-body"
+  class="table-bordered table-sm mt-3" 
+  data-toggle="table"
+  
+>
+    
+    
+    
+      
+    
+      <thead >
+        <tr>
+            
+                
+                <th
+                  
+                >
+                  Unexpected Value
+                </th>
+            
+                
+                <th
+                  
+                >
+                  Count
+                </th>
+            
+                
+                <th
+                  
+                >
+                  id_transaction
+                </th>
+            
+        </tr>
+      </thead>
+
+    <tbody>
+      <tr>
+          <td id="section-6-content-block-2-cell-1-2-content-2-cell-1-1" ><div class="show-scrollbars">1900-01-01T00:00:00</div></td><td id="section-6-content-block-2-cell-1-2-content-2-cell-1-2" ><div class="show-scrollbars">19</div></td><td id="section-6-content-block-2-cell-1-2-content-2-cell-1-3" ><div class="show-scrollbars">TX20250000207, TX20260001418, TX20250002070, TX20250002708, TX20250002957, TX20260003031, TX20260003115, TX20260003192, TX20250004353, TX20250004677, ...</div></td></tr><tr>
+          <td id="section-6-content-block-2-cell-1-2-content-2-cell-2-1" ><div class="show-scrollbars">2031-06-15T10:20:00</div></td><td id="section-6-content-block-2-cell-1-2-content-2-cell-2-2" ><div class="show-scrollbars">11</div></td><td id="section-6-content-block-2-cell-1-2-content-2-cell-2-3" ><div class="show-scrollbars">TX20250001774, TX20260002010, TX20250003022, TX20260003296, TX20250003400, TX20260004542, TX20260006772, TX20260007272, TX20260007461, TX20260008769, ...</div></td></tr></tbody>
+</table>
+
+
+  
+  
+
+
+
+
+
+
+<div id="section-6-content-block-2-cell-1-2-content-3-parent" >
+  
+    <p class="m-0">
+      <a data-toggle="collapse" href="#section-6-content-block-2-cell-1-2-content-3-collapse-body-a44de550-ae84-4745-878a-75986f3b5615" aria-expanded="false" aria-controls="section-6-content-block-2-cell-1-2-content-3-collapse-body" >
+        To retrieve all unexpected values...
+      </a>
+    </p>
+  
+
+  <div id=section-6-content-block-2-cell-1-2-content-3-collapse-body-a44de550-ae84-4745-878a-75986f3b5615 class="collapse m-2" >
+    
+    
+    
+      
+      
+      
+                <code >
+                    SELECT id_transaction, horodatage_parse <br>FROM depot.v_transactions_typees <br>WHERE horodatage_parse IS NOT NULL AND NOT (horodatage_parse >= datetime.datetime(2025, 1, 1, 0, 0) AND horodatage_parse <= datetime.datetime(2026, 12, 20, 23, 59, 59));
+                </code>
+            
+    
+  </div>
+</div></div></td><td id="section-6-content-block-2-cell-1-3" ><div class="show-scrollbars">≈0.31546% unexpected</div></td></tr></tbody>
+</table>
+
+</div>
+        
+    </div>
+</div>
+        
+          <div id="section-7" class="ge-section container-fluid mb-1 pb-1 pl-sm-3 px-0">
+    <div class="row" >
+        
+
+<div id="section-7-content-block-1" class="col-12 p-0" >
+
+    <div id="section-7-content-block-1-header" class="alert alert-secondary" >
+        <div>
+          
+                <h5 class="m-0" >
+                    montant
+                </h5>
+            
+        </div>
+      
+    </div>
+
+</div>
+        
+
+<div id="section-7-content-block-2" class="ml-2 mr-2 mt-0 mb-0 table-responsive" >
+
+    
+
+
+
+<table
+  id="section-7-content-block-2-body"
+  class="table" 
+  data-toggle="table"
+  data-search="True" data-icon-size="sm" 
+>
+    
+    
+    
+      
+    
+      <thead >
+        <tr>
+            
+                
+                <th
+                  data-sortable="True" 
+                >
+                  Status
+                </th>
+            
+                
+                <th
+                  
+                >
+                  Expectation
+                </th>
+            
+                
+                <th
+                  
+                >
+                  Observed Value
+                </th>
+            
+        </tr>
+      </thead>
+
+    <tbody>
+      <tr>
+          <td id="section-7-content-block-2-cell-1-1" ><div class="show-scrollbars">
+                <span >
+                    <i class="fas fa-times text-danger" ></i>
+                </span>
+            </div></td><td id="section-7-content-block-2-cell-1-2" ><div class="show-scrollbars">
+                <span >
+                    C8 : Un montant écrit à la française (« 1 250,50 ») n'est pas lisible par les traitements et devient vide une fois converti.
+                </span>
+            
+                <strong class="text-danger" >
+                    <br><br>150 unexpected values found. ≈1.491% of 10180 total rows.
+                </strong>
+            
+
+
+
+<table
+  id="section-7-content-block-2-cell-1-2-content-2-body"
+  class="table-bordered table-sm mt-3" 
+  data-toggle="table"
+  
+>
+    
+    
+    
+      
+    
+      <thead >
+        <tr>
+            
+                
+                <th
+                  
+                >
+                  Unexpected Value
+                </th>
+            
+                
+                <th
+                  
+                >
+                  Count
+                </th>
+            
+                
+                <th
+                  
+                >
+                  id_transaction
+                </th>
+            
+        </tr>
+      </thead>
+
+    <tbody>
+      <tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-1-1" ><div class="show-scrollbars">1 110,33</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-1-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-1-3" ><div class="show-scrollbars">TX20250005863</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-2-1" ><div class="show-scrollbars">1 282,47</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-2-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-2-3" ><div class="show-scrollbars">TX20250004635</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-3-1" ><div class="show-scrollbars">1 657,87</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-3-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-3-3" ><div class="show-scrollbars">TX20250009325</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-4-1" ><div class="show-scrollbars">1 741,43</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-4-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-4-3" ><div class="show-scrollbars">TX20250004435</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-5-1" ><div class="show-scrollbars">1 893,99</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-5-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-5-3" ><div class="show-scrollbars">TX20260005607</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-6-1" ><div class="show-scrollbars">100,60</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-6-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-6-3" ><div class="show-scrollbars">TX20250002403</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-7-1" ><div class="show-scrollbars">103,85</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-7-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-7-3" ><div class="show-scrollbars">TX20250006493</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-8-1" ><div class="show-scrollbars">105,62</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-8-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-8-3" ><div class="show-scrollbars">TX20250002185</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-9-1" ><div class="show-scrollbars">107,34</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-9-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-9-3" ><div class="show-scrollbars">TX20250003913</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-10-1" ><div class="show-scrollbars">111,19</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-10-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-10-3" ><div class="show-scrollbars">TX20260009538</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-11-1" ><div class="show-scrollbars">121,96</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-11-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-11-3" ><div class="show-scrollbars">TX20250009078</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-12-1" ><div class="show-scrollbars">127,16</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-12-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-12-3" ><div class="show-scrollbars">TX20260002953</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-13-1" ><div class="show-scrollbars">133,44</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-13-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-13-3" ><div class="show-scrollbars">TX20260005175</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-14-1" ><div class="show-scrollbars">140,00</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-14-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-14-3" ><div class="show-scrollbars">TX20250008607</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-15-1" ><div class="show-scrollbars">142,01</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-15-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-15-3" ><div class="show-scrollbars">TX20250002292</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-16-1" ><div class="show-scrollbars">143,89</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-16-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-16-3" ><div class="show-scrollbars">TX20250001074</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-17-1" ><div class="show-scrollbars">147,34</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-17-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-17-3" ><div class="show-scrollbars">TX20260006723</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-18-1" ><div class="show-scrollbars">158,30</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-18-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-18-3" ><div class="show-scrollbars">TX20260004589</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-19-1" ><div class="show-scrollbars">160,72</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-19-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-19-3" ><div class="show-scrollbars">TX20250007520</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-20-1" ><div class="show-scrollbars">163,89</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-20-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-20-3" ><div class="show-scrollbars">TX20250009796</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-21-1" ><div class="show-scrollbars">164,25</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-21-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-21-3" ><div class="show-scrollbars">TX20260008789</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-22-1" ><div class="show-scrollbars">165,66</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-22-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-22-3" ><div class="show-scrollbars">TX20250009882</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-23-1" ><div class="show-scrollbars">168,61</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-23-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-23-3" ><div class="show-scrollbars">TX20250005722</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-24-1" ><div class="show-scrollbars">169,71</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-24-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-24-3" ><div class="show-scrollbars">TX20260000063</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-25-1" ><div class="show-scrollbars">170,91</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-25-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-25-3" ><div class="show-scrollbars">TX20250002574</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-26-1" ><div class="show-scrollbars">174,89</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-26-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-26-3" ><div class="show-scrollbars">TX20260002197</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-27-1" ><div class="show-scrollbars">175,23</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-27-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-27-3" ><div class="show-scrollbars">TX20250003241</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-28-1" ><div class="show-scrollbars">177,34</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-28-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-28-3" ><div class="show-scrollbars">TX20260001698</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-29-1" ><div class="show-scrollbars">177,41</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-29-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-29-3" ><div class="show-scrollbars">TX20250005656</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-30-1" ><div class="show-scrollbars">179,08</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-30-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-30-3" ><div class="show-scrollbars">TX20260001558</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-31-1" ><div class="show-scrollbars">180,51</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-31-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-31-3" ><div class="show-scrollbars">TX20260006830</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-32-1" ><div class="show-scrollbars">180,55</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-32-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-32-3" ><div class="show-scrollbars">TX20260008616</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-33-1" ><div class="show-scrollbars">183,02</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-33-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-33-3" ><div class="show-scrollbars">TX20260001209</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-34-1" ><div class="show-scrollbars">186,98</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-34-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-34-3" ><div class="show-scrollbars">TX20250007400</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-35-1" ><div class="show-scrollbars">196,45</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-35-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-35-3" ><div class="show-scrollbars">TX20250000889</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-36-1" ><div class="show-scrollbars">2 442,89</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-36-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-36-3" ><div class="show-scrollbars">TX20250005962</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-37-1" ><div class="show-scrollbars">200,02</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-37-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-37-3" ><div class="show-scrollbars">TX20260007980</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-38-1" ><div class="show-scrollbars">204,26</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-38-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-38-3" ><div class="show-scrollbars">TX20260001320</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-39-1" ><div class="show-scrollbars">206,63</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-39-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-39-3" ><div class="show-scrollbars">TX20260004087</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-40-1" ><div class="show-scrollbars">21 253,04</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-40-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-40-3" ><div class="show-scrollbars">TX20260002000</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-41-1" ><div class="show-scrollbars">210,89</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-41-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-41-3" ><div class="show-scrollbars">TX20260007300</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-42-1" ><div class="show-scrollbars">211,72</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-42-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-42-3" ><div class="show-scrollbars">TX20250001811</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-43-1" ><div class="show-scrollbars">223,20</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-43-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-43-3" ><div class="show-scrollbars">TX20260006476</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-44-1" ><div class="show-scrollbars">226,36</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-44-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-44-3" ><div class="show-scrollbars">TX20260006998</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-45-1" ><div class="show-scrollbars">227,37</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-45-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-45-3" ><div class="show-scrollbars">TX20260001565</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-46-1" ><div class="show-scrollbars">233,46</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-46-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-46-3" ><div class="show-scrollbars">TX20260009393</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-47-1" ><div class="show-scrollbars">236,95</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-47-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-47-3" ><div class="show-scrollbars">TX20250008582</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-48-1" ><div class="show-scrollbars">242,02</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-48-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-48-3" ><div class="show-scrollbars">TX20250003320</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-49-1" ><div class="show-scrollbars">246,98</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-49-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-49-3" ><div class="show-scrollbars">TX20260004109</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-50-1" ><div class="show-scrollbars">250,77</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-50-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-50-3" ><div class="show-scrollbars">TX20250004479</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-51-1" ><div class="show-scrollbars">259,18</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-51-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-51-3" ><div class="show-scrollbars">TX20260004792</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-52-1" ><div class="show-scrollbars">260,02</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-52-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-52-3" ><div class="show-scrollbars">TX20260001079</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-53-1" ><div class="show-scrollbars">269,77</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-53-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-53-3" ><div class="show-scrollbars">TX20260004059</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-54-1" ><div class="show-scrollbars">271,32</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-54-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-54-3" ><div class="show-scrollbars">TX20250000114</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-55-1" ><div class="show-scrollbars">28,13</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-55-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-55-3" ><div class="show-scrollbars">TX20260006769</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-56-1" ><div class="show-scrollbars">288,95</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-56-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-56-3" ><div class="show-scrollbars">TX20250001729</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-57-1" ><div class="show-scrollbars">293,18</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-57-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-57-3" ><div class="show-scrollbars">TX20260001748</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-58-1" ><div class="show-scrollbars">297,83</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-58-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-58-3" ><div class="show-scrollbars">TX20260003379</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-59-1" ><div class="show-scrollbars">309,98</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-59-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-59-3" ><div class="show-scrollbars">TX20260003136</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-60-1" ><div class="show-scrollbars">312,49</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-60-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-60-3" ><div class="show-scrollbars">TX20260004528</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-61-1" ><div class="show-scrollbars">313,16</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-61-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-61-3" ><div class="show-scrollbars">TX20250008159</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-62-1" ><div class="show-scrollbars">314,98</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-62-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-62-3" ><div class="show-scrollbars">TX20260000806</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-63-1" ><div class="show-scrollbars">32,37</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-63-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-63-3" ><div class="show-scrollbars">TX20260004112</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-64-1" ><div class="show-scrollbars">322,61</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-64-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-64-3" ><div class="show-scrollbars">TX20250008661</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-65-1" ><div class="show-scrollbars">324,02</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-65-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-65-3" ><div class="show-scrollbars">TX20260000724</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-66-1" ><div class="show-scrollbars">329,63</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-66-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-66-3" ><div class="show-scrollbars">TX20250002029</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-67-1" ><div class="show-scrollbars">335,99</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-67-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-67-3" ><div class="show-scrollbars">TX20250007568</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-68-1" ><div class="show-scrollbars">341,18</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-68-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-68-3" ><div class="show-scrollbars">TX20260007908</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-69-1" ><div class="show-scrollbars">342,39</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-69-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-69-3" ><div class="show-scrollbars">TX20250009106</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-70-1" ><div class="show-scrollbars">35,05</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-70-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-70-3" ><div class="show-scrollbars">TX20260000505</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-71-1" ><div class="show-scrollbars">35,71</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-71-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-71-3" ><div class="show-scrollbars">TX20260005422</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-72-1" ><div class="show-scrollbars">354,04</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-72-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-72-3" ><div class="show-scrollbars">TX20250005934</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-73-1" ><div class="show-scrollbars">357,46</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-73-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-73-3" ><div class="show-scrollbars">TX20250002125</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-74-1" ><div class="show-scrollbars">359,19</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-74-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-74-3" ><div class="show-scrollbars">TX20260005464</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-75-1" ><div class="show-scrollbars">359,90</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-75-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-75-3" ><div class="show-scrollbars">TX20250006971</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-76-1" ><div class="show-scrollbars">366,87</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-76-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-76-3" ><div class="show-scrollbars">TX20250003551</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-77-1" ><div class="show-scrollbars">367,01</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-77-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-77-3" ><div class="show-scrollbars">TX20260005690</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-78-1" ><div class="show-scrollbars">371,09</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-78-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-78-3" ><div class="show-scrollbars">TX20260003271</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-79-1" ><div class="show-scrollbars">372,56</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-79-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-79-3" ><div class="show-scrollbars">TX20250001826</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-80-1" ><div class="show-scrollbars">375,30</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-80-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-80-3" ><div class="show-scrollbars">TX20260001585</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-81-1" ><div class="show-scrollbars">378,70</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-81-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-81-3" ><div class="show-scrollbars">TX20260009847</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-82-1" ><div class="show-scrollbars">379,30</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-82-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-82-3" ><div class="show-scrollbars">TX20260000463</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-83-1" ><div class="show-scrollbars">384,01</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-83-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-83-3" ><div class="show-scrollbars">TX20260009906</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-84-1" ><div class="show-scrollbars">395,90</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-84-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-84-3" ><div class="show-scrollbars">TX20250002353</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-85-1" ><div class="show-scrollbars">398,33</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-85-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-85-3" ><div class="show-scrollbars">TX20250004035</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-86-1" ><div class="show-scrollbars">408,05</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-86-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-86-3" ><div class="show-scrollbars">TX20260002510</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-87-1" ><div class="show-scrollbars">420,28</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-87-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-87-3" ><div class="show-scrollbars">TX20250000246</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-88-1" ><div class="show-scrollbars">420,43</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-88-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-88-3" ><div class="show-scrollbars">TX20260003784</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-89-1" ><div class="show-scrollbars">427,56</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-89-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-89-3" ><div class="show-scrollbars">TX20260001011</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-90-1" ><div class="show-scrollbars">430,64</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-90-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-90-3" ><div class="show-scrollbars">TX20250006747</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-91-1" ><div class="show-scrollbars">441,44</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-91-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-91-3" ><div class="show-scrollbars">TX20250003089</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-92-1" ><div class="show-scrollbars">448,70</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-92-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-92-3" ><div class="show-scrollbars">TX20260008695</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-93-1" ><div class="show-scrollbars">451,14</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-93-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-93-3" ><div class="show-scrollbars">TX20260007252</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-94-1" ><div class="show-scrollbars">46,73</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-94-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-94-3" ><div class="show-scrollbars">TX20250005917</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-95-1" ><div class="show-scrollbars">464,32</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-95-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-95-3" ><div class="show-scrollbars">TX20250007404</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-96-1" ><div class="show-scrollbars">468,13</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-96-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-96-3" ><div class="show-scrollbars">TX20250008311</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-97-1" ><div class="show-scrollbars">474,44</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-97-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-97-3" ><div class="show-scrollbars">TX20250004447</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-98-1" ><div class="show-scrollbars">487,66</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-98-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-98-3" ><div class="show-scrollbars">TX20250002335</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-99-1" ><div class="show-scrollbars">491,04</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-99-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-99-3" ><div class="show-scrollbars">TX20260008012</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-100-1" ><div class="show-scrollbars">494,33</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-100-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-100-3" ><div class="show-scrollbars">TX20250002361</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-101-1" ><div class="show-scrollbars">494,81</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-101-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-101-3" ><div class="show-scrollbars">TX20250009737</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-102-1" ><div class="show-scrollbars">505,72</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-102-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-102-3" ><div class="show-scrollbars">TX20260006985</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-103-1" ><div class="show-scrollbars">508,83</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-103-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-103-3" ><div class="show-scrollbars">TX20260008743</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-104-1" ><div class="show-scrollbars">51,01</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-104-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-104-3" ><div class="show-scrollbars">TX20250008985</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-105-1" ><div class="show-scrollbars">514,84</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-105-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-105-3" ><div class="show-scrollbars">TX20250002086</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-106-1" ><div class="show-scrollbars">520,10</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-106-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-106-3" ><div class="show-scrollbars">TX20250001517</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-107-1" ><div class="show-scrollbars">532,94</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-107-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-107-3" ><div class="show-scrollbars">TX20250000065</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-108-1" ><div class="show-scrollbars">561,22</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-108-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-108-3" ><div class="show-scrollbars">TX20260004503</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-109-1" ><div class="show-scrollbars">568,27</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-109-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-109-3" ><div class="show-scrollbars">TX20260004583</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-110-1" ><div class="show-scrollbars">585,12</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-110-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-110-3" ><div class="show-scrollbars">TX20260002117</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-111-1" ><div class="show-scrollbars">589,25</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-111-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-111-3" ><div class="show-scrollbars">TX20260007331</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-112-1" ><div class="show-scrollbars">59,00</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-112-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-112-3" ><div class="show-scrollbars">TX20250009626</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-113-1" ><div class="show-scrollbars">590,00</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-113-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-113-3" ><div class="show-scrollbars">TX20250004984</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-114-1" ><div class="show-scrollbars">616,99</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-114-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-114-3" ><div class="show-scrollbars">TX20250005102</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-115-1" ><div class="show-scrollbars">62,37</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-115-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-115-3" ><div class="show-scrollbars">TX20250007290</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-116-1" ><div class="show-scrollbars">63,23</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-116-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-116-3" ><div class="show-scrollbars">TX20250000237</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-117-1" ><div class="show-scrollbars">638,41</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-117-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-117-3" ><div class="show-scrollbars">TX20250007643</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-118-1" ><div class="show-scrollbars">64,27</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-118-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-118-3" ><div class="show-scrollbars">TX20250009075</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-119-1" ><div class="show-scrollbars">642,92</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-119-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-119-3" ><div class="show-scrollbars">TX20250007493</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-120-1" ><div class="show-scrollbars">645,78</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-120-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-120-3" ><div class="show-scrollbars">TX20260002600</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-121-1" ><div class="show-scrollbars">65,91</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-121-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-121-3" ><div class="show-scrollbars">TX20250000490</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-122-1" ><div class="show-scrollbars">66,35</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-122-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-122-3" ><div class="show-scrollbars">TX20260004646</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-123-1" ><div class="show-scrollbars">66,80</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-123-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-123-3" ><div class="show-scrollbars">TX20250002884</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-124-1" ><div class="show-scrollbars">663,75</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-124-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-124-3" ><div class="show-scrollbars">TX20260004369</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-125-1" ><div class="show-scrollbars">672,10</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-125-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-125-3" ><div class="show-scrollbars">TX20260002824</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-126-1" ><div class="show-scrollbars">677,92</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-126-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-126-3" ><div class="show-scrollbars">TX20250000884</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-127-1" ><div class="show-scrollbars">679,76</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-127-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-127-3" ><div class="show-scrollbars">TX20250005188</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-128-1" ><div class="show-scrollbars">70,42</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-128-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-128-3" ><div class="show-scrollbars">TX20250005034</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-129-1" ><div class="show-scrollbars">717,90</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-129-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-129-3" ><div class="show-scrollbars">TX20260005682</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-130-1" ><div class="show-scrollbars">72,86</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-130-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-130-3" ><div class="show-scrollbars">TX20250007057</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-131-1" ><div class="show-scrollbars">724,06</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-131-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-131-3" ><div class="show-scrollbars">TX20250003910</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-132-1" ><div class="show-scrollbars">727,74</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-132-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-132-3" ><div class="show-scrollbars">TX20250000838</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-133-1" ><div class="show-scrollbars">73,50</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-133-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-133-3" ><div class="show-scrollbars">TX20250000251</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-134-1" ><div class="show-scrollbars">74,31</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-134-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-134-3" ><div class="show-scrollbars">TX20250006522</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-135-1" ><div class="show-scrollbars">767,07</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-135-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-135-3" ><div class="show-scrollbars">TX20260003119</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-136-1" ><div class="show-scrollbars">772,28</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-136-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-136-3" ><div class="show-scrollbars">TX20260002847</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-137-1" ><div class="show-scrollbars">800,22</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-137-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-137-3" ><div class="show-scrollbars">TX20250008551</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-138-1" ><div class="show-scrollbars">81,96</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-138-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-138-3" ><div class="show-scrollbars">TX20250003864</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-139-1" ><div class="show-scrollbars">82,79</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-139-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-139-3" ><div class="show-scrollbars">TX20260007490</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-140-1" ><div class="show-scrollbars">823,75</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-140-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-140-3" ><div class="show-scrollbars">TX20250004694</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-141-1" ><div class="show-scrollbars">830,42</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-141-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-141-3" ><div class="show-scrollbars">TX20250005435</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-142-1" ><div class="show-scrollbars">846,22</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-142-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-142-3" ><div class="show-scrollbars">TX20250007312</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-143-1" ><div class="show-scrollbars">854,74</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-143-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-143-3" ><div class="show-scrollbars">TX20260002170</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-144-1" ><div class="show-scrollbars">86,37</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-144-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-144-3" ><div class="show-scrollbars">TX20260006507</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-145-1" ><div class="show-scrollbars">86,84</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-145-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-145-3" ><div class="show-scrollbars">TX20250004024</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-146-1" ><div class="show-scrollbars">867,81</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-146-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-146-3" ><div class="show-scrollbars">TX20260006734</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-147-1" ><div class="show-scrollbars">92,05</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-147-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-147-3" ><div class="show-scrollbars">TX20260003325</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-148-1" ><div class="show-scrollbars">92,39</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-148-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-148-3" ><div class="show-scrollbars">TX20260006556</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-149-1" ><div class="show-scrollbars">93,71</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-149-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-149-3" ><div class="show-scrollbars">TX20260000749</div></td></tr><tr>
+          <td id="section-7-content-block-2-cell-1-2-content-2-cell-150-1" ><div class="show-scrollbars">950,00</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-150-2" ><div class="show-scrollbars">1</div></td><td id="section-7-content-block-2-cell-1-2-content-2-cell-150-3" ><div class="show-scrollbars">TX20260005276</div></td></tr></tbody>
+</table>
+
+
+  
+  
+
+
+
+
+
+
+<div id="section-7-content-block-2-cell-1-2-content-3-parent" >
+  
+    <p class="m-0">
+      <a data-toggle="collapse" href="#section-7-content-block-2-cell-1-2-content-3-collapse-body-a44de550-ae84-4745-878a-75986f3b5615" aria-expanded="false" aria-controls="section-7-content-block-2-cell-1-2-content-3-collapse-body" >
+        To retrieve all unexpected values...
+      </a>
+    </p>
+  
+
+  <div id=section-7-content-block-2-cell-1-2-content-3-collapse-body-a44de550-ae84-4745-878a-75986f3b5615 class="collapse m-2" >
+    
+    
+    
+      
+      
+      
+                <code >
+                    SELECT id_transaction, montant <br>FROM depot.v_transactions_typees <br>WHERE montant IS NOT NULL AND NOT (montant ~ '^-?[0-9]+\.[0-9]{2}$');
+                </code>
+            
+    
+  </div>
+</div></div></td><td id="section-7-content-block-2-cell-1-3" ><div class="show-scrollbars">≈1.4911% unexpected</div></td></tr></tbody>
+</table>
+
+</div>
+        
+    </div>
+</div>
+        
+          <div id="section-8" class="ge-section container-fluid mb-1 pb-1 pl-sm-3 px-0">
+    <div class="row" >
+        
+
+<div id="section-8-content-block-1" class="col-12 p-0" >
+
+    <div id="section-8-content-block-1-header" class="alert alert-secondary" >
+        <div>
+          
+                <h5 class="m-0" >
+                    nom_client
+                </h5>
+            
+        </div>
+      
+    </div>
+
+</div>
+        
+
+<div id="section-8-content-block-2" class="ml-2 mr-2 mt-0 mb-0 table-responsive" >
+
+    
+
+
+
+<table
+  id="section-8-content-block-2-body"
+  class="table" 
+  data-toggle="table"
+  data-search="True" data-icon-size="sm" 
+>
+    
+    
+    
+      
+    
+      <thead >
+        <tr>
+            
+                
+                <th
+                  data-sortable="True" 
+                >
+                  Status
+                </th>
+            
+                
+                <th
+                  
+                >
+                  Expectation
+                </th>
+            
+                
+                <th
+                  
+                >
+                  Observed Value
+                </th>
+            
+        </tr>
+      </thead>
+
+    <tbody>
+      <tr>
+          <td id="section-8-content-block-2-cell-1-1" ><div class="show-scrollbars">
+                <span >
+                    <i class="fas fa-times text-danger" ></i>
+                </span>
+            </div></td><td id="section-8-content-block-2-cell-1-2" ><div class="show-scrollbars">
+                <span >
+                    C7 : Un nom vide ou entouré d'espaces gêne la recherche du client par les analystes.
+                </span>
+            
+                <strong class="text-danger" >
+                    <br><br>71 unexpected values found. ≈0.6994% of 10180 total rows.
+                </strong>
+            
+
+
+
+<table
+  id="section-8-content-block-2-cell-1-2-content-2-body"
+  class="table-bordered table-sm mt-3" 
+  data-toggle="table"
+  
+>
+    
+    
+    
+      
+    
+      <thead >
+        <tr>
+            
+                
+                <th
+                  
+                >
+                  Unexpected Value
+                </th>
+            
+                
+                <th
+                  
+                >
+                  Count
+                </th>
+            
+                
+                <th
+                  
+                >
+                  id_transaction
+                </th>
+            
+        </tr>
+      </thead>
+
+    <tbody>
+      <tr>
+          <td id="section-8-content-block-2-cell-1-2-content-2-cell-1-1" ><div class="show-scrollbars">  </div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-1-2" ><div class="show-scrollbars">34</div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-1-3" ><div class="show-scrollbars">TX20250000784, TX20250000810, TX20260000860, TX20260001055, TX20260001289, TX20260001844, TX20260001962, TX20260002209, TX20260002392, TX20250002640, ...</div></td></tr><tr>
+          <td id="section-8-content-block-2-cell-1-2-content-2-cell-2-1" ><div class="show-scrollbars">  Ait Ouahmane </div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-2-2" ><div class="show-scrollbars">2</div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-2-3" ><div class="show-scrollbars">TX20250005922, TX20260009557</div></td></tr><tr>
+          <td id="section-8-content-block-2-cell-1-2-content-2-cell-3-1" ><div class="show-scrollbars">  Alaoui </div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-3-2" ><div class="show-scrollbars">3</div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-3-3" ><div class="show-scrollbars">TX20250000623, TX20250002594, TX20250004708</div></td></tr><tr>
+          <td id="section-8-content-block-2-cell-1-2-content-2-cell-4-1" ><div class="show-scrollbars">  Amzil </div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-4-2" ><div class="show-scrollbars">2</div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-4-3" ><div class="show-scrollbars">TX20250005523, TX20250006501</div></td></tr><tr>
+          <td id="section-8-content-block-2-cell-1-2-content-2-cell-5-1" ><div class="show-scrollbars">  Bakkali </div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-5-2" ><div class="show-scrollbars">1</div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-5-3" ><div class="show-scrollbars">TX20260007699</div></td></tr><tr>
+          <td id="section-8-content-block-2-cell-1-2-content-2-cell-6-1" ><div class="show-scrollbars">  Belkadi </div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-6-2" ><div class="show-scrollbars">1</div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-6-3" ><div class="show-scrollbars">TX20260001534</div></td></tr><tr>
+          <td id="section-8-content-block-2-cell-1-2-content-2-cell-7-1" ><div class="show-scrollbars">  Benjelloun </div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-7-2" ><div class="show-scrollbars">2</div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-7-3" ><div class="show-scrollbars">TX20250001809, TX20260006293</div></td></tr><tr>
+          <td id="section-8-content-block-2-cell-1-2-content-2-cell-8-1" ><div class="show-scrollbars">  Bennani </div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-8-2" ><div class="show-scrollbars">1</div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-8-3" ><div class="show-scrollbars">TX20260001056</div></td></tr><tr>
+          <td id="section-8-content-block-2-cell-1-2-content-2-cell-9-1" ><div class="show-scrollbars">  Cherkaoui </div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-9-2" ><div class="show-scrollbars">1</div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-9-3" ><div class="show-scrollbars">TX20260003083</div></td></tr><tr>
+          <td id="section-8-content-block-2-cell-1-2-content-2-cell-10-1" ><div class="show-scrollbars">  Chraibi </div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-10-2" ><div class="show-scrollbars">1</div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-10-3" ><div class="show-scrollbars">TX20250006833</div></td></tr><tr>
+          <td id="section-8-content-block-2-cell-1-2-content-2-cell-11-1" ><div class="show-scrollbars">  El Amrani </div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-11-2" ><div class="show-scrollbars">1</div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-11-3" ><div class="show-scrollbars">TX20250004958</div></td></tr><tr>
+          <td id="section-8-content-block-2-cell-1-2-content-2-cell-12-1" ><div class="show-scrollbars">  El Idrissi </div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-12-2" ><div class="show-scrollbars">2</div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-12-3" ><div class="show-scrollbars">TX20250005722, TX20250008777</div></td></tr><tr>
+          <td id="section-8-content-block-2-cell-1-2-content-2-cell-13-1" ><div class="show-scrollbars">  El Mansouri </div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-13-2" ><div class="show-scrollbars">1</div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-13-3" ><div class="show-scrollbars">TX20260007812</div></td></tr><tr>
+          <td id="section-8-content-block-2-cell-1-2-content-2-cell-14-1" ><div class="show-scrollbars">  Fassi Fihri </div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-14-2" ><div class="show-scrollbars">1</div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-14-3" ><div class="show-scrollbars">TX20250004498</div></td></tr><tr>
+          <td id="section-8-content-block-2-cell-1-2-content-2-cell-15-1" ><div class="show-scrollbars">  Kettani </div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-15-2" ><div class="show-scrollbars">2</div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-15-3" ><div class="show-scrollbars">TX20250000826, TX20250007977</div></td></tr><tr>
+          <td id="section-8-content-block-2-cell-1-2-content-2-cell-16-1" ><div class="show-scrollbars">  Lahlou </div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-16-2" ><div class="show-scrollbars">2</div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-16-3" ><div class="show-scrollbars">TX20250000367, TX20260009361</div></td></tr><tr>
+          <td id="section-8-content-block-2-cell-1-2-content-2-cell-17-1" ><div class="show-scrollbars">  Lamrani </div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-17-2" ><div class="show-scrollbars">2</div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-17-3" ><div class="show-scrollbars">TX20260001989, TX20250009960</div></td></tr><tr>
+          <td id="section-8-content-block-2-cell-1-2-content-2-cell-18-1" ><div class="show-scrollbars">  Ouazzani </div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-18-2" ><div class="show-scrollbars">3</div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-18-3" ><div class="show-scrollbars">TX20260006768, TX20250008590, TX20250009806</div></td></tr><tr>
+          <td id="section-8-content-block-2-cell-1-2-content-2-cell-19-1" ><div class="show-scrollbars">  Raji </div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-19-2" ><div class="show-scrollbars">1</div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-19-3" ><div class="show-scrollbars">TX20250009851</div></td></tr><tr>
+          <td id="section-8-content-block-2-cell-1-2-content-2-cell-20-1" ><div class="show-scrollbars">  Sqalli </div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-20-2" ><div class="show-scrollbars">1</div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-20-3" ><div class="show-scrollbars">TX20260003122</div></td></tr><tr>
+          <td id="section-8-content-block-2-cell-1-2-content-2-cell-21-1" ><div class="show-scrollbars">  Squalli </div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-21-2" ><div class="show-scrollbars">3</div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-21-3" ><div class="show-scrollbars">TX20260001310, TX20250002957, TX20260005079</div></td></tr><tr>
+          <td id="section-8-content-block-2-cell-1-2-content-2-cell-22-1" ><div class="show-scrollbars">  Tahiri </div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-22-2" ><div class="show-scrollbars">1</div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-22-3" ><div class="show-scrollbars">TX20250002967</div></td></tr><tr>
+          <td id="section-8-content-block-2-cell-1-2-content-2-cell-23-1" ><div class="show-scrollbars">  Tazi </div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-23-2" ><div class="show-scrollbars">3</div></td><td id="section-8-content-block-2-cell-1-2-content-2-cell-23-3" ><div class="show-scrollbars">TX20260001177, TX20260003891, TX20250004361</div></td></tr></tbody>
+</table>
+
+
+  
+  
+
+
+
+
+
+
+<div id="section-8-content-block-2-cell-1-2-content-3-parent" >
+  
+    <p class="m-0">
+      <a data-toggle="collapse" href="#section-8-content-block-2-cell-1-2-content-3-collapse-body-a44de550-ae84-4745-878a-75986f3b5615" aria-expanded="false" aria-controls="section-8-content-block-2-cell-1-2-content-3-collapse-body" >
+        To retrieve all unexpected values...
+      </a>
+    </p>
+  
+
+  <div id=section-8-content-block-2-cell-1-2-content-3-collapse-body-a44de550-ae84-4745-878a-75986f3b5615 class="collapse m-2" >
+    
+    
+    
+      
+      
+      
+                <code >
+                    SELECT id_transaction, nom_client <br>FROM depot.v_transactions_typees <br>WHERE nom_client IS NOT NULL AND NOT (nom_client ~ '^\S(.*\S)?$');
+                </code>
+            
+    
+  </div>
+</div></div></td><td id="section-8-content-block-2-cell-1-3" ><div class="show-scrollbars">≈0.69944% unexpected</div></td></tr><tr>
+          <td id="section-8-content-block-2-cell-2-1" ><div class="show-scrollbars">
+                <span >
+                    <i class="fas fa-times text-danger" ></i>
+                </span>
+            </div></td><td id="section-8-content-block-2-cell-2-2" ><div class="show-scrollbars">
+                <span >
+                    C9 : Un nom vide arrive en base comme valeur nulle, que la règle C7 ne voit pas.
+                </span>
+            
+                <strong class="text-danger" >
+                    <br><br>29 unexpected values found. ≈0.2849% of 10180 total rows.
+                </strong>
+            
+
+
+
+<table
+  id="section-8-content-block-2-cell-2-2-content-2-body"
+  class="table-bordered table-sm mt-3" 
+  data-toggle="table"
+  
+>
+    
+    
+    
+      
+    
+      <thead >
+        <tr>
+            
+                
+                <th
+                  
+                >
+                  Unexpected Value
+                </th>
+            
+                
+                <th
+                  
+                >
+                  Count
+                </th>
+            
+                
+                <th
+                  
+                >
+                  id_transaction
+                </th>
+            
+        </tr>
+      </thead>
+
+    <tbody>
+      <tr>
+          <td id="section-8-content-block-2-cell-2-2-content-2-cell-1-1" ><div class="show-scrollbars">null</div></td><td id="section-8-content-block-2-cell-2-2-content-2-cell-1-2" ><div class="show-scrollbars">29</div></td><td id="section-8-content-block-2-cell-2-2-content-2-cell-1-3" ><div class="show-scrollbars">TX20250000259, TX20260000408, TX20260000663, TX20260001240, TX20250001427, TX20260001505, TX20250002560, TX20250002656, TX20250002759, TX20260002913, ...</div></td></tr></tbody>
+</table>
+
+
+  
+  
+
+
+
+
+
+
+<div id="section-8-content-block-2-cell-2-2-content-3-parent" >
+  
+    <p class="m-0">
+      <a data-toggle="collapse" href="#section-8-content-block-2-cell-2-2-content-3-collapse-body-a44de550-ae84-4745-878a-75986f3b5615" aria-expanded="false" aria-controls="section-8-content-block-2-cell-2-2-content-3-collapse-body" >
+        To retrieve all unexpected values...
+      </a>
+    </p>
+  
+
+  <div id=section-8-content-block-2-cell-2-2-content-3-collapse-body-a44de550-ae84-4745-878a-75986f3b5615 class="collapse m-2" >
+    
+    
+    
+      
+      
+      
+                <code >
+                    SELECT id_transaction, nom_client <br>FROM depot.v_transactions_typees <br>WHERE nom_client IS NULL;
+                </code>
+            
+    
+  </div>
+</div></div></td><td id="section-8-content-block-2-cell-2-3" ><div class="show-scrollbars">≈99.715% not null</div></td></tr></tbody>
+</table>
+
+</div>
+        
+    </div>
+</div>
+        
+        </div>
+      </div>
+    </div>
+    
+<footer>
+  <p>Stay current on everything GX with our newsletter <a href="https://greatexpectations.io/newsletter?utm_source=datadocs&utm_medium=product&utm_campaign=newsletter&utm_content=form">Subscribe</a></p>
+</footer>
+  </body>
+</html>
