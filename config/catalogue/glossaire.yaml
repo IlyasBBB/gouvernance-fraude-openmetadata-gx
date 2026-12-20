@@ -1,0 +1,182 @@
+# Glossaire métier « Monétique et fraude » (structure du cours p. 66)
+# Un terme = une définition validée par le Data Owner. Les colonnes rattachées servent au calcul de couverture.
+glossaire:
+  nom: Monetique_et_fraude
+  nom_affiche: Monétique et fraude
+  description: >
+    Vocabulaire commun aux équipes monétique, fraude, conformité et data pour le projet de détection
+    de la fraude aux paiements. En cas de doute sur le sens d'un champ, c'est ce glossaire qui fait foi.
+  domaine: Monétique et fraude
+  business_data_owner: Ilyas Ben Alla
+  date_maj: 2026-12-20
+  maj_par: Ilyas Ben Alla
+
+termes:
+  - id: GL-01
+    nom: Fraude_averee
+    nom_affiche: Fraude avérée
+    definition: >
+      Opération que l'équipe fraude a confirmée comme frauduleuse après enquête. Une alerte ne devient une
+      fraude avérée qu'une fois l'enquête close. Seules les fraudes avérées servent d'exemples positifs pour
+      entraîner un modèle.
+    synonymes: [fraude confirmée]
+    statut: Approved
+    colonnes: [fraude.fraudes_averees.id_transaction, depot.fraudes_averees_brutes.id_transaction]
+    lies: [Alerte, Faux_positif]
+
+  - id: GL-02
+    nom: Alerte
+    nom_affiche: Alerte
+    definition: >
+      Signalement produit par le moteur de règles quand le score de risque d'une opération atteint 70.
+      L'alerte est traitée à la main par un analyste, qui conclut à une fraude avérée ou à un faux positif.
+    synonymes: [alerte fraude]
+    statut: Approved
+    colonnes: [fraude.alertes.id_alerte, operations.transactions.alerte_generee, depot.transactions_brutes.alerte_generee]
+    lies: [Score_de_risque, Faux_positif]
+
+  - id: GL-03
+    nom: Faux_positif
+    nom_affiche: Faux positif
+    definition: >
+      Alerte classée sans suite après enquête : l'opération était légitime. Dans le dispositif actuel, plus
+      de 9 alertes sur 10 sont des faux positifs (cours p. 28) ; chacune coûte du temps d'analyste et peut
+      bloquer la carte d'un client à tort.
+    synonymes: [fausse alerte]
+    statut: Approved
+    colonnes: [fraude.alertes.conclusion]
+    lies: [Alerte]
+
+  - id: GL-04
+    nom: Transaction
+    nom_affiche: Transaction
+    definition: >
+      Opération de paiement ou de retrait initiée par un client particulier sur l'un des trois canaux du
+      périmètre (carte, virement instantané, mobile). Elle est identifiée par son id_transaction, unique.
+    synonymes: [opération]
+    statut: Approved
+    colonnes: [operations.transactions.id_transaction, operations.transactions.type_operation, operations.transactions.statut_transaction]
+    lies: [Canal_de_paiement]
+
+  - id: GL-05
+    nom: Montant_operation
+    nom_affiche: Montant de l'opération
+    definition: >
+      Somme débitée au client, en dirhams (MAD), toujours strictement positive. Un remboursement est une
+      opération distincte, jamais un montant négatif.
+    abreviation: MNT
+    statut: Approved
+    colonnes: [operations.transactions.montant, operations.transactions.devise]
+
+  - id: GL-06
+    nom: Canal_de_paiement
+    nom_affiche: Canal de paiement
+    definition: >
+      Moyen par lequel l'opération passe : CARTE, VIREMENT_INSTANTANE ou MOBILE. Le pilote de la phase 1
+      porte sur le canal carte seulement (cours p. 29).
+    statut: Approved
+    colonnes: [operations.transactions.canal]
+
+  - id: GL-07
+    nom: Client_particulier
+    nom_affiche: Client particulier
+    definition: >
+      Personne physique titulaire d'un compte de dépôt. Les entreprises sont hors périmètre. Un client est
+      identifié en interne par son id_client et, devant la loi, par son CIN.
+    statut: Approved
+    colonnes: [referentiel.clients.id_client, operations.transactions.id_client, operations.transactions.nom_client, operations.transactions.prenom_client, operations.transactions.date_naissance]
+    lies: [CIN, Donnee_personnelle]
+
+  - id: GL-08
+    nom: CIN
+    nom_affiche: Carte d'identité nationale
+    definition: >
+      Numéro de la carte nationale d'identité électronique marocaine : une ou deux lettres suivies de cinq
+      ou six chiffres. Son traitement demande une autorisation préalable de la CNDP (loi 09-08, art. 12 e).
+    abreviation: CIN
+    statut: Approved
+    colonnes: [operations.transactions.cin, referentiel.clients.cin]
+    lies: [Donnee_personnelle, Pseudonymisation]
+
+  - id: GL-09
+    nom: IBAN
+    nom_affiche: IBAN
+    definition: >
+      Identifiant international du compte débité : MA, deux chiffres de contrôle, puis les 24 chiffres du
+      RIB. Un IBAN est valide si son contrôle modulo 97 donne 1.
+    abreviation: IBAN
+    synonymes: [RIB]
+    statut: Approved
+    colonnes: [operations.transactions.iban, referentiel.comptes.iban]
+    lies: [Donnee_personnelle]
+
+  - id: GL-10
+    nom: Code_MCC
+    nom_affiche: Code MCC
+    definition: >
+      Code à quatre chiffres qui classe le commerçant par activité (5411 supermarché, 6011 retrait au
+      distributeur…). Certaines activités, comme la bijouterie ou les jeux d'argent, sont plus exposées à la fraude.
+    abreviation: MCC
+    synonymes: [Merchant Category Code]
+    statut: Approved
+    colonnes: [operations.transactions.mcc, operations.transactions.id_commercant]
+
+  - id: GL-11
+    nom: Score_de_risque
+    nom_affiche: Score de risque
+    definition: >
+      Note de 0 à 100 calculée par le moteur de règles actuel pour chaque opération. Une alerte est levée à
+      partir de 70. Le moteur actuel bloque environ 40 % de la fraude (cours p. 28).
+    statut: Approved
+    colonnes: [operations.transactions.score_moteur_regles, fraude.alertes.score]
+    lies: [Alerte]
+
+  - id: GL-12
+    nom: Donnee_personnelle
+    nom_affiche: Donnée personnelle
+    definition: >
+      Toute information relative à une personne physique identifiée ou identifiable, directement ou
+      indirectement (loi 09-08) : nom, CIN, téléphone, e-mail, adresse IP, date de naissance, IBAN.
+    synonymes: [DCP]
+    statut: Approved
+    colonnes: [operations.transactions.telephone, operations.transactions.email, operations.transactions.adresse_ip, operations.transactions.id_appareil]
+    lies: [Pseudonymisation]
+
+  - id: GL-13
+    nom: Pseudonymisation
+    nom_affiche: Pseudonymisation
+    definition: >
+      Remplacement des identifiants directs par des pseudonymes stables, calculés avec une clé que seule la
+      banque détient. La donnée reste personnelle au sens de la loi, mais elle ne désigne plus personne pour
+      qui n'a pas la clé. Règle détaillée dans docs/regle_pseudonymisation.md.
+    statut: Approved
+    colonnes: [prestataire.v_transactions_pseudonymisees.cin_pseudo, prestataire.v_transactions_pseudonymisees.client_pseudo, prestataire.v_transactions_pseudonymisees.compte_pseudo]
+    lies: [Donnee_personnelle]
+
+  - id: GL-14
+    nom: Champ_critique
+    nom_affiche: Champ critique
+    definition: >
+      L'un des 20 champs de la table des transactions sans lesquels l'opération ne peut pas être analysée.
+      Le critère de passage en phase 1 est une complétude d'au moins 98 % sur ces 20 champs (cours p. 33).
+    synonymes: [champ clé]
+    statut: Approved
+    lies: [Quarantaine_qualite]
+
+  - id: GL-15
+    nom: Quarantaine_qualite
+    nom_affiche: Quarantaine qualité
+    definition: >
+      Zone où sont mises de côté les lignes qu'on ne peut pas corriger sans revenir au système source
+      (montant absent ou négatif, date absente ou hors période…). Chaque ligne y garde son motif.
+    statut: Approved
+    colonnes: [qualite.quarantaine.motif]
+
+  - id: GL-16
+    nom: Taux_fraude_bloquee
+    nom_affiche: Taux de fraude bloquée
+    definition: >
+      Part du montant de fraude arrêtée avant le débit, sur le montant total de fraude. Indicateur principal
+      du cas d'usage : 40 % aujourd'hui, 60 % visés à 18 mois (hypothèses du cours, p. 31).
+    statut: Draft
+    lies: [Fraude_averee]

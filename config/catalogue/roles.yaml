@@ -1,0 +1,40 @@
+# Rôles de gouvernance (cours p. 50 à 54). Projet individuel : tous les rôles sont tenus par Ilyas Ben Alla.
+# Les équipes reprennent l'organisation du cours ; elles servent à rattacher les tables à un responsable.
+
+utilisateur:
+  nom: ilyas.benalla
+  nom_affiche: Ilyas Ben Alla
+  email: ilyas.benalla@outlook.fr
+  roles_tenus: [Data Owner, Data Steward fraude, Data Custodian, System Owner, Data Office]
+
+domaine:
+  nom: Monetique_et_fraude
+  nom_affiche: Monétique et fraude
+  description: Données des paiements par carte, virement instantané et mobile, et de la lutte contre la fraude.
+  proprietaire: ilyas.benalla
+
+equipes:
+  - nom: Data_Office
+    nom_affiche: Data Office
+    description: Pilote le programme de gouvernance, publie le catalogue et le dictionnaire.
+  - nom: Direction_Monetique
+    nom_affiche: Direction de la monétique
+    description: Data Owner des transactions (fiche cas d'usage du cours, p. 29).
+  - nom: Equipe_Fraude
+    nom_affiche: Équipe fraude
+    description: Traite les alertes et confirme les fraudes. Data Steward fraude.
+  - nom: DSI
+    nom_affiche: DSI
+    description: System Owner et Data Custodian de la base banque_fraude.
+  - nom: Conformite_DPO_RSSI
+    nom_affiche: Conformité, DPO et RSSI
+    description: Valident la règle de pseudonymisation et gardent la clé.
+
+# Propriétaire de chaque schéma : tables rattachées à l'utilisateur, l'équipe indique la fonction
+proprietaires:
+  depot: {utilisateur: ilyas.benalla, equipe: DSI}
+  referentiel: {utilisateur: ilyas.benalla, equipe: Data_Office}
+  operations: {utilisateur: ilyas.benalla, equipe: Direction_Monetique}
+  fraude: {utilisateur: ilyas.benalla, equipe: Equipe_Fraude}
+  qualite: {utilisateur: ilyas.benalla, equipe: Data_Office}
+  prestataire: {utilisateur: ilyas.benalla, equipe: Conformite_DPO_RSSI}

@@ -1,0 +1,97 @@
+# Descriptions du catalogue. Les colonnes sont décrites une fois par nom ; une description propre à une table
+# peut remplacer la description commune (clé « colonnes » sous la table).
+# Format : une phrase métier, puis la précision technique.
+
+service: banque_fraude_pg
+base: banque_fraude
+
+schemas:
+  depot: Zone de dépôt. Copie exacte des fichiers reçus des systèmes sources, tout en texte, rien n'y est corrigé.
+  referentiel: Référentiel client. Une ligne par client ou par compte, avec la valeur de référence de chaque identifiant.
+  operations: Transactions corrigées, dédoublonnées et typées. C'est la table à utiliser pour toute analyse.
+  fraude: Données du système d'alerte et de l'équipe fraude.
+  qualite: Lignes écartées par les contrôles et historique des scores qualité.
+  prestataire: Ce que voit le prestataire externe. Uniquement des données pseudonymisées.
+
+tables:
+  depot.transactions_brutes: >
+    Extraction quotidienne du système monétique telle que reçue (fichier transactions.csv). Contient des
+    doublons et des valeurs mal formées ; ne pas l'utiliser pour une analyse. Source : système monétique.
+  depot.alertes_brutes: Alertes du moteur de règles telles que reçues (fichier alertes.csv). Source : moteur de règles.
+  depot.fraudes_averees_brutes: Fraudes confirmées par l'équipe fraude, telles que reçues (fichier fraudes_averees.csv). Source : outil de l'équipe fraude.
+  depot.v_transactions_typees: >
+    Vue technique sur depot.transactions_brutes avec le montant et la date convertis quand c'est possible
+    (NULL sinon). Sert aux règles qualité numériques.
+  referentiel.clients: >
+    Fiche de référence de chaque client. Chaque identifiant y prend la valeur valide la plus fréquente
+    parmi toutes les opérations du client.
+  referentiel.comptes: Compte de référence de chaque client, avec un IBAN dont la clé de contrôle est valide.
+  operations.transactions: >
+    Transactions prêtes à l'analyse : formats unifiés, doublons retirés, identifiants repris du référentiel.
+    Les lignes non corrigeables sont dans qualite.quarantaine.
+  fraude.alertes: Alertes du moteur de règles et conclusion de l'enquête de l'analyste.
+  fraude.fraudes_averees: Historique des fraudes confirmées sur 24 mois, base de l'étiquetage des données.
+  qualite.quarantaine: Lignes écartées lors de la remédiation, avec le motif et la ligne d'origine.
+  qualite.resultats_controles: Résultat de chaque exécution des contrôles qualité, pour suivre le score dans le temps.
+  prestataire.v_transactions_pseudonymisees: >
+    Transactions pseudonymisées selon docs/regle_pseudonymisation.md. Seule source à laquelle le prestataire
+    a accès. Aucune donnée directement identifiante.
+
+colonnes:
+  id_transaction: Identifiant unique de l'opération dans le système monétique. Format TX + année + 7 chiffres.
+  horodatage_transaction: Date et heure de l'opération, heure de Casablanca. Format attendu AAAA-MM-JJ HH:MM:SS.
+  montant: Montant débité au client, en dirhams, strictement positif. Décimal à deux chiffres après le point.
+  devise: Devise du montant. Code ISO 4217, MAD pour tout le périmètre.
+  canal: Canal de paiement. Valeurs CARTE, VIREMENT_INSTANTANE, MOBILE.
+  type_operation: Nature de l'opération. Valeurs ACHAT, RETRAIT, VIREMENT, PAIEMENT_MOBILE.
+  statut_transaction: Issue de l'opération. Valeurs ACCEPTEE, REFUSEE, ANNULEE.
+  id_client: Identifiant interne du client. Format CLI + 7 chiffres.
+  nom_client: Nom de famille du client. Donnée personnelle.
+  prenom_client: Prénom du client. Donnée personnelle.
+  cin: Numéro de carte d'identité nationale. Donnée personnelle soumise à autorisation CNDP (loi 09-08, art. 12 e). Format 1 ou 2 lettres + 5 ou 6 chiffres.
+  date_naissance: Date de naissance du client. Donnée personnelle. Format AAAA-MM-JJ.
+  telephone: Téléphone mobile du client. Donnée personnelle. Format +212 suivi de 9 chiffres.
+  email: Adresse e-mail du client. Donnée personnelle.
+  iban: IBAN du compte débité. Donnée bancaire personnelle. MA + 26 chiffres, clé de contrôle modulo 97.
+  id_commercant: Identifiant du commerçant ou du bénéficiaire. Format MER + 6 chiffres.
+  mcc: Code catégorie du commerçant (MCC), 4 chiffres.
+  ville_transaction: Ville où l'opération a eu lieu.
+  pays_transaction: Pays de l'opération. Code ISO 3166 sur 2 lettres.
+  id_appareil: Empreinte de l'appareil utilisé. Identifiant indirect. Format DEV- + 8 caractères hexadécimaux.
+  adresse_ip: Adresse IP de connexion. Donnée personnelle (identifiant indirect). IPv4.
+  score_moteur_regles: Score de risque du moteur de règles actuel, de 0 à 100. Alerte à partir de 70.
+  alerte_generee: Le moteur de règles a-t-il levé une alerte (O/N dans le dépôt, booléen après correction).
+  date_chargement: Date d'extraction du fichier source.
+  montant_num: Montant converti en nombre, NULL si le texte d'origine n'est pas lisible.
+  horodatage_parse: Date convertie, NULL si le texte d'origine n'est pas au format attendu.
+  id_alerte: Identifiant de l'alerte. Format AL + 6 chiffres.
+  regle_declenchee: Règle du moteur qui a levé l'alerte (montant élevé, pays à risque, horaire de nuit…).
+  score: Score de risque au moment de l'alerte, de 70 à 100.
+  horodatage_alerte: Date et heure de création de l'alerte.
+  statut_investigation: État du traitement par l'analyste. OUVERTE ou CLOTUREE.
+  conclusion: Résultat de l'enquête. FRAUDE_AVEREE, FAUX_POSITIF ou EN_COURS.
+  date_confirmation: Date à laquelle l'équipe fraude a confirmé la fraude.
+  type_fraude: Typologie de la fraude (carte volée, contrefaçon, prise de contrôle de compte, phishing, usurpation d'identité).
+  montant_perdu: Perte subie par la banque en dirhams. 0 si l'opération a été refusée à temps.
+  source_detection: Qui a détecté la fraude. MOTEUR_REGLES, CLIENT ou BANQUE_CORRESPONDANTE.
+  num_ligne: Position de la ligne dans le fichier reçu, pour retrouver l'original.
+  motif: Raison de la mise à l'écart (montant absent, date hors période, doublon…).
+  action: QUARANTAINE si la ligne doit être corrigée à la source, SUPPRIMEE si c'est un doublon.
+  ligne_source: La ligne telle que reçue, au format JSON.
+  date_traitement: Date et heure de la remédiation.
+  client_pseudo: Pseudonyme stable du client (HMAC-SHA256 avec clé secrète, 16 caractères).
+  cin_pseudo: Pseudonyme stable du CIN (HMAC-SHA256 avec clé secrète, 16 caractères).
+  tranche_age: Âge du client au moment de l'opération, par tranche de 10 ans.
+  code_banque: Code de la banque teneuse du compte, 3 chiffres extraits de l'IBAN.
+  compte_pseudo: Pseudonyme stable du compte (HMAC-SHA256 de l'IBAN).
+  reseau_ip: Adresse IP tronquée au réseau /24 (dernier octet à 0).
+  appareil_pseudo: Pseudonyme stable de l'appareil.
+  id_execution: Identifiant d'une exécution des contrôles qualité.
+  date_execution: Date et heure de l'exécution des contrôles.
+  perimetre: Données contrôlées (brutes ou corrigées).
+  id_regle: Identifiant de la règle qualité (R1 à R8, C1 à C8).
+  dimension: Dimension qualité du cours (complétude, validité, unicité, exactitude, cohérence, fraîcheur).
+  criticite: Criticité de la règle (critique, majeure, mineure), qui fixe son poids dans le score.
+  lignes_controlees: Nombre de lignes contrôlées par la règle.
+  lignes_non_conformes: Nombre de lignes qui ne respectent pas la règle.
+  taux_conformite: Part des lignes conformes, en pourcentage.
