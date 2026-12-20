@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Ilyas Ben Alla">
+<title>Qualité des données fraude</title>
+<style>
+:root {
+  color-scheme: light;
+  --fond: #f4f3ef; --surface: #fcfcfb; --texte: #0b0b0b; --texte-2: #52514e; --texte-3: #6f6e69;
+  --trait: #dcdad3; --grille: #e8e6df;
+  --avant: #eb6834; --apres: #2a78d6; --seuil: #0b0b0b;
+  --bon: #0ca30c; --attention: #fab219; --critique: #d03b3b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --fond: #111110; --surface: #1a1a19; --texte: #f0efec; --texte-2: #c3c2b7; --texte-3: #9a998f;
+    --trait: #3a3936; --grille: #2a2a28; --avant: #d95926; --apres: #3987e5; --seuil: #f0efec;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --fond: #111110; --surface: #1a1a19; --texte: #f0efec; --texte-2: #c3c2b7; --texte-3: #9a998f;
+  --trait: #3a3936; --grille: #2a2a28; --avant: #d95926; --apres: #3987e5; --seuil: #f0efec;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fond); color: var(--texte);
+  font: 16px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif; }
+main { max-width: 980px; margin: 0 auto; padding: 40px 20px 64px; }
+header p { margin: 4px 0; color: var(--texte-2); }
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
+h2 { font-size: 1.25rem; margin: 48px 0 12px; }
+.carte { background: var(--surface); border: 1px solid var(--trait); border-radius: 10px; padding: 20px 24px; }
+.decision { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+.decision .carte { position: relative; }
+.etiquette { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--texte-3); }
+.score { font-size: 3rem; font-weight: 650; line-height: 1.1; font-variant-numeric: tabular-nums; margin: 6px 0; }
+.verdict { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.verdict::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.verdict.go { --c: var(--bon); } .verdict.cond { --c: var(--attention); }
+.note { color: var(--texte-2); font-size: .92rem; margin: 8px 0 0; }
+.tuiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.tuile .chiffre { font-size: 1.6rem; font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.tuile p { margin: 6px 0 0; color: var(--texte-2); font-size: .9rem; }
+.tuile.forte { border-left: 4px solid var(--critique); }
+table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--grille); vertical-align: top; }
+thead th { color: var(--texte-2); font-weight: 600; font-size: .82rem; border-bottom: 1px solid var(--trait); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.jauge { display: inline-block; width: 64px; height: 6px; margin-right: 8px; vertical-align: middle; border-radius: 3px;
+  background: linear-gradient(to right, var(--apres) var(--v), var(--grille) var(--v)); }
+.graphique { width: 100%; height: auto; display: block; }
+.graphique .grille { stroke: var(--grille); stroke-width: 1; }
+.graphique .seuil { stroke: var(--seuil); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.graphique .etiquette-seuil, .graphique .axe { fill: var(--texte-3); font-size: 12px; }
+.graphique .libelle { fill: var(--texte); font-size: 13px; }
+.graphique .libelle .id { font-weight: 650; }
+.graphique .valeur { fill: var(--texte-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+.graphique .trait { stroke: var(--trait); stroke-width: 2; }
+.graphique .avant { fill: var(--surface); stroke: var(--avant); stroke-width: 2.5; }
+.graphique .apres { fill: var(--apres); stroke: var(--surface); stroke-width: 2; }
+.graphique .cible { fill: transparent; }
+.graphique .point:hover .cible { fill: var(--grille); fill-opacity: .5; }
+.legende { display: flex; gap: 20px; font-size: .88rem; color: var(--texte-2); margin: 4px 0 12px; }
+.legende span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px;
+  vertical-align: -1px; }
+.legende .l-avant::before { border: 2.5px solid var(--avant); width: 6px; height: 6px; }
+.legende .l-apres::before { background: var(--apres); }
+ol.suite { padding-left: 20px; } ol.suite li { margin: 8px 0; }
+footer { margin-top: 56px; color: var(--texte-3); font-size: .85rem; }
+a { color: var(--apres); }
+@media (max-width: 720px) {
+  .decision { grid-template-columns: 1fr; } .tuiles { grid-template-columns: 1fr 1fr; }
+  .score { font-size: 2.4rem; } .tableau { overflow-x: auto; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="etiquette">Phase 0, prérequis data · cas d'usage détection de la fraude aux paiements</p>
+  <h1>Les données de transactions passent le seuil de 98 % après correction</h1>
+  <p>Rapport qualité pour le COMEX, 21/12/2026. Rédigé par Ilyas Ben Alla, Data Steward fraude. Données fictives
+  (10 180 transactions reçues).</p>
+</header>
+
+<section class="decision" aria-label="Décision">
+  <div class="carte">
+    <div class="etiquette">Données reçues</div>
+    <div class="score">97,83 %</div>
+    <div class="verdict cond">Go sous conditions</div>
+    <p class="note">Bloquant : score global sous le seuil de 98 % et 200 lignes en doublon technique. Complétude des 20 champs clés : 99,80 %.</p>
+  </div>
+  <div class="carte">
+    <div class="etiquette">Données corrigées</div>
+    <div class="score">100,00 %</div>
+    <div class="verdict go">GO</div>
+    <p class="note">Aucun doublon, complétude des 20 champs clés à 100,00 %,
+    24 mois de fraudes étiquetées (111 fraudes avérées).</p>
+  </div>
+</section>
+<p class="note">Décision demandée : passer à la phase 1 (pilote cartes) sur la base de <code>operations.transactions</code>,
+et faire corriger à la source les 360 opérations mises en quarantaine.</p>
+
+<h2>Ce que coûtent les défauts</h2>
+<div class="tuiles">
+  <div class="carte tuile forte"><div class="chiffre">28 / 111</div>
+    <p>fraudes avérées (25 %) tombent sur une ligne défectueuse, pour 554 212 MAD de pertes.
+    Un modèle entraîné sur les données brutes les apprendrait mal.</p></div>
+  <div class="carte tuile"><div class="chiffre">119 188 MAD</div>
+    <p>comptés deux fois à cause de 180 lignes en doublon.</p></div>
+  <div class="carte tuile"><div class="chiffre">360</div>
+    <p>opérations inexploitables (montant ou date absents, négatifs ou hors période), mises en quarantaine.</p></div>
+  <div class="carte tuile"><div class="chiffre">4</div>
+    <p>fraudes avérées sont parmi elles (101 559 MAD) : à récupérer en priorité.</p></div>
+</div>
+
+<h2>Conformité de chaque règle</h2>
+<div class="carte">
+  <div class="legende"><span class="l-avant">données reçues</span><span class="l-apres">données corrigées</span></div>
+  <svg viewBox="0 0 760 384" role="img" aria-labelledby="g1-titre" class="graphique">
+<title id="g1-titre">Conformité de chaque règle socle avant et après correction</title>
+<line x1="250.0" x2="250.0" y1="24" y2="354" class="grille"/>
+<text x="250.0" y="374" class="axe" text-anchor="middle">93 %</text>
+<line x1="317.1" x2="317.1" y1="24" y2="354" class="grille"/>
+<text x="317.1" y="374" class="axe" text-anchor="middle">94 %</text>
+<line x1="384.3" x2="384.3" y1="24" y2="354" class="grille"/>
+<text x="384.3" y="374" class="axe" text-anchor="middle">95 %</text>
+<line x1="451.4" x2="451.4" y1="24" y2="354" class="grille"/>
+<text x="451.4" y="374" class="axe" text-anchor="middle">96 %</text>
+<line x1="518.6" x2="518.6" y1="24" y2="354" class="grille"/>
+<text x="518.6" y="374" class="axe" text-anchor="middle">97 %</text>
+<line x1="585.7" x2="585.7" y1="24" y2="354" class="grille"/>
+<text x="585.7" y="374" class="axe" text-anchor="middle">98 %</text>
+<line x1="652.9" x2="652.9" y1="24" y2="354" class="grille"/>
+<text x="652.9" y="374" class="axe" text-anchor="middle">99 %</text>
+<line x1="720.0" x2="720.0" y1="24" y2="354" class="grille"/>
+<text x="720.0" y="374" class="axe" text-anchor="middle">100 %</text>
+<line x1="585.7" x2="585.7" y1="16" y2="354" class="seuil"/>
+<text x="591.7" y="14" class="etiquette-seuil">seuil 98 %</text>
+<text x="0" y="50" class="libelle"><tspan class="id">R1</tspan> complétude, montant</text>
+<line x1="640.8" x2="720.0" y1="46" y2="46" class="trait"/>
+<g class="point"><title>R1 : 98,82 % avant, 100,00 % après (120 lignes non conformes avant)</title><circle cx="640.8" cy="46" r="6" class="avant"/><circle cx="720.0" cy="46" r="6" class="apres"/><rect x="240" y="26.0" width="510" height="40" class="cible"/></g>
+<text x="628.8" y="50" class="valeur" text-anchor="end">98,8 %</text>
+<text x="0" y="90" class="libelle"><tspan class="id">R2</tspan> complétude, horodatage_transaction</text>
+<line x1="673.7" x2="720.0" y1="86" y2="86" class="trait"/>
+<g class="point"><title>R2 : 99,31 % avant, 100,00 % après (70 lignes non conformes avant)</title><circle cx="673.7" cy="86" r="6" class="avant"/><circle cx="720.0" cy="86" r="6" class="apres"/><rect x="240" y="66.0" width="510" height="40" class="cible"/></g>
+<text x="661.7" y="90" class="valeur" text-anchor="end">99,3 %</text>
+<text x="0" y="130" class="libelle"><tspan class="id">R3</tspan> format, horodatage_transaction</text>
+<line x1="324.5" x2="720.0" y1="126" y2="126" class="trait"/>
+<g class="point"><title>R3 : 94,11 % avant, 100,00 % après (600 lignes non conformes avant)</title><circle cx="324.5" cy="126" r="6" class="avant"/><circle cx="720.0" cy="126" r="6" class="apres"/><rect x="240" y="106.0" width="510" height="40" class="cible"/></g>
+<text x="312.5" y="130" class="valeur" text-anchor="end">94,1 %</text>
+<text x="0" y="170" class="libelle"><tspan class="id">R4</tspan> format, cin</text>
+<line x1="621.3" x2="720.0" y1="166" y2="166" class="trait"/>
+<g class="point"><title>R4 : 98,53 % avant, 100,00 % après (150 lignes non conformes avant)</title><circle cx="621.3" cy="166" r="6" class="avant"/><circle cx="720.0" cy="166" r="6" class="apres"/><rect x="240" y="146.0" width="510" height="40" class="cible"/></g>
+<text x="609.3" y="170" class="valeur" text-anchor="end">98,5 %</text>
+<text x="0" y="210" class="libelle"><tspan class="id">R5</tspan> format, iban</text>
+<line x1="640.8" x2="720.0" y1="206" y2="206" class="trait"/>
+<g class="point"><title>R5 : 98,82 % avant, 100,00 % après (120 lignes non conformes avant)</title><circle cx="640.8" cy="206" r="6" class="avant"/><circle cx="720.0" cy="206" r="6" class="apres"/><rect x="240" y="186.0" width="510" height="40" class="cible"/></g>
+<text x="628.8" y="210" class="valeur" text-anchor="end">98,8 %</text>
+<text x="0" y="250" class="libelle"><tspan class="id">R6</tspan> doublons, id_transaction</text>
+<line x1="588.4" x2="720.0" y1="246" y2="246" class="trait"/>
+<g class="point"><title>R6 : 98,04 % avant, 100,00 % après (200 lignes non conformes avant)</title><circle cx="588.4" cy="246" r="6" class="avant"/><circle cx="720.0" cy="246" r="6" class="apres"/><rect x="240" y="226.0" width="510" height="40" class="cible"/></g>
+<text x="576.4" y="250" class="valeur" text-anchor="end">98,0 %</text>
+<text x="0" y="290" class="libelle"><tspan class="id">R7</tspan> doublons, 4 colonnes</text>
+<line x1="482.3" x2="720.0" y1="286" y2="286" class="trait"/>
+<g class="point"><title>R7 : 96,46 % avant, 100,00 % après (360 lignes non conformes avant)</title><circle cx="482.3" cy="286" r="6" class="avant"/><circle cx="720.0" cy="286" r="6" class="apres"/><rect x="240" y="266.0" width="510" height="40" class="cible"/></g>
+<text x="470.3" y="290" class="valeur" text-anchor="end">96,5 %</text>
+<text x="0" y="330" class="libelle"><tspan class="id">R8</tspan> montant positif, montant_num</text>
+<line x1="660.9" x2="720.0" y1="326" y2="326" class="trait"/>
+<g class="point"><title>R8 : 99,12 % avant, 100,00 % après (90 lignes non conformes avant)</title><circle cx="660.9" cy="326" r="6" class="avant"/><circle cx="720.0" cy="326" r="6" class="apres"/><rect x="240" y="306.0" width="510" height="40" class="cible"/></g>
+<text x="648.9" y="330" class="valeur" text-anchor="end">99,1 %</text>
+</svg>
+  <p class="note">Score global pondéré par la criticité (critique 3, majeure 2, mineure 1). L'axe commence à 93 % pour rendre
+  visibles des écarts de quelques points. Les formats de date (R3) et les doublons métier (R7) pèsent le plus.</p>
+</div>
+
+<h2>Score par dimension</h2>
+<div class="carte tableau">
+<table>
+  <thead><tr><th>Dimension</th><th class="num">Avant</th><th class="num">Après</th></tr></thead>
+  <tbody><tr><th scope='row'>Complétude</th><td class='num'>99,07 %</td><td class='num'>100,00 %</td></tr><tr><th scope='row'>Exactitude</th><td class='num'>99,12 %</td><td class='num'>100,00 %</td></tr><tr><th scope='row'>Unicité</th><td class='num'>97,25 %</td><td class='num'>100,00 %</td></tr><tr><th scope='row'>Validité</th><td class='num'>96,72 %</td><td class='num'>100,00 %</td></tr></tbody>
+</table>
+</div>
+
+<h2>Les 8 règles en clair</h2>
+<div class="carte tableau">
+<table>
+  <thead><tr><th>Règle</th><th>Dimension</th><th>Criticité</th><th>Pourquoi elle compte</th><th class="num">Lignes en défaut avant</th></tr></thead>
+  <tbody><tr><th scope='row'>R1</th><td>Complétude</td><td>critique</td><td>Une transaction sans montant ne peut ni être scorée ni entrer dans le calcul des pertes.</td><td class='num'>120</td></tr>
+<tr><th scope='row'>R2</th><td>Complétude</td><td>critique</td><td>Sans date, impossible de placer l&#x27;opération dans l&#x27;historique de 24 mois ni de repérer les rafales.</td><td class='num'>70</td></tr>
+<tr><th scope='row'>R3</th><td>Validité</td><td>critique</td><td>Plusieurs formats de date dans le même champ faussent les tris et les fenêtres de temps du scoring.</td><td class='num'>600</td></tr>
+<tr><th scope='row'>R4</th><td>Validité</td><td>majeure</td><td>Le CIN sert à rapprocher le client entre canaux ; un CIN mal saisi casse le rapprochement des silos.</td><td class='num'>150</td></tr>
+<tr><th scope='row'>R5</th><td>Validité</td><td>majeure</td><td>L&#x27;IBAN identifie le compte débité ; un format faux empêche de relier l&#x27;opération au compte.</td><td class='num'>120</td></tr>
+<tr><th scope='row'>R6</th><td>Unicité</td><td>critique</td><td>Une ligne chargée deux fois gonfle les volumes et les montants présentés au COMEX.</td><td class='num'>200</td></tr>
+<tr><th scope='row'>R7</th><td>Unicité</td><td>critique</td><td>La même opération rechargée sous un nouvel identifiant échappe à R6 mais compte double dans les pertes.</td><td class='num'>360</td></tr>
+<tr><th scope='row'>R8</th><td>Exactitude</td><td>critique</td><td>Un paiement de montant nul ou négatif n&#x27;existe pas dans le système monétique ; c&#x27;est une erreur de saisie ou d&#x27;extraction.</td><td class='num'>90</td></tr></tbody>
+</table>
+</div>
+
+<h2>Ce que les règles détectent vraiment</h2>
+<div class="carte tableau">
+<p class="note" style="margin-top:0">Le jeu de données contient 16 types de défauts injectés
+volontairement et listés ligne par ligne. On mesure donc la part de chaque défaut que les règles attrapent.
+Les 8 règles socle couvrent les quatre familles demandées ; 9 règles complémentaires couvrent le reste.</p>
+<table>
+  <thead><tr><th>Code</th><th>Défaut</th><th class="num">8 règles socle</th><th class="num">avec complémentaires</th></tr></thead>
+  <tbody><tr><th scope='row'>D01</th><td>Doublon exact (ligne chargée deux fois)</td><td class="num"><span class="jauge" style="--v:100%"></span>100 %</td><td class="num"><span class="jauge" style="--v:100%"></span>100 %</td></tr>
+<tr><th scope='row'>D02</th><td>Doublon métier (nouvel identifiant)</td><td class="num"><span class="jauge" style="--v:100%"></span>100 %</td><td class="num"><span class="jauge" style="--v:100%"></span>100 %</td></tr>
+<tr><th scope='row'>D03</th><td>Montant vide</td><td class="num"><span class="jauge" style="--v:100%"></span>100 %</td><td class="num"><span class="jauge" style="--v:100%"></span>100 %</td></tr>
+<tr><th scope='row'>D04</th><td>Montant négatif ou nul</td><td class="num"><span class="jauge" style="--v:100%"></span>100 %</td><td class="num"><span class="jauge" style="--v:100%"></span>100 %</td></tr>
+<tr><th scope='row'>D05</th><td>Montant écrit à la française</td><td class="num"><span class="jauge" style="--v:11%"></span>11 %</td><td class="num"><span class="jauge" style="--v:100%"></span>100 %</td></tr>
+<tr><th scope='row'>D06</th><td>Date au mauvais format</td><td class="num"><span class="jauge" style="--v:100%"></span>100 %</td><td class="num"><span class="jauge" style="--v:100%"></span>100 %</td></tr>
+<tr><th scope='row'>D07</th><td>Date vide</td><td class="num"><span class="jauge" style="--v:100%"></span>100 %</td><td class="num"><span class="jauge" style="--v:100%"></span>100 %</td></tr>
+<tr><th scope='row'>D08</th><td>Date hors période</td><td class="num"><span class="jauge" style="--v:3%"></span>3 %</td><td class="num"><span class="jauge" style="--v:100%"></span>100 %</td></tr>
+<tr><th scope='row'>D09</th><td>CIN vide</td><td class="num"><span class="jauge" style="--v:11%"></span>11 %</td><td class="num"><span class="jauge" style="--v:100%"></span>100 %</td></tr>
+<tr><th scope='row'>D10</th><td>CIN mal formé</td><td class="num"><span class="jauge" style="--v:100%"></span>100 %</td><td class="num"><span class="jauge" style="--v:100%"></span>100 %</td></tr>
+<tr><th scope='row'>D11</th><td>IBAN mal formé</td><td class="num"><span class="jauge" style="--v:100%"></span>100 %</td><td class="num"><span class="jauge" style="--v:100%"></span>100 %</td></tr>
+<tr><th scope='row'>D12</th><td>IBAN à clé fausse</td><td class="num"><span class="jauge" style="--v:15%"></span>15 %</td><td class="num"><span class="jauge" style="--v:100%"></span>100 %</td></tr>
+<tr><th scope='row'>D13</th><td>Canal hors référentiel</td><td class="num"><span class="jauge" style="--v:12%"></span>12 %</td><td class="num"><span class="jauge" style="--v:100%"></span>100 %</td></tr>
+<tr><th scope='row'>D14</th><td>Devise incohérente</td><td class="num"><span class="jauge" style="--v:12%"></span>12 %</td><td class="num"><span class="jauge" style="--v:100%"></span>100 %</td></tr>
+<tr><th scope='row'>D15</th><td>Nom vide ou mal saisi</td><td class="num"><span class="jauge" style="--v:10%"></span>10 %</td><td class="num"><span class="jauge" style="--v:100%"></span>100 %</td></tr>
+<tr><th scope='row'>D16</th><td>E-mail invalide</td><td class="num"><span class="jauge" style="--v:11%"></span>11 %</td><td class="num"><span class="jauge" style="--v:100%"></span>100 %</td></tr></tbody>
+</table>
+</div>
+
+<h2>Ce qui reste à faire</h2>
+<div class="carte">
+<ol class="suite">
+  <li>Renvoyer les 360 lignes en quarantaine au système monétique pour correction, en commençant par les
+  4 fraudes avérées. Responsable : Data Owner monétique.</li>
+  <li>Imposer le format de date ISO dans l'extraction : 291 dates sur 587 mal formées n'ont pu être rétablies qu'au jour près,
+  l'heure ou les secondes ayant été perdues à la source. Responsable : System Owner (DSI).</li>
+  <li>Ajouter les 9 règles complémentaires au contrôle quotidien et les publier dans OpenMetadata. Responsable : Data Steward fraude.</li>
+  <li>Regrouper les villes peu représentées par région dans la vue du prestataire : le k-anonymat actuel (ville, tranche d'âge) est de 2.
+  Responsables : DPO et RSSI.</li>
+  <li>Obtenir l'autorisation de la CNDP pour le traitement du CIN (loi 09-08, art. 12 e) avant tout envoi au prestataire.
+  Responsable : DPO.</li>
+</ol>
+<p class="note">Dans ce projet, tous ces rôles sont tenus par Ilyas Ben Alla.</p>
+</div>
+
+<footer>
+  Sources : <code>notebooks/controle_qualite_gx.ipynb</code> (Great Expectations 1.25), résultats publiés dans OpenMetadata 2.1
+  (onglet qualité des vues <code>depot.v_transactions_typees</code> et <code>operations.v_transactions_controle</code>).
+  Détail des contrôles : <a href="gx_data_docs/index.html">Data Docs Great Expectations</a>.
+  Calcul du 2026-12-20. Hypothèses économiques du cours (150 M MAD de pertes annuelles) non utilisées ici :
+  les montants ci-dessus sont ceux du jeu fictif.
+</footer>
+</main>
+</body>
+</html>
