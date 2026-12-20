@@ -31,7 +31,7 @@ CAPTURES = [
     (7, "classification_confidentialite", "/tags/Confidentialite", "Secret"),
     (8, "lineage_depot_vers_prestataire", f"/table/{PRESTA}/lineage", "v_transactions_pseudonymisees"),
     (9, "vue_prestataire_pseudonymisee", f"/table/{PRESTA}/schema", "cin_pseudo"),
-    (10, "profilage_completude", f"/table/{BRUT}/profiler/column-profile", "montant"),
+    (10, "profilage_completude", f"/table/{BASE}.depot.transactions_brutes/profiler/column-profile", "montant"),
     (11, "data_quality_resultats_gx", f"/table/{BRUT}/profiler/data-quality", "expect_column_values"),
     (12, "data_quality_apres_correction", f"/table/{CTRL}/profiler/data-quality", "expect_column_values"),
 ]

@@ -32,13 +32,13 @@ class Api:
     def get(self, chemin, **params):
         r = requests.get(f"{OM}/{chemin}", headers=self.h, params=params)
         r.raise_for_status()
-        return r.json()
+        return r.json() if r.text else {}
 
     def put(self, chemin, corps):
         r = requests.put(f"{OM}/{chemin}", headers=self.h, json=corps)
         if not r.ok:
             raise RuntimeError(f"PUT {chemin} : {r.status_code} {r.text[:300]}")
-        return r.json()
+        return r.json() if r.text else {}
 
     def patch(self, chemin, operations):
         if not operations:
@@ -77,7 +77,7 @@ def main():
 
     # 2. Classifications et tags
     for cl, contenu in classif["classifications"].items():
-        api.put("classifications", {"name": cl, "description": contenu["description"]})
+        api.put("classifications", {"name": cl, "description": contenu["description"], "owners": owner})
         for tag, texte in contenu["tags"].items():
             api.put("tags", {"classification": cl, "name": tag, "description": texte})
 
@@ -159,6 +159,15 @@ def main():
             ops.append({"op": "add", "path": f"/columns/{i}/tags", "value": tags})
         api.patch(f"tables/{tbl['id']}", ops)
     print(f"{len(desc['tables'])} tables traitées ; colonnes sans description : {sans_desc or 'aucune'}")
+
+    # 7. Lineage des traitements SQL et du notebook
+    liens = lire("lineage.yaml")["liens"]
+    for source, cible, traitement in liens:
+        ids = [api.get(f"tables/name/{service}.{base}.{t}")["id"] for t in (source, cible)]
+        api.put("lineage", {"edge": {"fromEntity": {"id": ids[0], "type": "table"},
+                                     "toEntity": {"id": ids[1], "type": "table"},
+                                     "lineageDetails": {"description": traitement}}})
+    print(f"{len(liens)} liens de lineage")
 
 
 if __name__ == "__main__":

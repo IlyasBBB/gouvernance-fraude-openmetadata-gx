@@ -1,0 +1,13 @@
+# Lineage des traitements qui ne sont pas des vues (OpenMetadata ne peut pas le déduire seul)
+# source -> cible : traitement
+liens:
+  - [depot.transactions_brutes, referentiel.clients, "sql/03_remediation.sql : valeur valide la plus fréquente par client"]
+  - [depot.transactions_brutes, referentiel.comptes, "sql/03_remediation.sql : IBAN valide le plus fréquent par client"]
+  - [depot.transactions_brutes, operations.transactions, "sql/03_remediation.sql : normalisation, dédoublonnage"]
+  - [referentiel.clients, operations.transactions, "sql/03_remediation.sql : identifiants repris du référentiel"]
+  - [referentiel.comptes, operations.transactions, "sql/03_remediation.sql : IBAN repris du référentiel"]
+  - [depot.transactions_brutes, qualite.quarantaine, "sql/03_remediation.sql : lignes non corrigeables et doublons"]
+  - [depot.alertes_brutes, fraude.alertes, "sql/03_remediation.sql : typage"]
+  - [depot.fraudes_averees_brutes, fraude.fraudes_averees, "sql/03_remediation.sql : typage"]
+  - [operations.v_transactions_controle, qualite.resultats_controles, "notebooks/controle_qualite_gx.ipynb : historique des scores"]
+  - [depot.v_transactions_typees, qualite.resultats_controles, "notebooks/controle_qualite_gx.ipynb : historique des scores"]
