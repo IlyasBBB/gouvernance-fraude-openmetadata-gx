@@ -1,0 +1,20 @@
+# Lineage calculé à partir des définitions de vues
+source:
+  type: postgres-lineage
+  serviceName: banque_fraude_pg
+  sourceConfig:
+    config:
+      type: DatabaseLineage
+      processViewLineage: true
+      processQueryLineage: false
+      schemaFilterPattern:
+        includes: [depot, referentiel, operations, fraude, qualite, prestataire]
+sink:
+  type: metadata-rest
+  config: {}
+workflowConfig:
+  openMetadataServerConfig:
+    hostPort: http://openmetadata-server:8585/api
+    authProvider: openmetadata
+    securityConfig:
+      jwtToken: ${OM_JWT_TOKEN}

@@ -1,0 +1,29 @@
+# Ingestion des métadonnées de la base banque_fraude (schémas, tables, vues, lineage des vues)
+# Les valeurs ${...} sont remplacées par scripts/ingerer.sh à partir du fichier .env
+source:
+  type: postgres
+  serviceName: banque_fraude_pg
+  serviceConnection:
+    config:
+      type: Postgres
+      username: ${POSTGRES_USER}
+      authType:
+        password: ${POSTGRES_PASSWORD}
+      hostPort: fraude-db:5432
+      database: ${POSTGRES_DB}
+  sourceConfig:
+    config:
+      type: DatabaseMetadata
+      includeViews: true
+      includeTags: true
+      schemaFilterPattern:
+        includes: [depot, referentiel, operations, fraude, qualite, prestataire]
+sink:
+  type: metadata-rest
+  config: {}
+workflowConfig:
+  openMetadataServerConfig:
+    hostPort: http://openmetadata-server:8585/api
+    authProvider: openmetadata
+    securityConfig:
+      jwtToken: ${OM_JWT_TOKEN}

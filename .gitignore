@@ -18,3 +18,4 @@ Thumbs.db
 
 # Donnees des conteneurs OpenMetadata (volumes locaux)
 docker/docker-volume/
+.workflow_rendu.yaml

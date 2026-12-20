@@ -1,0 +1,21 @@
+# Profilage des tables (taux de valeurs nulles, valeurs distinctes, min/max)
+source:
+  type: postgres
+  serviceName: banque_fraude_pg
+  sourceConfig:
+    config:
+      type: Profiler
+      schemaFilterPattern:
+        includes: [depot, operations, prestataire]
+processor:
+  type: orm-profiler
+  config: {}
+sink:
+  type: metadata-rest
+  config: {}
+workflowConfig:
+  openMetadataServerConfig:
+    hostPort: http://openmetadata-server:8585/api
+    authProvider: openmetadata
+    securityConfig:
+      jwtToken: ${OM_JWT_TOKEN}
