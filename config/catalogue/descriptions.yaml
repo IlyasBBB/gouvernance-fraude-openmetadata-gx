@@ -76,6 +76,53 @@ tables:
   ia.scores_pilote: >
     Phase 1. Journal du pilote en parallèle des règles : score du modèle, décision du modèle, décision des
     règles et raisons de chaque alerte, pour l'analyste et pour l'audit.
+  # phase 2 : virements instantanés et banque mobile
+  depot.operations_canaux_brutes: >
+    Phase 2. Copie brute des virements instantanés et des paiements mobiles reçue du système de paiement,
+    telle que livrée, tout en texte. Contient l'IBAN émetteur et l'IBAN bénéficiaire.
+  depot.evenements_mobile_bruts: >
+    Phase 2. Copie brute du journal de sécurité de la banque mobile (enrôlement d'appareil, ajout de
+    bénéficiaire, changement de plafond ou de numéro, échec de connexion).
+  depot.comptes_clients_bruts: >
+    Phase 2. Copie brute du fichier des comptes courants : IBAN de chaque client et abonnement à la banque mobile.
+  depot.fraudes_canaux_brutes: >
+    Phase 2. Copie brute des fraudes confirmées par l'équipe fraude sur les virements et la banque mobile.
+  depot.v_operations_canaux_typees: >
+    Phase 2. Vue de contrôle des données brutes des nouveaux canaux, lue par la porte qualité avant correction.
+  referentiel.comptes_canaux: >
+    Phase 2. Référentiel des comptes courants : un IBAN par client. Sert à retrouver le client d'une opération
+    dont l'identifiant manque.
+  operations.operations_canaux: >
+    Phase 2. Virements instantanés et paiements mobiles corrigés, dédoublonnés, typés. Source des variables
+    du modèle des nouveaux canaux.
+  operations.evenements_mobile: >
+    Phase 2. Journal de sécurité de la banque mobile, typé. Croisé avec les opérations pour savoir ce qui
+    s'est passé sur le compte juste avant un virement.
+  operations.v_operations_canaux_controle: >
+    Phase 2. Vue de contrôle des données corrigées des nouveaux canaux, lue par la porte qualité.
+  fraude.fraudes_canaux: >
+    Phase 2. Fraudes confirmées sur les virements et la banque mobile, rattachées à une opération connue.
+    Étiquettes d'entraînement du modèle des nouveaux canaux.
+  qualite.quarantaine_canaux: >
+    Phase 2. Lignes des nouveaux canaux écartées (doublons, horodatage absent, IBAN bénéficiaire invalide),
+    avec la ligne source et le motif.
+  qualite.v_rapprochement_canaux: >
+    Phase 2. Pour chaque opération des nouveaux canaux, indique si son client est retrouvé parmi les porteurs
+    de carte. Mesure de la levée des silos (règle S1).
+  ia.v_pont_cartes_clients: >
+    Phase 2. Pont entre les silos : chaque carte pseudonymisée et son client pseudonymisé, avec la même clé
+    HMAC. Permet de croiser cartes, virements et banque mobile sans lever le pseudonyme.
+  ia.v_entrainement_canaux: >
+    Phase 2. Vue pseudonymisée des virements instantanés et des paiements mobiles, lue par le modèle. Aucune
+    donnée d'identité, IBAN et appareils remplacés par leur pseudonyme, adresse IP réduite au réseau.
+  ia.v_evenements_mobile: >
+    Phase 2. Journal de sécurité de la banque mobile pseudonymisé, lu par le modèle.
+  ia.v_groupes_equite_clients: >
+    Phase 2. Tranche d'âge et région de chaque client pseudonymisé. Sert uniquement à mesurer l'équité ;
+    interdite comme variable du modèle.
+  ia.scores_deploiement: >
+    Phase 2. Journal des décisions sur les nouveaux canaux : score, décision du modèle (exécuter ou retenir
+    avant l'exécution), décision des règles et raisons de chaque alerte.
 
 colonnes:
   id_transaction: Identifiant unique de l'opération dans le système monétique. Format TX + année + 7 chiffres.
@@ -83,7 +130,7 @@ colonnes:
   montant: Montant débité au client, en dirhams, strictement positif. Décimal à deux chiffres après le point.
   devise: Devise du montant. Code ISO 4217, MAD pour tout le périmètre.
   canal: Canal de paiement. Valeurs CARTE, VIREMENT_INSTANTANE, MOBILE.
-  type_operation: Nature de l'opération. Valeurs ACHAT, RETRAIT, VIREMENT, PAIEMENT_MOBILE.
+  type_operation: Nature de l'opération. Valeurs ACHAT, RETRAIT, VIREMENT, PAIEMENT_MOBILE ; en phase 2, VIREMENT_INSTANTANE ou PAIEMENT_MOBILE.
   statut_transaction: Issue de l'opération. Valeurs ACCEPTEE, REFUSEE, ANNULEE.
   id_client: Identifiant interne du client. Format CLI + 7 chiffres.
   nom_client: Nom de famille du client. Donnée personnelle.
@@ -111,7 +158,7 @@ colonnes:
   statut_investigation: État du traitement par l'analyste. OUVERTE ou CLOTUREE.
   conclusion: Résultat de l'enquête. FRAUDE_AVEREE, FAUX_POSITIF ou EN_COURS.
   date_confirmation: Date à laquelle l'équipe fraude a confirmé la fraude.
-  type_fraude: Typologie de la fraude. Phase 0 (tous canaux) : carte volée, contrefaçon, prise de contrôle de compte, phishing, usurpation d'identité. Phase 1 (cartes) : CARTE_VOLEE, CONTREFACON_CARTE, FRAUDE_ECOMMERCE, FRACTIONNEMENT_ECOMMERCE.
+  type_fraude: "Typologie de la fraude. Phase 0 (tous canaux) : carte volée, contrefaçon, prise de contrôle de compte, phishing, usurpation d'identité. Phase 1 (cartes) : CARTE_VOLEE, CONTREFACON_CARTE, FRAUDE_ECOMMERCE, FRACTIONNEMENT_ECOMMERCE. Phase 2 (virements et mobile) : PRISE_CONTROLE_COMPTE, MANIPULATION (faux conseiller), VOL_TELEPHONE."
   montant_perdu: Perte subie par la banque en dirhams. 0 si l'opération a été refusée à temps.
   source_detection: Qui a détecté la fraude. MOTEUR_REGLES, CLIENT ou BANQUE_CORRESPONDANTE.
   num_ligne: Position de la ligne dans le fichier reçu, pour retrouver l'original.
@@ -158,3 +205,18 @@ colonnes:
   decision_regles: Décision du moteur de règles actuel sur la même opération, pour la comparaison du pilote.
   raisons: Les variables qui ont le plus poussé le score, en clair pour l'analyste qui traite l'alerte.
   date_scoring: Date et heure du calcul du score.
+  # phase 2
+  iban_emetteur: IBAN du compte du client qui envoie le virement. Donnée bancaire, 28 caractères (MA + 26 chiffres).
+  iban_beneficiaire: IBAN du compte qui reçoit le virement. Donnée bancaire ; vide pour un paiement mobile chez un commerçant.
+  iban_beneficiaire_valide: Vrai si l'IBAN bénéficiaire passe le contrôle de la clé (vrai d'office pour un paiement mobile). Colonne de contrôle.
+  banque_mobile: Vrai si le client est abonné à la banque mobile.
+  canal_initiation: Support depuis lequel le client a lancé l'opération. MOBILE ou WEB.
+  moment_alerte: Moment où le moteur de règles a levé son alerte. AVANT_EXECUTION ou APRES_EXECUTION (virement instantané, fonds déjà partis).
+  id_evenement: Identifiant unique de l'événement de sécurité. Format EV + 8 chiffres.
+  horodatage_evenement: Date et heure de l'événement de sécurité, heure de Casablanca.
+  type_evenement: Nature de l'événement. NOUVEL_APPAREIL, AJOUT_BENEFICIAIRE, CHANGEMENT_PLAFOND, CHANGEMENT_TELEPHONE, ECHEC_CONNEXION.
+  resultat: Issue de l'événement de sécurité. OK ou ECHEC.
+  beneficiaire_pseudo: Pseudonyme HMAC de l'IBAN bénéficiaire. Permet de reconnaître un compte mule sans connaître l'IBAN.
+  banque_beneficiaire: Code de la banque du bénéficiaire (3 chiffres tirés de l'IBAN). Ne permet pas d'identifier le titulaire.
+  client_rapproche: Vrai si le client de l'opération est retrouvé parmi les porteurs de carte. Colonne de contrôle.
+  latence_ms: Temps de calcul du score en millisecondes, mesuré pour le temps réel (vide si non mesuré pour cette opération).

@@ -76,7 +76,7 @@ termes:
       Moyen par lequel l'opération passe : CARTE, VIREMENT_INSTANTANE ou MOBILE. Le pilote de la phase 1
       porte sur le canal carte seulement (cours p. 29).
     statut: Approved
-    colonnes: [canal]
+    colonnes: [canal, canal_initiation, banque_mobile]
 
   - id: GL-07
     nom: Client_particulier
@@ -108,7 +108,7 @@ termes:
     abreviation: IBAN
     synonymes: [RIB]
     statut: Approved
-    colonnes: [iban, code_banque]
+    colonnes: [iban, code_banque, iban_emetteur, iban_beneficiaire, iban_beneficiaire_valide]
     lies: [Donnee_personnelle]
 
   - id: GL-10
@@ -151,7 +151,7 @@ termes:
       banque détient. La donnée reste personnelle au sens de la loi, mais elle ne désigne plus personne pour
       qui n'a pas la clé. Règle détaillée dans docs/regle_pseudonymisation.md.
     statut: Approved
-    colonnes: [client_pseudo, cin_pseudo, compte_pseudo, appareil_pseudo, reseau_ip, carte_pseudo]
+    colonnes: [client_pseudo, cin_pseudo, compte_pseudo, appareil_pseudo, reseau_ip, carte_pseudo, beneficiaire_pseudo]
     lies: [Donnee_personnelle]
 
   - id: GL-14
@@ -289,3 +289,79 @@ termes:
     statut: Approved
     lies: [Carte_bloquee_a_tort]
 
+  # phase 2 : virements instantanés et banque mobile
+  - id: GL-27
+    nom: Virement_instantane
+    nom_affiche: Virement instantané
+    definition: >
+      Virement exécuté en quelques secondes, sans possibilité de rappel une fois parti. Toute décision de
+      blocage doit donc être prise avant l'exécution : une alerte levée après n'empêche aucune perte.
+    synonymes: [virement immédiat]
+    statut: Approved
+    lies: [Detection_tardive, Compte_mule]
+
+  - id: GL-28
+    nom: Compte_mule
+    nom_affiche: Compte mule
+    definition: >
+      Compte bancaire qui reçoit l'argent détourné d'une victime pour le faire sortir du circuit. Un même
+      compte mule sert souvent à plusieurs victimes : le reconnaître dans une fraude confirmée permet de
+      retenir les virements suivants vers lui.
+    synonymes: [mule, compte de rebond]
+    statut: Approved
+    colonnes: [banque_beneficiaire]
+    lies: [IBAN, Virement_instantane]
+
+  - id: GL-29
+    nom: Evenement_de_securite_mobile
+    nom_affiche: Événement de sécurité mobile
+    definition: >
+      Action sensible sur la banque mobile, journalisée : enrôlement d'un nouvel appareil, ajout d'un
+      bénéficiaire, changement de plafond ou de numéro de téléphone, échec de connexion. Ces événements
+      précèdent souvent une prise de contrôle de compte.
+    statut: Approved
+    colonnes: [id_evenement, horodatage_evenement, type_evenement, resultat]
+    lies: [Prise_de_controle_de_compte]
+
+  - id: GL-30
+    nom: Prise_de_controle_de_compte
+    nom_affiche: Prise de contrôle de compte
+    definition: >
+      Fraude où un tiers obtient les accès du client (hameçonnage, vol de code), enrôle son propre appareil
+      puis vide le compte par virement. À distinguer de la manipulation, où le client fait lui-même le
+      virement sous la pression d'un faux conseiller.
+    synonymes: [account takeover, ATO]
+    statut: Approved
+    lies: [Evenement_de_securite_mobile, Compte_mule]
+
+  - id: GL-31
+    nom: Detection_tardive
+    nom_affiche: Détection tardive
+    definition: >
+      Alerte levée après que l'argent est parti. C'est le cas du moteur de règles actuel sur les virements
+      instantanés (cours p. 28) : l'alerte sert à l'enquête, pas à empêcher la perte.
+    statut: Approved
+    colonnes: [moment_alerte]
+    lies: [Alerte, Virement_instantane]
+
+  - id: GL-32
+    nom: Vue_360_client
+    nom_affiche: Vue 360 du client
+    definition: >
+      Rapprochement, pour un même client pseudonymisé, de ses cartes, de ses virements et de sa banque
+      mobile. Elle lève les silos que le cours décrit p. 28 ; sa complétude est contrôlée par la règle S1.
+    synonymes: [vue client unique]
+    statut: Approved
+    colonnes: [client_rapproche]
+    lies: [Pseudonymisation, Porte_qualite]
+
+  - id: GL-33
+    nom: Scoring_temps_reel
+    nom_affiche: Scoring en temps réel
+    definition: >
+      Calcul du score d'une opération pendant son autorisation, avant son exécution. Le budget fixé est de
+      100 ms au 99e centile ; au-delà, le paiement est ralenti pour tous les clients.
+    synonymes: [latence du score]
+    statut: Approved
+    colonnes: [latence_ms]
+    lies: [Score_de_fraude, Virement_instantane]

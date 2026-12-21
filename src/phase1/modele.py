@@ -40,8 +40,8 @@ def etiquette_connue(df, date):
     return (df["fraude"].eq(1) & df["date_confirmation"].lt(date)).astype(int)
 
 
-def entrainer(train, y):
-    X = train[VARIABLES]
+def entrainer(train, y, variables=None):
+    X = train[variables or VARIABLES]
     logistique = make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000, class_weight="balanced", C=0.5))
     logistique.fit(X, y)
     boosting = HistGradientBoostingClassifier(max_iter=300, learning_rate=0.05, max_leaf_nodes=31,
@@ -51,7 +51,9 @@ def entrainer(train, y):
 
 
 def scorer(modele, df):
-    return modele.predict_proba(df[VARIABLES])[:, 1]
+    """Le modèle garde la liste des colonnes vues à l'entraînement (v1.0 : VARIABLES, v1.1 : VARIABLES_V11)."""
+    colonnes = list(getattr(modele, "feature_names_in_", VARIABLES))
+    return modele.predict_proba(df[colonnes])[:, 1]
 
 
 def cartes_bloquees_a_tort(df, alerte):

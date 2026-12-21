@@ -1,0 +1,27 @@
+{
+  "expectations": [
+    {
+      "description": "S1 : Chaque op\u00e9ration des nouveaux canaux doit retrouver son client parmi les porteurs de carte ; c'est la condition pour lever les silos.",
+      "id": "9ec46fa2-bedf-4301-9da8-dca94368840f",
+      "kwargs": {
+        "column": "client_rapproche",
+        "value_set": [
+          true
+        ]
+      },
+      "meta": {
+        "criticite": "critique",
+        "dimension": "Coh\u00e9rence",
+        "id": "S1"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    }
+  ],
+  "id": "b6b3c2d0-cebf-47d2-bb6a-00eae2b86735",
+  "meta": {
+    "great_expectations_version": "1.25.0"
+  },
+  "name": "phase2_rapprochement_corrige",
+  "notes": null
+}

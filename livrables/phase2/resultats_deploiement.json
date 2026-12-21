@@ -1,0 +1,859 @@
+{
+  "date_calcul": "2026-12-21T17:04:46+00:00",
+  "version_modele": "scoring-canaux-1.0",
+  "periodes": {
+    "entrainement": {
+      "operations": 131664,
+      "fraudes": 358,
+      "fraude_mad": 4768984.62
+    },
+    "validation": {
+      "operations": 42860,
+      "fraudes": 167,
+      "fraude_mad": 1784563.71
+    },
+    "pilote": {
+      "operations": 43921,
+      "fraudes": 166,
+      "fraude_mad": 1464116.96
+    }
+  },
+  "porte_qualite": {
+    "brut": {
+      "score_global": 99.81,
+      "scores_par_dimension": {
+        "Complétude": 99.9,
+        "Exactitude": 99.89,
+        "Unicité": 99.24,
+        "Validité": 99.94
+      },
+      "completude_champs_cles": 99.97,
+      "doublons_techniques": 2002,
+      "mois_historique_fraude": 24,
+      "decision": "GO SOUS CONDITIONS",
+      "raisons": [
+        "2002 doublons techniques"
+      ],
+      "regles": [
+        {
+          "id": "V1",
+          "dimension": "Complétude",
+          "criticite": "critique",
+          "lignes_controlees": 263788,
+          "lignes_non_conformes": 0,
+          "taux_conformite": 100.0
+        },
+        {
+          "id": "V4",
+          "dimension": "Validité",
+          "criticite": "majeure",
+          "lignes_controlees": 263788,
+          "lignes_non_conformes": 511,
+          "taux_conformite": 99.81
+        },
+        {
+          "id": "V2",
+          "dimension": "Complétude",
+          "criticite": "critique",
+          "lignes_controlees": 263788,
+          "lignes_non_conformes": 433,
+          "taux_conformite": 99.84
+        },
+        {
+          "id": "V7",
+          "dimension": "Validité",
+          "criticite": "critique",
+          "lignes_controlees": 263788,
+          "lignes_non_conformes": 0,
+          "taux_conformite": 100.0
+        },
+        {
+          "id": "V3",
+          "dimension": "Complétude",
+          "criticite": "critique",
+          "lignes_controlees": 263788,
+          "lignes_non_conformes": 397,
+          "taux_conformite": 99.85
+        },
+        {
+          "id": "V5",
+          "dimension": "Exactitude",
+          "criticite": "majeure",
+          "lignes_controlees": 263788,
+          "lignes_non_conformes": 284,
+          "taux_conformite": 99.89
+        },
+        {
+          "id": "V6",
+          "dimension": "Unicité",
+          "criticite": "critique",
+          "lignes_controlees": 263788,
+          "lignes_non_conformes": 2002,
+          "taux_conformite": 99.24
+        },
+        {
+          "id": "V8",
+          "dimension": "Validité",
+          "criticite": "mineure",
+          "lignes_controlees": 263788,
+          "lignes_non_conformes": 0,
+          "taux_conformite": 100.0
+        }
+      ],
+      "detection_defauts": {
+        "Q01": 100.0,
+        "Q02": 100.0,
+        "Q03": 100.0,
+        "Q04": 100.0,
+        "Q05": 100.0
+      }
+    },
+    "corrige": {
+      "score_global": 100.0,
+      "scores_par_dimension": {
+        "Cohérence": 100.0,
+        "Complétude": 100.0,
+        "Exactitude": 100.0,
+        "Unicité": 100.0,
+        "Validité": 100.0
+      },
+      "completude_champs_cles": 100.0,
+      "doublons_techniques": 0,
+      "mois_historique_fraude": 24,
+      "decision": "GO",
+      "raisons": [],
+      "regles": [
+        {
+          "id": "V1",
+          "dimension": "Complétude",
+          "criticite": "critique",
+          "lignes_controlees": 262071,
+          "lignes_non_conformes": 0,
+          "taux_conformite": 100.0
+        },
+        {
+          "id": "V4",
+          "dimension": "Validité",
+          "criticite": "majeure",
+          "lignes_controlees": 262071,
+          "lignes_non_conformes": 0,
+          "taux_conformite": 100.0
+        },
+        {
+          "id": "V2",
+          "dimension": "Complétude",
+          "criticite": "critique",
+          "lignes_controlees": 262071,
+          "lignes_non_conformes": 0,
+          "taux_conformite": 100.0
+        },
+        {
+          "id": "V7",
+          "dimension": "Validité",
+          "criticite": "critique",
+          "lignes_controlees": 262071,
+          "lignes_non_conformes": 0,
+          "taux_conformite": 100.0
+        },
+        {
+          "id": "V3",
+          "dimension": "Complétude",
+          "criticite": "critique",
+          "lignes_controlees": 262071,
+          "lignes_non_conformes": 0,
+          "taux_conformite": 100.0
+        },
+        {
+          "id": "V5",
+          "dimension": "Exactitude",
+          "criticite": "majeure",
+          "lignes_controlees": 262071,
+          "lignes_non_conformes": 0,
+          "taux_conformite": 100.0
+        },
+        {
+          "id": "V6",
+          "dimension": "Unicité",
+          "criticite": "critique",
+          "lignes_controlees": 262071,
+          "lignes_non_conformes": 0,
+          "taux_conformite": 100.0
+        },
+        {
+          "id": "V8",
+          "dimension": "Validité",
+          "criticite": "mineure",
+          "lignes_controlees": 262071,
+          "lignes_non_conformes": 0,
+          "taux_conformite": 100.0
+        },
+        {
+          "id": "S1",
+          "dimension": "Cohérence",
+          "criticite": "critique",
+          "lignes_controlees": 262071,
+          "lignes_non_conformes": 0,
+          "taux_conformite": 100.0
+        }
+      ]
+    }
+  },
+  "budget_alertes_validation": 1083,
+  "duree_entrainement_s": 3.6,
+  "comparaison_validation": {
+    "regles": {
+      "validation": {
+        "operations": 42860,
+        "fraudes": 167,
+        "fraude_mad": 1784563.71,
+        "part_fraude_bloquee_montant": 0.0,
+        "part_fraude_bloquee_nombre": 0.0,
+        "pertes_mad": 1784563.71,
+        "alertes": 0,
+        "precision_alertes": 0.0,
+        "faux_positifs": 0,
+        "cout_total_mad": 1784563.71,
+        "clients_retenus_a_tort": 0
+      }
+    },
+    "logistique": {
+      "validation": {
+        "operations": 42860,
+        "fraudes": 167,
+        "fraude_mad": 1784563.71,
+        "part_fraude_bloquee_montant": 96.0,
+        "part_fraude_bloquee_nombre": 83.2,
+        "pertes_mad": 71810.14,
+        "alertes": 930,
+        "precision_alertes": 14.9,
+        "faux_positifs": 791,
+        "cout_total_mad": 183410.14,
+        "clients_retenus_a_tort": 551
+      },
+      "seuil": 0.8094,
+      "auc_roc": 0.987,
+      "precision_moyenne": 0.579
+    },
+    "boosting": {
+      "validation": {
+        "operations": 42860,
+        "fraudes": 167,
+        "fraude_mad": 1784563.71,
+        "part_fraude_bloquee_montant": 98.5,
+        "part_fraude_bloquee_nombre": 85.6,
+        "pertes_mad": 27313.71,
+        "alertes": 300,
+        "precision_alertes": 47.7,
+        "faux_positifs": 157,
+        "cout_total_mad": 63313.71,
+        "clients_retenus_a_tort": 142
+      },
+      "seuil": 0.0317,
+      "auc_roc": 0.991,
+      "precision_moyenne": 0.686
+    },
+    "sans_silos": {
+      "validation": {
+        "operations": 42860,
+        "fraudes": 167,
+        "fraude_mad": 1784563.71,
+        "part_fraude_bloquee_montant": 86.5,
+        "part_fraude_bloquee_nombre": 70.7,
+        "pertes_mad": 241628.75,
+        "alertes": 289,
+        "precision_alertes": 40.8,
+        "faux_positifs": 171,
+        "cout_total_mad": 276308.75,
+        "clients_retenus_a_tort": 157
+      },
+      "seuil": 0.0653,
+      "auc_roc": 0.987,
+      "precision_moyenne": 0.535
+    }
+  },
+  "modele_retenu": "boosting",
+  "seuil": 0.0317,
+  "regle_de_choix": {
+    "logistique_validation": 96.0,
+    "boosting_validation": 98.5,
+    "ecart_points": 2.5,
+    "alertes_logistique": 930,
+    "alertes_boosting": 300,
+    "ratio_alertes": 3.1,
+    "choix": "boosting"
+  },
+  "pilote_canaux": {
+    "modele": {
+      "operations": 43921,
+      "fraudes": 166,
+      "fraude_mad": 1464116.96,
+      "part_fraude_bloquee_montant": 94.8,
+      "part_fraude_bloquee_nombre": 81.3,
+      "pertes_mad": 76742.71,
+      "alertes": 298,
+      "precision_alertes": 45.3,
+      "faux_positifs": 163,
+      "cout_total_mad": 112502.71,
+      "clients_retenus_a_tort": 152
+    },
+    "regles": {
+      "operations": 43921,
+      "fraudes": 166,
+      "fraude_mad": 1464116.96,
+      "part_fraude_bloquee_montant": 0.0,
+      "part_fraude_bloquee_nombre": 0.0,
+      "pertes_mad": 1464116.96,
+      "alertes": 0,
+      "precision_alertes": 0.0,
+      "faux_positifs": 0,
+      "cout_total_mad": 1464116.96,
+      "clients_retenus_a_tort": 0
+    },
+    "sans_silos": {
+      "operations": 43921,
+      "fraudes": 166,
+      "fraude_mad": 1464116.96,
+      "part_fraude_bloquee_montant": 84.2,
+      "part_fraude_bloquee_nombre": 63.9,
+      "pertes_mad": 231359.13,
+      "alertes": 287,
+      "precision_alertes": 36.9,
+      "faux_positifs": 181,
+      "cout_total_mad": 265799.13,
+      "clients_retenus_a_tort": 169
+    },
+    "par_type": [
+      {
+        "canal": "VIREMENT_INSTANTANE",
+        "modele": {
+          "operations": 23966,
+          "fraudes": 99,
+          "fraude_mad": 1407928.65,
+          "part_fraude_bloquee_montant": 95.6,
+          "part_fraude_bloquee_nombre": 93.9,
+          "pertes_mad": 62025.79,
+          "alertes": 166,
+          "precision_alertes": 56.0,
+          "faux_positifs": 73,
+          "cout_total_mad": 81945.79,
+          "clients_retenus_a_tort": 69
+        },
+        "regles": {
+          "operations": 23966,
+          "fraudes": 99,
+          "fraude_mad": 1407928.65,
+          "part_fraude_bloquee_montant": 0.0,
+          "part_fraude_bloquee_nombre": 0.0,
+          "pertes_mad": 1407928.65,
+          "alertes": 0,
+          "precision_alertes": 0.0,
+          "faux_positifs": 0,
+          "cout_total_mad": 1407928.65,
+          "clients_retenus_a_tort": 0
+        }
+      },
+      {
+        "canal": "PAIEMENT_MOBILE",
+        "modele": {
+          "operations": 19955,
+          "fraudes": 67,
+          "fraude_mad": 56188.31,
+          "part_fraude_bloquee_montant": 73.8,
+          "part_fraude_bloquee_nombre": 62.7,
+          "pertes_mad": 14716.92,
+          "alertes": 132,
+          "precision_alertes": 31.8,
+          "faux_positifs": 90,
+          "cout_total_mad": 30556.92,
+          "clients_retenus_a_tort": 85
+        },
+        "regles": {
+          "operations": 19955,
+          "fraudes": 67,
+          "fraude_mad": 56188.31,
+          "part_fraude_bloquee_montant": 0.0,
+          "part_fraude_bloquee_nombre": 0.0,
+          "pertes_mad": 56188.31,
+          "alertes": 0,
+          "precision_alertes": 0.0,
+          "faux_positifs": 0,
+          "cout_total_mad": 56188.31,
+          "clients_retenus_a_tort": 0
+        }
+      }
+    ]
+  },
+  "pilote_cartes_v1_1": {
+    "modele": {
+      "operations": 46583,
+      "fraudes": 283,
+      "fraude_mad": 314226.17,
+      "part_fraude_bloquee_montant": 67.5,
+      "part_fraude_bloquee_nombre": 55.1,
+      "pertes_mad": 102020.38,
+      "alertes": 333,
+      "precision_alertes": 46.8,
+      "faux_positifs": 177,
+      "cartes_bloquees_a_tort": 159,
+      "cout_total_mad": 141980.38
+    },
+    "regles": {
+      "operations": 46583,
+      "fraudes": 283,
+      "fraude_mad": 314226.17,
+      "part_fraude_bloquee_montant": 28.9,
+      "part_fraude_bloquee_nombre": 12.0,
+      "pertes_mad": 223528.67,
+      "alertes": 1528,
+      "precision_alertes": 2.2,
+      "faux_positifs": 1494,
+      "cartes_bloquees_a_tort": 970,
+      "cout_total_mad": 406888.67
+    }
+  },
+  "tous_canaux": {
+    "fraude_mad": 1778343.13,
+    "part_bloquee_deploiement": 89.9,
+    "part_bloquee_regles": 5.1,
+    "pertes_deploiement_mad": 178763.09,
+    "pertes_regles_mad": 1687645.63,
+    "alertes_deploiement": 631,
+    "alertes_regles": 2051,
+    "cartes_bloquees_a_tort": {
+      "deploiement": 159,
+      "regles": 970
+    },
+    "clients_retenus_a_tort_canaux": 152
+  },
+  "echelle_banque": {
+    "pertes_annuelles_mad": 25250000,
+    "alertes_par_an": 76914,
+    "variation_cartes_bloquees_a_tort_pct": -83.6,
+    "prudent": {
+      "pire_mois_cartes_pct": 58.5,
+      "pire_mois_canaux_pct": 85.2,
+      "part_bloquee_pct": 71.9,
+      "pertes_annuelles_mad": 70326579
+    }
+  },
+  "par_type_de_fraude": [
+    {
+      "type_fraude": "MANIPULATION",
+      "fraudes": 43,
+      "retenues": 37,
+      "montant": 619206.32
+    },
+    {
+      "type_fraude": "PRISE_CONTROLE_COMPTE",
+      "fraudes": 56,
+      "retenues": 56,
+      "montant": 788722.33
+    },
+    {
+      "type_fraude": "VOL_TELEPHONE",
+      "fraudes": 67,
+      "retenues": 42,
+      "montant": 56188.31
+    }
+  ],
+  "equite": {
+    "tranche_age": [
+      {
+        "groupe": "18-29",
+        "clients_actifs": 428,
+        "retenus_a_tort": 25,
+        "taux_pct": 5.84,
+        "ratio_a_la_moyenne": 1.15
+      },
+      {
+        "groupe": "30-44",
+        "clients_actifs": 855,
+        "retenus_a_tort": 35,
+        "taux_pct": 4.09,
+        "ratio_a_la_moyenne": 0.8
+      },
+      {
+        "groupe": "45-59",
+        "clients_actifs": 755,
+        "retenus_a_tort": 45,
+        "taux_pct": 5.96,
+        "ratio_a_la_moyenne": 1.17
+      },
+      {
+        "groupe": "60+",
+        "clients_actifs": 951,
+        "retenus_a_tort": 47,
+        "taux_pct": 4.94,
+        "ratio_a_la_moyenne": 0.97
+      }
+    ],
+    "region": [
+      {
+        "groupe": "Béni Mellal-Khénifra",
+        "clients_actifs": 58,
+        "retenus_a_tort": 6,
+        "taux_pct": 10.34,
+        "ratio_a_la_moyenne": 2.03
+      },
+      {
+        "groupe": "Casablanca-Settat",
+        "clients_actifs": 991,
+        "retenus_a_tort": 47,
+        "taux_pct": 4.74,
+        "ratio_a_la_moyenne": 0.93
+      },
+      {
+        "groupe": "Fès-Meknès",
+        "clients_actifs": 381,
+        "retenus_a_tort": 20,
+        "taux_pct": 5.25,
+        "ratio_a_la_moyenne": 1.03
+      },
+      {
+        "groupe": "Laâyoune-Sakia El Hamra",
+        "clients_actifs": 64,
+        "retenus_a_tort": 2,
+        "taux_pct": 3.12,
+        "ratio_a_la_moyenne": 0.61
+      },
+      {
+        "groupe": "Marrakech-Safi",
+        "clients_actifs": 369,
+        "retenus_a_tort": 10,
+        "taux_pct": 2.71,
+        "ratio_a_la_moyenne": 0.53
+      },
+      {
+        "groupe": "Oriental",
+        "clients_actifs": 117,
+        "retenus_a_tort": 11,
+        "taux_pct": 9.4,
+        "ratio_a_la_moyenne": 1.85
+      },
+      {
+        "groupe": "Rabat-Salé-Kénitra",
+        "clients_actifs": 458,
+        "retenus_a_tort": 17,
+        "taux_pct": 3.71,
+        "ratio_a_la_moyenne": 0.73
+      },
+      {
+        "groupe": "Souss-Massa",
+        "clients_actifs": 190,
+        "retenus_a_tort": 9,
+        "taux_pct": 4.74,
+        "ratio_a_la_moyenne": 0.93
+      },
+      {
+        "groupe": "Tanger-Tétouan-Al Hoceïma",
+        "clients_actifs": 361,
+        "retenus_a_tort": 30,
+        "taux_pct": 8.31,
+        "ratio_a_la_moyenne": 1.63
+      }
+    ]
+  },
+  "equite_ratio_max": 1.85,
+  "robustesse": [
+    {
+      "test": "T0 référence",
+      "bloquee_montant": 94.8,
+      "perte_points_montant": 0.0
+    },
+    {
+      "test": "T5 compte mule jamais vu",
+      "bloquee_montant": 88.1,
+      "perte_points_montant": 6.7
+    },
+    {
+      "test": "T6 fraudeur qui attend 4 jours après l'enrôlement",
+      "bloquee_montant": 88.1,
+      "perte_points_montant": 6.7
+    },
+    {
+      "test": "T7 aucun signal venant de la carte",
+      "bloquee_montant": 94.4,
+      "perte_points_montant": 0.4
+    },
+    {
+      "test": "T8 imitation des habitudes (pire cas)",
+      "bloquee_montant": 29.1,
+      "perte_points_montant": 65.7
+    }
+  ],
+  "latence": {
+    "operations_mesurees": 1500,
+    "p50_ms": 4.15,
+    "p99_ms": 11.83,
+    "max_ms": 17.39
+  },
+  "importance_variables": [
+    {
+      "variable": "log_min_depuis_ajout_beneficiaire",
+      "libelle": "Temps depuis l'ajout d'un bénéficiaire (banque mobile)",
+      "importance": 0.3399
+    },
+    {
+      "variable": "log_min_depuis_nouvel_appareil_enrole",
+      "libelle": "Temps depuis l'enrôlement d'un nouvel appareil (banque mobile)",
+      "importance": 0.1474
+    },
+    {
+      "variable": "ratio_montant_habituel",
+      "libelle": "Montant rapporté à la médiane passée du client",
+      "importance": 0.1401
+    },
+    {
+      "variable": "montant_24h",
+      "libelle": "Montant envoyé dans les 24 h",
+      "importance": 0.1338
+    },
+    {
+      "variable": "nouveau_reseau_ip",
+      "libelle": "Réseau internet jamais vu pour ce client",
+      "importance": 0.0938
+    },
+    {
+      "variable": "beneficiaire_mule_connu",
+      "libelle": "Bénéficiaire déjà reconnu comme compte mule",
+      "importance": 0.0828
+    },
+    {
+      "variable": "est_virement",
+      "libelle": "Virement instantané (et non paiement mobile)",
+      "importance": 0.077
+    },
+    {
+      "variable": "log_montant",
+      "libelle": "Montant de l'opération (log)",
+      "importance": 0.053
+    },
+    {
+      "variable": "nb_operations_24h",
+      "libelle": "Opérations du client dans les 24 h",
+      "importance": 0.0351
+    },
+    {
+      "variable": "nb_operations_1h",
+      "libelle": "Opérations du client dans l'heure",
+      "importance": 0.0203
+    },
+    {
+      "variable": "log_min_depuis_changement_plafond",
+      "libelle": "Temps depuis un changement de plafond (banque mobile)",
+      "importance": 0.0053
+    },
+    {
+      "variable": "canal_web",
+      "libelle": "Initié depuis le site web",
+      "importance": 0.0019
+    },
+    {
+      "variable": "nouvel_appareil",
+      "libelle": "Appareil jamais utilisé par ce client",
+      "importance": 0.0019
+    },
+    {
+      "variable": "montant_1h",
+      "libelle": "Montant envoyé dans l'heure",
+      "importance": 0.0
+    },
+    {
+      "variable": "log_min_depuis_changement_telephone",
+      "libelle": "Temps depuis un changement de numéro de téléphone (banque mobile)",
+      "importance": 0.0
+    },
+    {
+      "variable": "nouveau_beneficiaire",
+      "libelle": "Bénéficiaire jamais payé par ce client",
+      "importance": -0.0002
+    },
+    {
+      "variable": "log_min_depuis_alerte_carte",
+      "libelle": "Temps depuis une alerte sur la carte du client",
+      "importance": -0.0003
+    },
+    {
+      "variable": "nuit",
+      "libelle": "Opération entre minuit et 5 h",
+      "importance": -0.0012
+    },
+    {
+      "variable": "log_min_depuis_echec_connexion",
+      "libelle": "Temps depuis un échec de connexion (banque mobile)",
+      "importance": -0.0026
+    },
+    {
+      "variable": "log_min_depuis_fraude_carte_confirmee",
+      "libelle": "Temps depuis une fraude confirmée sur la carte du client",
+      "importance": -0.0044
+    },
+    {
+      "variable": "heure",
+      "libelle": "Heure de l'opération",
+      "importance": -0.0107
+    }
+  ],
+  "suivi_mensuel": [
+    {
+      "mois": "2026-05",
+      "operations": 7342,
+      "fraudes": 33,
+      "bloquee_modele_montant": 99.5,
+      "alertes_modele": 53,
+      "alertes_regles": 86,
+      "psi_max": 0.009,
+      "variable_psi_max": "nouveau_beneficiaire",
+      "alertee_regles_apres_execution_montant": 51.6,
+      "bloquee_regles_montant": 0.0
+    },
+    {
+      "mois": "2026-06",
+      "operations": 7129,
+      "fraudes": 31,
+      "bloquee_modele_montant": 93.6,
+      "alertes_modele": 43,
+      "alertes_regles": 77,
+      "psi_max": 0.018,
+      "variable_psi_max": "log_min_depuis_alerte_carte",
+      "alertee_regles_apres_execution_montant": 64.2,
+      "bloquee_regles_montant": 0.0
+    },
+    {
+      "mois": "2026-07",
+      "operations": 7547,
+      "fraudes": 29,
+      "bloquee_modele_montant": 99.5,
+      "alertes_modele": 59,
+      "alertes_regles": 85,
+      "psi_max": 0.016,
+      "variable_psi_max": "log_min_depuis_alerte_carte",
+      "alertee_regles_apres_execution_montant": 59.7,
+      "bloquee_regles_montant": 0.0
+    },
+    {
+      "mois": "2026-08",
+      "operations": 7269,
+      "fraudes": 20,
+      "bloquee_modele_montant": 92.8,
+      "alertes_modele": 41,
+      "alertes_regles": 92,
+      "psi_max": 0.02,
+      "variable_psi_max": "log_min_depuis_alerte_carte",
+      "alertee_regles_apres_execution_montant": 25.4,
+      "bloquee_regles_montant": 0.0
+    },
+    {
+      "mois": "2026-09",
+      "operations": 7177,
+      "fraudes": 35,
+      "bloquee_modele_montant": 95.6,
+      "alertes_modele": 60,
+      "alertes_regles": 96,
+      "psi_max": 0.018,
+      "variable_psi_max": "log_min_depuis_alerte_carte",
+      "alertee_regles_apres_execution_montant": 18.2,
+      "bloquee_regles_montant": 0.0
+    },
+    {
+      "mois": "2026-10",
+      "operations": 7457,
+      "fraudes": 18,
+      "bloquee_modele_montant": 85.2,
+      "alertes_modele": 42,
+      "alertes_regles": 87,
+      "psi_max": 0.018,
+      "variable_psi_max": "log_min_depuis_alerte_carte",
+      "alertee_regles_apres_execution_montant": 51.6,
+      "bloquee_regles_montant": 0.0
+    }
+  ],
+  "journal_lignes": 764,
+  "exemples_alertes": [
+    {
+      "id_operation": "OV2026070236015",
+      "canal": "VIREMENT_INSTANTANE",
+      "score_modele": 0.9852,
+      "montant": 23426.11,
+      "fraude": 1,
+      "raisons": "Temps depuis l'ajout d'un bénéficiaire (banque mobile) ; Bénéficiaire jamais payé par ce client ; Montant de l'opération (log)"
+    },
+    {
+      "id_operation": "OV2026090251010",
+      "canal": "VIREMENT_INSTANTANE",
+      "score_modele": 0.9827,
+      "montant": 33345.45,
+      "fraude": 1,
+      "raisons": "Temps depuis l'ajout d'un bénéficiaire (banque mobile) ; Bénéficiaire jamais payé par ce client ; Montant de l'opération (log)"
+    },
+    {
+      "id_operation": "OV2026060226417",
+      "canal": "VIREMENT_INSTANTANE",
+      "score_modele": 0.9761,
+      "montant": 40716.93,
+      "fraude": 1,
+      "raisons": "Temps depuis l'ajout d'un bénéficiaire (banque mobile) ; Bénéficiaire déjà reconnu comme compte mule ; Bénéficiaire jamais payé par ce client"
+    },
+    {
+      "id_operation": "OV2026050224102",
+      "canal": "VIREMENT_INSTANTANE",
+      "score_modele": 0.954,
+      "montant": 30719.51,
+      "fraude": 1,
+      "raisons": "Temps depuis l'ajout d'un bénéficiaire (banque mobile) ; Bénéficiaire jamais payé par ce client ; Montant de l'opération (log)"
+    },
+    {
+      "id_operation": "OV2026090250374",
+      "canal": "VIREMENT_INSTANTANE",
+      "score_modele": 0.9518,
+      "montant": 18442.52,
+      "fraude": 1,
+      "raisons": "Temps depuis l'ajout d'un bénéficiaire (banque mobile) ; Temps depuis l'enrôlement d'un nouvel appareil (banque mobile) ; Montant rapporté à la médiane passée du client"
+    },
+    {
+      "id_operation": "OV2026070233644",
+      "canal": "VIREMENT_INSTANTANE",
+      "score_modele": 0.9467,
+      "montant": 5978.58,
+      "fraude": 1,
+      "raisons": "Temps depuis l'ajout d'un bénéficiaire (banque mobile) ; Bénéficiaire déjà reconnu comme compte mule ; Bénéficiaire jamais payé par ce client"
+    }
+  ],
+  "decision": {
+    "decision": "GO SOUS CONDITIONS",
+    "criteres_cours": [
+      {
+        "critere": "60 % de la fraude bloquée, tous canaux (p. 31)",
+        "valeur": 89.9,
+        "ok": true
+      }
+    ],
+    "garde_fous": [
+      {
+        "critere": "Porte qualité des nouveaux canaux",
+        "valeur": 100.0,
+        "ok": true
+      },
+      {
+        "critere": "Équité : clients retenus à tort, rapport à la moyenne",
+        "valeur": 1.85,
+        "ok": false
+      },
+      {
+        "critere": "Robustesse : perte sur les tests T5 et T6",
+        "valeur": 6.7,
+        "ok": true
+      },
+      {
+        "critere": "Dérive : PSI le plus élevé d'un mois",
+        "valeur": 0.02,
+        "ok": true
+      },
+      {
+        "critere": "Temps réel : latence p99 du score",
+        "valeur": 11.83,
+        "ok": true
+      }
+    ]
+  }
+}

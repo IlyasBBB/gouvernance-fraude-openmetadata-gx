@@ -1,6 +1,7 @@
-"""Produit livrables/rapport_projet.pdf : le rapport complet du projet, phases 0 et 1.
+"""Produit livrables/rapport_projet.pdf : le rapport complet du projet, phases 0, 1 et 2.
 
-Partie I, phase 0 (prérequis data, les cinq étapes de l'énoncé) ; partie II, phase 1 (pilote de scoring des cartes).
+Partie I, phase 0 (prérequis data, les cinq étapes de l'énoncé) ; partie II, phase 1 (pilote de scoring des cartes) ;
+partie III, phase 2 (déploiement aux virements instantanés et à la banque mobile, chapitres dans rapport_phase2.py).
 Le texte est écrit ici. Les chiffres viennent de livrables/score_qualite.json (phase 0), de
 livrables/phase1/resultats_pilote.json (phase 1), de config/ et du manifeste des défauts.
 Mise en page « rapport d'ingénieur » : src/restitution/mise_en_page.py (Paged.js, impression Chromium).
@@ -19,6 +20,7 @@ import tempfile
 
 from mise_en_page import Document, code, html_complet, imprimer, imprimer_simple
 from rapport import LIBELLES_DEFAUTS, LIBELLES_REGLES, nombre, pct
+import rapport_phase2 as p2
 
 RACINE = Path(__file__).resolve().parents[2]
 SORTIE = RACINE / "livrables" / "rapport_projet.pdf"
@@ -45,6 +47,10 @@ with open(RACINE / "data" / "raw" / "manifeste_defauts.csv", encoding="utf-8") a
 AV, AP, IMP = S["avant"], S["apres"], S["impact"]
 SEUIL = SCORE_CFG["decision"]["go"]["score_global_min"]
 NOMS_TERMES = {t["nom"]: t.get("nom_affiche", t["nom"]) for t in GLOSSAIRE}
+# taille du catalogue, lue dans le dictionnaire exporté d'OpenMetadata (« 44 tables et vues, 462 colonnes. »)
+import re as _re
+N_TABLES, N_COLONNES = map(int, _re.search(r"(\d+) tables et vues, (\d+) colonnes",
+                                           (RACINE / "docs" / "dictionnaire_donnees.md").read_text(encoding="utf-8")).groups())
 PM, PR = R["pilote"]["modele"], R["pilote"]["regles"]
 LOG = R["pilote"]["autres_candidats"]["logistique"]
 V, E, BC, PORTE, RC = R["comparaison_validation"], R["echelle_banque"], R["business_case"], R["porte_qualite"], R["regle_de_choix"]
@@ -63,7 +69,7 @@ def mad(x, d=2):
 
 
 def mmad(x):
-    return f"{nombre(x / 1e6, 1)}&nbsp;M&nbsp;MAD"
+    return f"{nombre(int(x / 1e5 + 0.5) / 10, 1)}&nbsp;M&nbsp;MAD"   # arrondi au plus proche : 25,25 donne 25,3
 
 
 def moins(texte):
@@ -114,8 +120,9 @@ def couverture():
   <div class="option">Option S2D, sciences des données · Stratégie et gouvernance de la data et de l'IA</div>
   <div class="type">Rapport de projet</div>
   <h1>Gouvernance des données et de l'IA pour la détection de la fraude aux paiements</h1>
-  <div class="sous-titre">Des prérequis data à un pilote de scoring sur les cartes : catalogue OpenMetadata, contrôles
-  Great Expectations, classification et pseudonymisation, score qualité, modèle gouverné et décision du comité IA</div>
+  <div class="sous-titre">Des prérequis data au déploiement sur tous les canaux : catalogue OpenMetadata, contrôles
+  Great Expectations, classification et pseudonymisation, score qualité, modèles gouvernés, levée des silos et décisions
+  du comité IA</div>
   <div class="trait"></div>
   <div class="bas">
     <div><b>Auteur</b>{AUTEUR}</div>
@@ -147,8 +154,8 @@ def resume(D):
 {D.non_numerote("Résumé", "resume")}
 <p>Une banque de détail marocaine veut remplacer son moteur de règles antifraude par un modèle d'apprentissage. Le cours
 chiffre l'enjeu à 150&nbsp;M&nbsp;MAD de pertes par an, avec un moteur qui ne bloque que 40&nbsp;% de la fraude, et découpe le
-projet en trois phases, chacune fermée par un go/no go mesuré (p. 31). J'ai réalisé les deux premières, sur des données
-fictives générées par les scripts du dépôt.</p>
+projet en trois phases, chacune fermée par un go/no go mesuré (p. 31). Je les ai réalisées toutes les trois, sur des
+données fictives générées par les scripts du dépôt.</p>
 <p><b>Phase 0, prérequis data.</b> C'est l'énoncé du mini-projet : installer OpenMetadata, documenter, classer, contrôler et
 restituer. Sur les données telles qu'elles arrivent, le score qualité est de {pct(AV['score_global'])}, juste sous le seuil de
 {SEUIL:.0f}&nbsp;%, et 200 lignes sont en doublon. Après correction et mise en quarantaine, les quatre critères de passage sont
@@ -163,9 +170,22 @@ comité IA rend un GO sous conditions : un fraudeur qui découpe ses achats sous
 {pc(R['robustesse'][1]['bloquee_montant'])}, et un réentraînement est exigé avant la production.</p>
 {D.tableau(["Pilote (01/05 au 31/10/2026)", "Critère du cours", "Règles actuelles", "Modèle retenu"], p1,
            "Phase 1 : le modèle et les règles sur les mêmes opérations.", [46, 16, 19, 19], gauche=1)}
-<p>Ramené à la banque du cours, le modèle ferait passer les pertes de 150 à {mmad(E['pertes_annuelles_mad'])} par an
-({mmad(E['pertes_annuelles_prudent_mad'])} dans un scénario prudent). Ces chiffres valident la démarche, pas la performance
-qu'aurait le modèle sur les opérations d'une vraie banque.</p>
+<p><b>Phase 2, déploiement aux virements instantanés et à la banque mobile.</b> Le modèle cartes passe en production en
+version 1.1, après la levée des quatre conditions. Un second modèle score les virements et les paiements mobiles avant leur
+exécution, en une dizaine de millisecondes, avec huit variables qui croisent les silos (journal de la banque mobile, carte du même client,
+comptes mules). Sur les six derniers mois rejoués, la fraude bloquée tous canaux passe de {pc(p2.TC['part_bloquee_regles'])} à
+{pc(p2.TC['part_bloquee_deploiement'])}, pour un critère du cours de 60&nbsp;%. Sans les variables croisées, le modèle des nouveaux
+canaux perdrait 10,6 points et ses pertes tripleraient. Le comité IA rend un GO sous conditions : les clients de l'Oriental sont
+retenus à tort {nombre(p2.R2['equite_ratio_max'], 2)} fois plus que la moyenne, sur un petit effectif.</p>
+{D.tableau(["Six derniers mois, tous canaux", "Critère du cours", "Règles actuelles", "Déploiement"],
+           [["Part de la fraude bloquée (montant)", "≥ 60&nbsp;%", pc(p2.TC['part_bloquee_regles']), f"<b>{pc(p2.TC['part_bloquee_deploiement'])}</b>"],
+            ["Pertes sur six mois", "", mad(p2.TC['pertes_regles_mad'], 0), mad(p2.TC['pertes_deploiement_mad'], 0)],
+            ["Alertes", "", n(p2.TC['alertes_regles']), n(p2.TC['alertes_deploiement'])],
+            ["<b>Décision du comité IA</b>", "", "", f"<b>{p2.R2['decision']['decision'].capitalize()}</b>"]],
+           "Phase 2 : cartes v1.1, virements et paiements mobiles, sur les mêmes opérations.", [46, 16, 19, 19], gauche=1)}
+<p>Ramené à la banque du cours, le déploiement ferait passer les pertes de 150 à {mmad(p2.EB['pertes_annuelles_mad'])} par an
+({mmad(p2.EB['prudent']['pertes_annuelles_mad'])} dans un scénario prudent), sous la cible de 120&nbsp;M&nbsp;MAD du mois 18. Ces
+chiffres valident la démarche, pas la performance qu'aurait le système sur les opérations d'une vraie banque.</p>
 </section>"""
 
 
@@ -199,7 +219,7 @@ def introduction(D):
     feuille = [
         ["Phase 0", "mois 1 à 3", "Prérequis data : sources, qualité, glossaire, étiquetage", "Qualité ≥ 98&nbsp;% et historique étiqueté", "Partie I"],
         ["Phase 1", "mois 4 à 9", "Pilote sur les cartes : modèle de scoring en parallèle des règles, puis en production", "50&nbsp;% de fraude bloquée, alertes en baisse", "Partie II"],
-        ["Phase 2", "mois 10 à 18", "Extension aux virements instantanés et à la banque mobile", "60&nbsp;% de fraude bloquée", "perspectives"],
+        ["Phase 2", "mois 10 à 18", "Déploiement : extension aux virements instantanés et à la banque mobile", "60&nbsp;% de fraude bloquée", "Partie III"],
     ]
     return f"""
 <section>
@@ -215,8 +235,8 @@ les données : on ne sait pas qui en est responsable, le dictionnaire met des se
 manquent et personne ne sait ce qu'on a le droit d'envoyer à un prestataire.</p>
 {D.section("La feuille de route et le périmètre du projet")}
 <p>Le cours propose une feuille de route en trois phases, chacune fermée par un go/no go mesuré (p. 31). L'énoncé du
-mini-projet correspond à la phase 0. Je l'ai menée jusqu'à sa décision, puis j'ai joué la phase 1, en suivant pour chacune
-ce que le cours prescrit avant d'y ajouter mes propres choix.</p>
+mini-projet correspond à la phase 0. Je l'ai menée jusqu'à sa décision, puis j'ai joué les phases 1 et 2, en suivant pour
+chacune ce que le cours prescrit avant d'y ajouter mes propres choix.</p>
 {D.tableau(["Phase", "Durée", "Contenu (cours p. 31)", "Go/no go", "Ce rapport"], feuille,
            "La feuille de route du cours et sa place dans ce rapport.", [11, 13, 38, 24, 14])}
 {D.section("Le fil conducteur de la phase 0")}
@@ -228,10 +248,14 @@ avec sa preuve.</p>
 {D.section("Le fil conducteur de la phase 1")}
 <p>Pour la phase 1, le cours donne le cycle de vie d'un système d'IA en six étapes, avec une question et un livrable pour
 chacune (p. 105). La partie II suit cet ordre, et chaque livrable existe dans le dossier {code("docs/phase1/")} du dépôt.</p>
+{D.section("Le fil conducteur de la phase 2")}
+<p>La phase 2 reprend le même cycle de vie pour les nouveaux canaux, après avoir levé les conditions laissées par la phase 1.
+Elle vise les deux limites du dispositif actuel que la phase 1 n'avait pas traitées (p. 28) : la détection trop tardive et les
+données en silos. Ses livrables sont dans {code("docs/phase2/")}.</p>
 {D.section("Organisation du rapport")}
 <p>Le chapitre 2 présente la démarche et l'architecture communes aux deux phases. La partie I (chapitres 3 à 8) traite la
 phase 0, étape par étape, dans l'ordre de l'énoncé. La partie II (chapitres 9 à 14) traite la phase 1, étape par étape, dans
-l'ordre du cycle de vie. Le chapitre {D.ref('ch_trac')} rassemble la traçabilité entre le cours et le dépôt, et le dernier
+l'ordre du cycle de vie, et la partie III (chapitres 15 à 19) la phase 2. Le chapitre {D.ref('ch_trac')} rassemble la traçabilité entre le cours et le dépôt, et le dernier
 chapitre les limites et la suite. Le projet est individuel : j'occupe tous les rôles de gouvernance, et les équipes du
 cours servent à rattacher chaque table et le modèle à une fonction.</p>
 </section>"""
@@ -344,7 +368,7 @@ def documenter(D):
 {D.section("Descriptions des tables et des colonnes")}
 <p>À la fin de la phase 0, les 13 tables et vues du catalogue et leurs 168 colonnes avaient une description, écrite dans
 {code("config/catalogue/descriptions.yaml")} et poussée par {code("src/catalogue/pousser_catalogue.py")}. La phase 1 en ajoute 14,
-avec les mêmes règles : le catalogue compte aujourd'hui 27 tables et vues, et 314 colonnes, toutes décrites. Une colonne qui
+la phase 2 encore 17, avec les mêmes règles : le catalogue compte aujourd'hui {N_TABLES} tables et vues, et {N_COLONNES} colonnes, toutes décrites. Une colonne qui
 porte le même nom dans plusieurs tables reçoit la même description. Le dictionnaire de données
 ({code("docs/dictionnaire_donnees.md")}) est exporté du catalogue lui-même : il décrit ce qu'OpenMetadata contient vraiment.</p>
 {D.figure(CAPT / "02_table_transactions_description.png", "La table <code>operations.transactions</code> : description, propriétaire, domaine et colonnes documentées.", 92)}
@@ -357,11 +381,12 @@ reprennent l'organisation du cours (p. 50 à 54) : cinq en phase 0, auxquelles l
 {D.section("Glossaire métier")}
 <p>Le glossaire « Monétique et fraude » est unique pour toute l'organisation, comme le demande le cours (p. 66). Il comptait
 18 termes à la fin de la phase 0 ; la phase 1 en ajoute 8 (carte bancaire, mode de saisie, score de fraude, mode parallèle,
-porte qualité, carte bloquée à tort, dérive, attribut d'équité). Chaque terme suit la structure du cours : nom, définition,
+porte qualité, carte bloquée à tort, dérive, attribut d'équité), la phase 2 en ajoute 7 (virement instantané, compte mule,
+événement de sécurité mobile, prise de contrôle de compte, détection tardive, vue 360 du client, scoring en temps réel). Chaque terme suit la structure du cours : nom, définition,
 synonymes, termes liés, propriétaire et statut. Les trois termes que le plan des prérequis demande de valider, fraude avérée,
-alerte et faux positif, en font partie. Les 314 colonnes du catalogue sont toutes rattachées à au moins un terme. Les
+alerte et faux positif, en font partie. Les {N_COLONNES} colonnes du catalogue sont toutes rattachées à au moins un terme. Les
 définitions complètes sont en annexe&nbsp;A.</p>
-{D.tableau(["Id", "Terme", "Phase", "Colonnes", "Termes liés"], gl, "Les 26 termes du glossaire.", [9, 27, 8, 11, 45], classe="petit")}
+{D.tableau(["Id", "Terme", "Phase", "Colonnes", "Termes liés"], gl, f"Les {len(GLOSSAIRE)} termes du glossaire.", [9, 27, 8, 11, 45], classe="petit")}
 {D.figure(CAPT / "04_glossaire_termes.png", "Le glossaire dans OpenMetadata, tous les termes approuvés.", 92)}
 {D.figure(CAPT / "05_glossaire_terme_fraude_averee.png", "La fiche du terme « Fraude avérée », avec ses termes liés et les colonnes rattachées.", 92)}
 </section>"""
@@ -852,6 +877,17 @@ rapport au critère « fait » de la p. 33.</p>
 {D.tableau(["Difficulté", "Ce que fait le projet", "Où", "Critère atteint"], p0, "Phase 0 : traçabilité.", [28, 36, 14, 22], classe="petit")}
 {D.section("Phase 1 : des exigences du cours aux preuves")}
 {D.tableau(["Cours", "Exigence", "Où"], p1, "Phase 1 : traçabilité.", [14, 56, 30])}
+{D.section("Phase 2 : des exigences du cours aux preuves")}
+{D.tableau(["Cours", "Exigence", "Où"], [
+    ["p. 31", "Production du modèle cartes après le pilote", f"Chapitre {D.ref('ch_conditions')}"],
+    ["p. 29 et 31", "Extension aux virements instantanés et à la banque mobile ; go si 60&nbsp;% bloqués", f"Chapitres {D.ref('ch_cadrer2')} et {D.ref('ch_deployer2')}"],
+    ["p. 28", "Détection trop tardive ; données en silos", f"Chapitres {D.ref('ch_cadrer2')}, {D.ref('ch_preparer2')} et {D.ref('ch_valider2')}"],
+    ["p. 29", "Temps réel", f"Chapitre {D.ref('ch_valider2')}"],
+    ["p. 31", "Tableau de bord du mois 18", f"Chapitre {D.ref('ch_deployer2')}"],
+    ["p. 32 et 33", "Prérequis data pour toute nouvelle source", f"Chapitre {D.ref('ch_preparer2')}"],
+    ["p. 103 à 105", "Principes, comité IA, cycle de vie", f"Chapitres {D.ref('ch_cadrer2')} à {D.ref('ch_deployer2')}"],
+    ["p. 109 à 111", "Loi 09-08 (interconnexion, données bancaires), AI Act", f"Chapitre {D.ref('ch_cadrer2')}"]],
+    "Phase 2 : traçabilité.", [14, 56, 30])}
 <p>Les numéros de page du cours sont ceux imprimés sur les diapositives quand ils existent (p. 28 à 33, p. 103 à 111), sinon
 le rang de la diapositive dans le PDF du cours (p. 66, p. 76, p. 77).</p>
 </section>"""
@@ -862,30 +898,35 @@ def conclusion(D):
 <section>
 {D.chapitre("Limites et perspectives", "ch_fin")}
 {D.section("Ce que le projet montre")}
-<p>Les deux phases forment une seule chaîne. La phase 0 rend les données dignes de confiance et le dit avec un chiffre ; la
-phase 1 s'appuie sur ce socle, reprend ses outils et sa méthode, et ajoute ce que le cours demande pour une IA : un cadrage, une
-évaluation du risque, une validation honnête, une décision collégiale et un suivi. Les deux décisions, GO puis GO sous
-conditions, sont calculées par script à partir de critères écrits avant les mesures.</p>
+<p>Les trois phases forment une seule chaîne. La phase 0 rend les données dignes de confiance et le dit avec un chiffre ; la
+phase 1 s'appuie sur ce socle et ajoute ce que le cours demande pour une IA : un cadrage, une évaluation du risque, une validation
+honnête, une décision collégiale et un suivi. La phase 2 applique la même méthode à deux nouvelles sources, lève les silos sans
+lever le pseudonyme et montre ce que ce croisement rapporte. Les trois décisions, GO puis deux GO sous conditions, sont calculées
+par script à partir de critères écrits avant les mesures. Quand une règle écrite d'avance s'est révélée insuffisante, comme la
+règle de sobriété en phase 2, elle a été complétée avant le rejeu et la correction est documentée.</p>
 {D.section("Limites")}
 <ul>
 <li>Les données sont simulées. Les défauts et les fraudes sont réalistes, mais leur fréquence et leurs scénarios sont fixés par
 les générateurs ; les chiffres prouvent la méthode, pas la performance sur une vraie banque.</li>
 <li>Le k-anonymat de la vue du prestataire vaut 2 sur le couple ville et tranche d'âge : il faudrait regrouper les villes rares
 par région avant d'ouvrir la vue.</li>
-<li>La pseudonymisation et le profilage ne sont pas encore validés : il manque l'avis du DPO et du RSSI, et l'autorisation de la
-CNDP.</li>
-<li>Le test d'attaque par fractionnement n'est pas passé (condition C1), et le pilote est rejoué sur des données passées, sans
-mesure de la latence en temps réel.</li>
+<li>Les six derniers mois sont rejoués sur des données passées : la réaction des fraudeurs au nouveau système n'est pas
+mesurée, et le rappel des clients par les analystes n'est pas simulé. La latence est mesurée sur un portable, pas dans le flux
+de paiement réel.</li>
+<li>La simulation laisse aux fraudes des nouveaux canaux des traces nettes dans le journal mobile ; sur des données réelles, les
+taux seraient plus bas. Le scénario prudent du chapitre {D.ref('ch_deployer2')} en tient compte en partie.</li>
+<li>Deux conditions restent ouvertes après la phase 2 : l'écart d'équité régional (C5) et le dépôt à la CNDP (C2, C6), dont les dossiers sont prêts ; l'avis du DPO et du
+RSSI sur la pseudonymisation manque aussi.</li>
+<li>Dans la simulation, le moteur de règles actuel ne lève jamais d'alerte sur les paiements mobiles : une part de l'écart entre 5,1 et 89,9&nbsp;% vient du jeu de données.</li>
 <li>Tous les rôles de gouvernance, comité IA compris, sont tenus par une seule personne. Dans une banque, la validation
 indépendante serait faite par une autre équipe.</li>
 <li>L'interface d'OpenMetadata affiche « Rédigé par admin » sur certaines descriptions, car elle garde le premier auteur.</li>
 </ul>
-{D.section("Vers la phase 2")}
-<p>La phase 2 du cours (mois 10 à 18) étend le scoring aux virements instantanés et à la banque mobile, avec un go à 60&nbsp;% de
-fraude bloquée. Elle traite les deux limites du cours que la phase 1 laisse ouvertes : la détection trop tardive, puisque
-l'alerte doit tomber avant le départ des fonds, et les silos, puisqu'il faut rapprocher le même client entre canaux. Le CIN
-pseudonymisé de la phase 0 sert de clé pour ce rapprochement. Avant, il faut lever les conditions C1 à C4, corriger à la source
-les lignes en quarantaine et rejouer les contrôles à chaque chargement.</p>
+{D.section("Après le mois 18")}
+<p>La feuille de route du cours s'arrête au mois 18. La suite relève de l'exploitation : lever les conditions C5 à C8, réentraîner
+les deux modèles à intervalle régulier avec les décisions des analystes, corriger à la source les lignes mises en quarantaine et
+rejouer les contrôles à chaque chargement. Une extension au crédit, qui réutiliserait les mêmes données, ferait basculer le
+système en haut risque au sens de l'AI Act (p. 111) : elle demanderait un nouveau cycle complet, pas une mise à jour.</p>
 </section>"""
 
 
@@ -895,14 +936,14 @@ def annexes(D):
     structure = """config/      catalogue, qualité, phase 1, ingestion (YAML)
 data/raw/    fichiers générés, manifestes des défauts
 docker/      OpenMetadata 2.1.2 et base du projet
-docs/        pseudonymisation, dictionnaire ; phase1/ : cycle de vie
+docs/        pseudonymisation, dictionnaire ; phase1/, phase2/ : cycle de vie
 gx/          configuration Great Expectations
 livrables/   rapports, présentation, captures, résultats
-notebooks/   contrôles qualité (phase 0), pilote (phase 1)
+notebooks/   contrôles qualité (phase 0), pilote (phase 1), déploiement (phase 2)
 scripts/     lancement complet, ingestion OpenMetadata
-sql/         01 à 05 (phase 0), 10 à 13 (phase 1)
-src/         génération, catalogue, qualité, phase1, restitution
-tests/       29 tests automatiques"""
+sql/         01 à 05 (phase 0), 10 à 13 (phase 1), 14 à 16 (phase 2)
+src/         génération, catalogue, qualité, phase1, phase2, restitution
+tests/       37 tests automatiques"""
     return f"""
 <section>
 {D.non_numerote("Annexes", "annexes")}
@@ -916,8 +957,8 @@ python -m venv .venv
 .venv/Scripts/python -m playwright install chromium
 bash scripts/tout_lancer.sh</pre>
 <p>Le script démarre OpenMetadata et la base, génère et charge les données des deux phases, corrige, pseudonymise, ingère et
-documente le catalogue, exécute les deux notebooks, publie le modèle, puis produit les rapports, la présentation et les
-captures. Il se termine par les 29 tests automatiques.</p>
+documente le catalogue, exécute les trois notebooks, publie les modèles, puis produit les rapports, la présentation et les
+captures. Il se termine par les 37 tests automatiques.</p>
 <h2>C. Organisation du dépôt</h2>
 <pre>{escape(structure)}</pre>
 </section>"""
@@ -937,6 +978,11 @@ def corps(D, toc_html=""):
                  "<p>Un modèle de scoring en parallèle du moteur de règles pendant 6 mois, conduit selon le cycle de vie d'un système "
                  "d'IA du cours : cadrer, évaluer le risque, préparer les données, valider, déployer, suivre.</p>"),
         cadrer(D), risque(D), preparer(D), valider(D), deployer(D), suivre(D),
+        D.partie("III", "Phase 2 : le déploiement aux virements instantanés et à la banque mobile",
+                 "<p>Le modèle cartes passe en production, puis le scoring s'étend aux virements instantanés et aux paiements "
+                 "mobiles, avec une décision prise avant l'exécution et des variables qui croisent les silos. Même cycle de vie, "
+                 "go/no go à 60&nbsp;% de fraude bloquée tous canaux.</p>"),
+        p2.conditions(D), p2.cadrer2(D), p2.preparer2(D), p2.valider2(D), p2.deployer2(D),
         tracabilite(D), conclusion(D), annexes(D),
     ]
     return "".join(parties)
@@ -961,7 +1007,7 @@ def main():
                 sortie.add_page(p)
         sortie.add_metadata({"/Title": "Gouvernance des données et de l'IA pour la détection de la fraude aux paiements",
                          "/Author": AUTEUR, "/Creator": AUTEUR, "/Producer": AUTEUR,
-                         "/Subject": "Rapport de projet : phase 0 (prérequis data) et phase 1 (pilote de scoring des cartes)"})
+                         "/Subject": "Rapport de projet : phase 0 (prérequis data), phase 1 (pilote de scoring des cartes), phase 2 (déploiement tous canaux)"})
         with open(SORTIE, "wb") as f:
             sortie.write(f)
     print(f"{SORTIE.relative_to(RACINE)} écrit : {len(PdfReader(str(SORTIE)).pages)} pages ({pages} pages Paged.js), "

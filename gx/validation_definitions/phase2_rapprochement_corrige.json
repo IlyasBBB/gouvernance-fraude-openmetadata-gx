@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "7b4a828e-eabb-401b-aa0d-278c5336c281",
+      "name": "qualite.v_rapprochement_canaux"
+    },
+    "batch_definition": {
+      "id": "1d5e94a2-1ec4-47fa-9ecc-86b4477fe450",
+      "name": "toute_la_table"
+    },
+    "datasource": {
+      "id": "cb0fe5e8-5a94-4c40-b4a5-de54b26c6896",
+      "name": "fraude_db"
+    }
+  },
+  "id": "780af910-1364-40cc-b055-2f519db9e5e4",
+  "name": "phase2_rapprochement_corrige",
+  "suite": {
+    "id": "b6b3c2d0-cebf-47d2-bb6a-00eae2b86735",
+    "name": "phase2_rapprochement_corrige"
+  }
+}

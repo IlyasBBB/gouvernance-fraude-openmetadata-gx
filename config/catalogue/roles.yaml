@@ -34,7 +34,7 @@ equipes:
     description: Phase 1. Sponsor au COMEX, arbitre les projets d'IA, donne le go de mise en service (cours p. 104).
   - nom: Equipe_IA
     nom_affiche: Équipe IA
-    description: Phase 1. Construit et suit le modèle de scoring des cartes ; lit uniquement les vues pseudonymisées.
+    description: Phases 1 et 2. Construit et suit les modèles de scoring (cartes, virements instantanés, banque mobile) ; lit uniquement les vues pseudonymisées.
 
 # Propriétaire de chaque schéma : tables rattachées à l'utilisateur, l'équipe indique la fonction
 proprietaires:

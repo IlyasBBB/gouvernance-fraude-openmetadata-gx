@@ -1,0 +1,28 @@
+# Phase 2 : déploiement aux virements instantanés et à la banque mobile.
+# Ce qui vient du cours est cité avec sa page ; le reste est marqué « choix du projet ».
+
+# p. 31 : « Phase 2 · mois 10 à 18 · Déploiement. Extension aux virements instantanés et à la banque mobile.
+# Go/no go si 60 % de fraude bloquée »
+go_obligatoire:
+  part_fraude_bloquee_min: 60.0       # tous canaux, en % du montant fraudé
+
+# p. 31 : tableau de bord COMEX, colonne « Mois 18 »
+objectifs_tableau_de_bord:
+  part_fraude_bloquee: {aujourdhui: 40, fin_pilote: 50, mois_18: 60}
+  pertes_annuelles_mad: {aujourdhui: 150000000, fin_pilote: 135000000, mois_18: 120000000}
+  alertes_par_an: {aujourdhui: 250000, fin_pilote: 210000, mois_18: 175000}
+  cartes_bloquees_a_tort_variation: {aujourdhui: "à mesurer", fin_pilote: -20, mois_18: -30}
+
+# p. 29 : « en temps réel », p. 28 : « sur les virements instantanés, l'alerte arrive après le départ des fonds ».
+# Choix du projet : le score doit être calculé avant l'exécution du virement, dans un budget de temps.
+temps_reel:
+  budget_latence_p99_ms: 100
+
+# Choix du projet : mêmes garde-fous qu'en phase 1 (p. 103 à 105), appliqués aux nouveaux canaux
+garde_fous:
+  porte_qualite_score_min: 98.0
+  equite_ratio_faux_positifs_max: 1.5    # calculé sur les groupes d'au moins 100 clients actifs (plus petits : suivis, pas jugés)
+  robustesse_perte_max_points: 15     # tests réalistes : mule neuve, fraudeur qui attend après l'enrôlement
+  sobriete_gain_min_points: 3
+  sobriete_alertes_max_ratio: 1.2     # ajouté en phase 2 : le modèle simple ne doit pas multiplier les alertes
+  derive_psi_arret: 0.25

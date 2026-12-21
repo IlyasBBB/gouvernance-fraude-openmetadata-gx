@@ -60,6 +60,9 @@ def robustesse(modele, pilote, seuil):
 
     def sous_seuils(x):
         nouveau = x["montant"].clip(upper=990.0)            # chaque achat découpé sous 1 000 MAD
+        if "cumul_7j_habituel" in x:                         # variables de la v1.1
+            habituel = x["montant"] / x["ratio_montant_habituel"]
+            x["cumul_7j_habituel"] = ((x["montant_7j"] + nouveau) / habituel).clip(upper=500)
         x["ratio_montant_habituel"] *= nouveau / x["montant"]
         x["log_montant"] = np.log1p(nouveau)
         return x
@@ -102,14 +105,25 @@ def robustesse(modele, pilote, seuil):
 # ---------- transparence ----------
 
 def libelles():
-    return {k: v["libelle"] for k, v in config("variables.yaml")["variables"].items()}
+    lib = {k: v["libelle"] for k, v in config("variables.yaml")["variables"].items()}
+    from commun import RACINE
+    import yaml
+    chemin = RACINE / "config" / "phase2" / "variables_v11.yaml"
+    if chemin.exists():
+        lib.update({k: v["libelle"] for k, v in yaml.safe_load(open(chemin, encoding="utf-8"))["variables"].items()})
+    return lib
+
+
+def colonnes(modele):
+    return list(getattr(modele, "feature_names_in_", VARIABLES))
 
 
 def importance_globale(modele, validation):
-    r = permutation_importance(modele, validation[VARIABLES], validation["fraude"], scoring="average_precision",
+    cols = colonnes(modele)
+    r = permutation_importance(modele, validation[cols], validation["fraude"], scoring="average_precision",
                                n_repeats=3, random_state=2027, n_jobs=1)
     lib = libelles()
-    t = pd.DataFrame({"variable": VARIABLES, "libelle": [lib[v] for v in VARIABLES],
+    t = pd.DataFrame({"variable": cols, "libelle": [lib[v] for v in cols],
                       "importance": r.importances_mean}).sort_values("importance", ascending=False)
     t["importance"] = t["importance"].round(4)
     return t
@@ -123,15 +137,16 @@ def raisons(modele, alertes, reference):
     """
     lib = libelles()
     base = scorer(modele, alertes)
-    baisses = np.zeros((len(alertes), len(VARIABLES)))
-    for j, v in enumerate(VARIABLES):
+    cols = colonnes(modele)
+    baisses = np.zeros((len(alertes), len(cols)))
+    for j, v in enumerate(cols):
         d = alertes.copy()
         d[v] = reference[v]
         baisses[:, j] = base - scorer(modele, d)
     sortie = []
     for i in range(len(alertes)):
         top = np.argsort(-baisses[i])[:3]
-        sortie.append(" ; ".join(f"{lib[VARIABLES[j]]} (−{baisses[i, j]:.2f})".replace(".", ",") for j in top if baisses[i, j] > 0.01))
+        sortie.append(" ; ".join(f"{lib[cols[j]]} (−{baisses[i, j]:.2f})".replace(".", ",") for j in top if baisses[i, j] > 0.01))
     return sortie
 
 
@@ -154,11 +169,12 @@ def suivi_mensuel(modele, entrainement, pilote, seuil, cout_alerte):
     from modele import indicateurs
     lignes = []
     score = scorer(modele, pilote)
-    reference_mcc = round(100 * float(entrainement["nouveau_mcc"].mean()), 1)
+    mcc = "nouveau_mcc" in entrainement      # variable propre aux cartes
+    reference_mcc = round(100 * float(entrainement["nouveau_mcc"].mean()), 1) if mcc else None
     for mois, idx in pilote.groupby(pilote["horodatage_operation"].dt.to_period("M")).groups.items():
         d = pilote.loc[idx]
         s = score[pilote.index.get_indexer(idx)]
-        psis = {v: psi(entrainement[v], d[v]) for v in VARIABLES}
+        psis = {v: psi(entrainement[v], d[v]) for v in colonnes(modele)}
         pire = max(psis, key=psis.get)
         im = indicateurs(d, s >= seuil, cout_alerte)
         ir = indicateurs(d, d["alerte_generee"].to_numpy(), cout_alerte)
@@ -169,6 +185,6 @@ def suivi_mensuel(modele, entrainement, pilote, seuil, cout_alerte):
                        "bloquee_regles_montant": ir["part_fraude_bloquee_montant"],
                        "alertes_modele": im["alertes"], "alertes_regles": ir["alertes"],
                        "psi_max": round(psis[pire], 3), "variable_psi_max": pire,
-                       "part_nouveau_mcc_pct": round(100 * float(d["nouveau_mcc"].mean()), 1),
+                       "part_nouveau_mcc_pct": round(100 * float(d["nouveau_mcc"].mean()), 1) if mcc else None,
                        "psi_montant_des_fraudes": round(psi_fraude, 3), "part_nouveau_mcc_entrainement_pct": reference_mcc})
     return lignes

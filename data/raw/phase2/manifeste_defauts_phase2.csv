@@ -1,0 +1,2627 @@
+code_defaut,id_operation,colonne,description
+Q03,OV2023110000008,montant,Montant au format français
+Q01,OV2023110000082,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2023110000273,horodatage_operation,Horodatage absent
+Q01,OV2023110000371,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2023110000469,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2023110000532,montant,Montant au format français
+Q03,OV2023110000713,montant,Montant au format français
+Q03,OV2023110000765,montant,Montant au format français
+Q04,OV2023110000849,horodatage_operation,Horodatage absent
+Q01,OV2023110001157,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2023110001247,montant,Montant au format français
+Q02,OV2023110001388,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2023110001514,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2023110001592,id_client,Identifiant client absent
+Q01,OV2023110001640,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2023110001702,montant,Montant au format français
+Q02,OV2023110001816,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2023110001825,id_client,Identifiant client absent
+Q01,OV2023110001885,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2023110002047,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2023110002235,horodatage_operation,Horodatage absent
+Q05,OV2023110002251,id_client,Identifiant client absent
+Q04,OV2023110002393,horodatage_operation,Horodatage absent
+Q03,OV2023110002553,montant,Montant au format français
+Q05,OV2023110002560,id_client,Identifiant client absent
+Q04,OV2023110002605,horodatage_operation,Horodatage absent
+Q05,OV2023110002612,id_client,Identifiant client absent
+Q01,OV2023110002657,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2023110002749,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2023110002857,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2023110002967,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2023110002984,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2023110003020,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2023110003028,horodatage_operation,Horodatage absent
+Q03,OV2023110003282,montant,Montant au format français
+Q04,OV2023110003300,horodatage_operation,Horodatage absent
+Q05,OV2023110003322,id_client,Identifiant client absent
+Q01,OV2023110003488,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2023110003546,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q02,OV2023110003604,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2023110003663,montant,Montant au format français
+Q01,OV2023110003760,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2023110003849,horodatage_operation,Horodatage absent
+Q01,OV2023110003880,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2023110003933,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2023110004085,montant,Montant au format français
+Q04,OV2023110004089,horodatage_operation,Horodatage absent
+Q05,OV2023110004098,id_client,Identifiant client absent
+Q01,OV2023110004122,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2023110004149,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2023110004194,id_client,Identifiant client absent
+Q01,OV2023110004308,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2023110004329,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2023110004707,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2023110005039,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2023110005042,montant,Montant au format français
+Q04,OV2023110005088,horodatage_operation,Horodatage absent
+Q04,OV2023110005105,horodatage_operation,Horodatage absent
+Q01,OV2023110005324,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2023110005589,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2023110005743,horodatage_operation,Horodatage absent
+Q03,OV2023110005863,montant,Montant au format français
+Q04,OV2023110005903,horodatage_operation,Horodatage absent
+Q02,OV2023110006033,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q02,OV2023110006036,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2023110006085,horodatage_operation,Horodatage absent
+Q01,OV2023110006311,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2023110006372,montant,Montant au format français
+Q01,OV2023110006531,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2023110006602,horodatage_operation,Horodatage absent
+Q03,OV2023110006641,montant,Montant au format français
+Q05,OV2023110006672,id_client,Identifiant client absent
+Q02,OV2023110006708,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2023110006770,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2023110006831,montant,Montant au format français
+Q01,OV2023110006997,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2023110007093,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2023110007100,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2023110007371,id_client,Identifiant client absent
+Q01,OV2023120007455,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2023120007476,montant,Montant au format français
+Q03,OV2023120007538,montant,Montant au format français
+Q03,OV2023120007559,montant,Montant au format français
+Q01,OV2023120007563,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2023120007782,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2023120007979,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2023120008030,id_client,Identifiant client absent
+Q01,OV2023120008104,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2023120008147,horodatage_operation,Horodatage absent
+Q04,OV2023120008265,horodatage_operation,Horodatage absent
+Q03,OV2023120008391,montant,Montant au format français
+Q01,OV2023120008507,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2023120008579,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2023120008595,horodatage_operation,Horodatage absent
+Q03,OV2023120008796,montant,Montant au format français
+Q01,OV2023120009127,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2023120009269,id_client,Identifiant client absent
+Q01,OV2023120009409,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2023120009471,horodatage_operation,Horodatage absent
+Q01,OV2023120009792,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2023120010039,montant,Montant au format français
+Q05,OV2023120010367,id_client,Identifiant client absent
+Q04,OV2023120010413,horodatage_operation,Horodatage absent
+Q02,OV2023120010540,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q02,OV2023120010588,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2023120010678,montant,Montant au format français
+Q02,OV2023120010718,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2023120010804,montant,Montant au format français
+Q05,OV2023120011114,id_client,Identifiant client absent
+Q05,OV2023120011147,id_client,Identifiant client absent
+Q01,OV2023120011182,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2023120011323,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2023120011352,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2023120011439,montant,Montant au format français
+Q01,OV2023120011598,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2023120011721,horodatage_operation,Horodatage absent
+Q01,OV2023120011832,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2023120011870,montant,Montant au format français
+Q03,OV2023120011899,montant,Montant au format français
+Q01,OV2023120012054,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2023120012147,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2023120012328,montant,Montant au format français
+Q01,OV2023120012587,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2023120012664,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2023120012752,montant,Montant au format français
+Q05,OV2023120012767,id_client,Identifiant client absent
+Q01,OV2023120012848,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2023120012931,horodatage_operation,Horodatage absent
+Q03,OV2023120013047,montant,Montant au format français
+Q01,OV2023120013064,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2023120013124,montant,Montant au format français
+Q04,OV2023120013141,horodatage_operation,Horodatage absent
+Q05,OV2023120013360,id_client,Identifiant client absent
+Q01,OV2023120013386,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2023120013556,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2023120013610,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2023120013715,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q02,OV2023120013719,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2023120013789,horodatage_operation,Horodatage absent
+Q03,OV2023120013875,montant,Montant au format français
+Q01,OV2023120014034,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2023120014271,montant,Montant au format français
+Q05,OV2023120014295,id_client,Identifiant client absent
+Q02,OV2023120014391,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q02,OV2023120014572,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2023120014650,horodatage_operation,Horodatage absent
+Q05,OV2023120014707,id_client,Identifiant client absent
+Q03,OV2023120014778,montant,Montant au format français
+Q05,OV2023120014802,id_client,Identifiant client absent
+Q05,OV2024010014834,id_client,Identifiant client absent
+Q01,OV2024010014891,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024010015209,horodatage_operation,Horodatage absent
+Q04,OV2024010015333,horodatage_operation,Horodatage absent
+Q05,OV2024010015376,id_client,Identifiant client absent
+Q02,OV2024010015590,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2024010015826,id_client,Identifiant client absent
+Q05,OV2024010015844,id_client,Identifiant client absent
+Q02,OV2024010015846,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2024010015888,horodatage_operation,Horodatage absent
+Q05,OV2024010016059,id_client,Identifiant client absent
+Q01,OV2024010016071,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024010016321,horodatage_operation,Horodatage absent
+Q05,OV2024010016457,id_client,Identifiant client absent
+Q01,OV2024010016660,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024010016745,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024010016877,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024010016887,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024010017447,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024010017561,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q02,OV2024010017568,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024010017658,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024010017754,horodatage_operation,Horodatage absent
+Q03,OV2024010017796,montant,Montant au format français
+Q04,OV2024010017861,horodatage_operation,Horodatage absent
+Q01,OV2024010017936,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024010017950,id_client,Identifiant client absent
+Q02,OV2024010018059,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2024010018115,id_client,Identifiant client absent
+Q04,OV2024010018131,horodatage_operation,Horodatage absent
+Q05,OV2024010018151,id_client,Identifiant client absent
+Q03,OV2024010018182,montant,Montant au format français
+Q03,OV2024010018435,montant,Montant au format français
+Q03,OV2024010018592,montant,Montant au format français
+Q01,OV2024010018615,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024010018652,horodatage_operation,Horodatage absent
+Q03,OV2024010018756,montant,Montant au format français
+Q01,OV2024010018816,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024010018958,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024010019008,id_client,Identifiant client absent
+Q05,OV2024010019097,id_client,Identifiant client absent
+Q01,OV2024010019651,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024010019669,montant,Montant au format français
+Q03,OV2024010019759,montant,Montant au format français
+Q03,OV2024010019841,montant,Montant au format français
+Q01,OV2024010020035,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024010020166,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024010020309,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024010020321,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2024010020456,horodatage_operation,Horodatage absent
+Q01,OV2024010020594,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024010020648,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024010020690,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024010020762,montant,Montant au format français
+Q02,OV2024010020870,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2024010020956,horodatage_operation,Horodatage absent
+Q03,OV2024010021056,montant,Montant au format français
+Q01,OV2024010021130,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024010021230,horodatage_operation,Horodatage absent
+Q01,OV2024010021307,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024010021393,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2024010021428,id_client,Identifiant client absent
+Q01,OV2024010021548,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024010021569,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2024010021686,montant,Montant au format français
+Q04,OV2024010021878,horodatage_operation,Horodatage absent
+Q01,OV2024010022019,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024010022065,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024010022113,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024020022479,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024020022535,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024020022699,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024020022892,horodatage_operation,Horodatage absent
+Q01,OV2024020023138,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024020023142,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024020023254,horodatage_operation,Horodatage absent
+Q05,OV2024020023326,id_client,Identifiant client absent
+Q05,OV2024020023327,id_client,Identifiant client absent
+Q04,OV2024020023996,horodatage_operation,Horodatage absent
+Q01,OV2024020024076,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024020024144,montant,Montant au format français
+Q01,OV2024020024207,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024020024208,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024020024320,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024020024347,horodatage_operation,Horodatage absent
+Q04,OV2024020024541,horodatage_operation,Horodatage absent
+Q03,OV2024020024569,montant,Montant au format français
+Q01,OV2024020024797,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024020024862,id_client,Identifiant client absent
+Q01,OV2024020024885,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024020025061,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024020025070,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024020025102,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024020025120,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024020025205,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024020025285,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024020025460,montant,Montant au format français
+Q05,OV2024020025595,id_client,Identifiant client absent
+Q03,OV2024020025617,montant,Montant au format français
+Q02,OV2024020025696,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2024020025873,id_client,Identifiant client absent
+Q05,OV2024020025898,id_client,Identifiant client absent
+Q04,OV2024020025950,horodatage_operation,Horodatage absent
+Q01,OV2024020026092,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024020026299,montant,Montant au format français
+Q01,OV2024020026460,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024020026672,horodatage_operation,Horodatage absent
+Q04,OV2024020026711,horodatage_operation,Horodatage absent
+Q04,OV2024020027050,horodatage_operation,Horodatage absent
+Q01,OV2024020027065,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024020027092,id_client,Identifiant client absent
+Q01,OV2024020027173,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024020027382,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024020027390,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024020027425,montant,Montant au format français
+Q05,OV2024020027434,id_client,Identifiant client absent
+Q03,OV2024020027512,montant,Montant au format français
+Q03,OV2024020027548,montant,Montant au format français
+Q03,OV2024020027727,montant,Montant au format français
+Q05,OV2024020027846,id_client,Identifiant client absent
+Q03,OV2024020027876,montant,Montant au format français
+Q03,OV2024020027930,montant,Montant au format français
+Q01,OV2024020027932,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024020027942,montant,Montant au format français
+Q02,OV2024020028200,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2024020028222,horodatage_operation,Horodatage absent
+Q04,OV2024020028300,horodatage_operation,Horodatage absent
+Q03,OV2024020028375,montant,Montant au format français
+Q01,OV2024020028576,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024020028770,montant,Montant au format français
+Q01,OV2024020028847,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024020028971,id_client,Identifiant client absent
+Q03,OV2024020028989,montant,Montant au format français
+Q04,OV2024020029047,horodatage_operation,Horodatage absent
+Q02,OV2024030029180,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024030029382,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024030029486,id_client,Identifiant client absent
+Q05,OV2024030029488,id_client,Identifiant client absent
+Q03,OV2024030029681,montant,Montant au format français
+Q01,OV2024030029802,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024030029822,id_client,Identifiant client absent
+Q01,OV2024030030054,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024030030160,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024030030340,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2024030030349,id_client,Identifiant client absent
+Q05,OV2024030030382,id_client,Identifiant client absent
+Q01,OV2024030030717,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024030030719,montant,Montant au format français
+Q01,OV2024030030725,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024030030799,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024030030823,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024030030849,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024030030853,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024030030964,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024030030983,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024030031205,horodatage_operation,Horodatage absent
+Q01,OV2024030031243,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024030031343,id_client,Identifiant client absent
+Q01,OV2024030031372,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024030031500,horodatage_operation,Horodatage absent
+Q04,OV2024030031659,horodatage_operation,Horodatage absent
+Q02,OV2024030032083,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2024030032295,montant,Montant au format français
+Q02,OV2024030032297,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q02,OV2024030032316,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2024030032465,montant,Montant au format français
+Q04,OV2024030032495,horodatage_operation,Horodatage absent
+Q02,OV2024030032517,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024030032550,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024030032562,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024030032652,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2024030032700,montant,Montant au format français
+Q01,OV2024030032742,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024030032859,horodatage_operation,Horodatage absent
+Q01,OV2024030032901,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024030033189,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2024030033216,id_client,Identifiant client absent
+Q01,OV2024030033270,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024030033442,horodatage_operation,Horodatage absent
+Q01,OV2024030033771,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024030034011,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024030034029,horodatage_operation,Horodatage absent
+Q05,OV2024030034096,id_client,Identifiant client absent
+Q01,OV2024030034317,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024030034381,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024030034427,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024030034456,montant,Montant au format français
+Q05,OV2024030034484,id_client,Identifiant client absent
+Q05,OV2024030034589,id_client,Identifiant client absent
+Q04,OV2024030034654,horodatage_operation,Horodatage absent
+Q01,OV2024030035034,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024030035078,id_client,Identifiant client absent
+Q02,OV2024030035106,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2024030035141,id_client,Identifiant client absent
+Q01,OV2024030035354,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024030035384,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024030035387,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024030035402,horodatage_operation,Horodatage absent
+Q03,OV2024030035530,montant,Montant au format français
+Q03,OV2024030035652,montant,Montant au format français
+Q03,OV2024030035670,montant,Montant au format français
+Q01,OV2024030035694,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024030035722,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024030035763,horodatage_operation,Horodatage absent
+Q03,OV2024030035798,montant,Montant au format français
+Q01,OV2024030036266,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024030036468,id_client,Identifiant client absent
+Q04,OV2024030036476,horodatage_operation,Horodatage absent
+Q01,OV2024030036477,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024030036522,montant,Montant au format français
+Q01,OV2024030036664,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024040036875,id_client,Identifiant client absent
+Q04,OV2024040036881,horodatage_operation,Horodatage absent
+Q03,OV2024040036922,montant,Montant au format français
+Q01,OV2024040036999,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024040037058,montant,Montant au format français
+Q04,OV2024040037170,horodatage_operation,Horodatage absent
+Q04,OV2024040037219,horodatage_operation,Horodatage absent
+Q05,OV2024040037356,id_client,Identifiant client absent
+Q01,OV2024040037358,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024040037425,montant,Montant au format français
+Q04,OV2024040037478,horodatage_operation,Horodatage absent
+Q01,OV2024040037486,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024040037523,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024040037550,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024040037628,montant,Montant au format français
+Q05,OV2024040037819,id_client,Identifiant client absent
+Q02,OV2024040037935,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2024040038085,id_client,Identifiant client absent
+Q03,OV2024040038156,montant,Montant au format français
+Q01,OV2024040038320,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024040038380,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024040038405,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024040038596,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024040038639,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024040038708,montant,Montant au format français
+Q05,OV2024040038739,id_client,Identifiant client absent
+Q05,OV2024040038763,id_client,Identifiant client absent
+Q01,OV2024040038808,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024040038888,montant,Montant au format français
+Q03,OV2024040038893,montant,Montant au format français
+Q01,OV2024040039062,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024040039068,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024040039160,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024040039182,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024040039584,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024040039659,montant,Montant au format français
+Q04,OV2024040039699,horodatage_operation,Horodatage absent
+Q01,OV2024040039889,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024040039896,montant,Montant au format français
+Q01,OV2024040039908,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024040040059,montant,Montant au format français
+Q01,OV2024040040070,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024040040093,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024040040113,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024040040183,id_client,Identifiant client absent
+Q01,OV2024040040211,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024040040413,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024040040504,id_client,Identifiant client absent
+Q04,OV2024040041169,horodatage_operation,Horodatage absent
+Q03,OV2024040041247,montant,Montant au format français
+Q01,OV2024040041510,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024040041590,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024040041970,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024040041974,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024040042009,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024040042187,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q02,OV2024040042339,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2024040042650,id_client,Identifiant client absent
+Q01,OV2024040042663,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024040042729,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2024040042957,horodatage_operation,Horodatage absent
+Q03,OV2024040043291,montant,Montant au format français
+Q03,OV2024040043481,montant,Montant au format français
+Q01,OV2024040043508,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024040043510,horodatage_operation,Horodatage absent
+Q03,OV2024040043561,montant,Montant au format français
+Q04,OV2024040043596,horodatage_operation,Horodatage absent
+Q01,OV2024040043597,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024040043730,id_client,Identifiant client absent
+Q01,OV2024050043847,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024050043854,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024050044003,id_client,Identifiant client absent
+Q01,OV2024050044206,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024050044256,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024050044302,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024050044337,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024050044617,id_client,Identifiant client absent
+Q01,OV2024050044710,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024050044843,montant,Montant au format français
+Q01,OV2024050044847,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024050044854,horodatage_operation,Horodatage absent
+Q01,OV2024050044857,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024050044869,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2024050045026,montant,Montant au format français
+Q04,OV2024050045245,horodatage_operation,Horodatage absent
+Q03,OV2024050045691,montant,Montant au format français
+Q02,OV2024050045714,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024050045783,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024050045863,montant,Montant au format français
+Q02,OV2024050046066,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024050046070,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024050046105,horodatage_operation,Horodatage absent
+Q01,OV2024050046182,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024050046283,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024050046304,montant,Montant au format français
+Q03,OV2024050046307,montant,Montant au format français
+Q01,OV2024050046349,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024050046353,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024050046494,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024050046558,montant,Montant au format français
+Q03,OV2024050046858,montant,Montant au format français
+Q03,OV2024050046942,montant,Montant au format français
+Q01,OV2024050046949,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024050046976,montant,Montant au format français
+Q01,OV2024050047004,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024050047104,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024050047130,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2024050047251,montant,Montant au format français
+Q01,OV2024050047290,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024050047461,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024050047527,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024050047571,montant,Montant au format français
+Q02,OV2024050047652,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2024050047674,id_client,Identifiant client absent
+Q01,OV2024050047725,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024050047775,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024050047777,id_client,Identifiant client absent
+Q03,OV2024050047942,montant,Montant au format français
+Q04,OV2024050048018,horodatage_operation,Horodatage absent
+Q03,OV2024050048041,montant,Montant au format français
+Q02,OV2024050048134,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2024050048243,montant,Montant au format français
+Q04,OV2024050048257,horodatage_operation,Horodatage absent
+Q05,OV2024050048274,id_client,Identifiant client absent
+Q01,OV2024050048326,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024050048347,id_client,Identifiant client absent
+Q01,OV2024050048353,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024050048364,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2024050048669,id_client,Identifiant client absent
+Q01,OV2024050048725,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024050048753,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024050048781,horodatage_operation,Horodatage absent
+Q01,OV2024050048901,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024050048938,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024050049030,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024050049032,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024050049155,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024050049308,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024050049423,id_client,Identifiant client absent
+Q05,OV2024050049493,id_client,Identifiant client absent
+Q03,OV2024050049513,montant,Montant au format français
+Q01,OV2024050049798,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024050049808,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024050049875,montant,Montant au format français
+Q04,OV2024050050009,horodatage_operation,Horodatage absent
+Q01,OV2024050050018,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024050050138,montant,Montant au format français
+Q01,OV2024050050207,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024050050447,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024050050748,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024050050915,horodatage_operation,Horodatage absent
+Q05,OV2024060051076,id_client,Identifiant client absent
+Q01,OV2024060051199,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024060051280,montant,Montant au format français
+Q03,OV2024060051417,montant,Montant au format français
+Q01,OV2024060051505,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024060051550,id_client,Identifiant client absent
+Q02,OV2024060051662,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q02,OV2024060051932,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024060052039,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024060052086,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024060052100,horodatage_operation,Horodatage absent
+Q03,OV2024060052292,montant,Montant au format français
+Q01,OV2024060052533,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024060052534,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024060052574,horodatage_operation,Horodatage absent
+Q01,OV2024060052713,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024060052788,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024060052793,montant,Montant au format français
+Q02,OV2024060052833,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024060052865,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024060052987,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024060053265,montant,Montant au format français
+Q01,OV2024060053319,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024060053547,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024060053690,id_client,Identifiant client absent
+Q04,OV2024060053769,horodatage_operation,Horodatage absent
+Q03,OV2024060053824,montant,Montant au format français
+Q03,OV2024060053908,montant,Montant au format français
+Q01,OV2024060053945,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024060053958,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024060053983,horodatage_operation,Horodatage absent
+Q03,OV2024060054101,montant,Montant au format français
+Q01,OV2024060054278,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024060054419,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2024060054439,horodatage_operation,Horodatage absent
+Q02,OV2024060054515,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024060054698,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024060054749,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024060054817,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024060054827,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024060054848,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2024060054922,montant,Montant au format français
+Q05,OV2024060055152,id_client,Identifiant client absent
+Q01,OV2024060055169,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024060055377,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2024060055496,horodatage_operation,Horodatage absent
+Q01,OV2024060055546,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024060055576,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024060055598,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024060055647,horodatage_operation,Horodatage absent
+Q05,OV2024060055653,id_client,Identifiant client absent
+Q01,OV2024060055747,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024060055856,montant,Montant au format français
+Q03,OV2024060056075,montant,Montant au format français
+Q01,OV2024060056262,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024060056309,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024060056455,horodatage_operation,Horodatage absent
+Q01,OV2024060056587,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024060056653,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024060056742,horodatage_operation,Horodatage absent
+Q01,OV2024060057005,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024060057356,montant,Montant au format français
+Q01,OV2024060057579,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024060057588,montant,Montant au format français
+Q01,OV2024060057793,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024060058197,montant,Montant au format français
+Q01,OV2024070058327,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024070058349,horodatage_operation,Horodatage absent
+Q04,OV2024070058399,horodatage_operation,Horodatage absent
+Q05,OV2024070058537,id_client,Identifiant client absent
+Q01,OV2024070058664,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024070058694,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024070059056,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024070059109,montant,Montant au format français
+Q05,OV2024070059270,id_client,Identifiant client absent
+Q03,OV2024070059354,montant,Montant au format français
+Q03,OV2024070059467,montant,Montant au format français
+Q02,OV2024070059472,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2024070059503,id_client,Identifiant client absent
+Q04,OV2024070059721,horodatage_operation,Horodatage absent
+Q02,OV2024070059727,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q02,OV2024070059755,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q02,OV2024070059762,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q02,OV2024070059808,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024070060070,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024070060150,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024070060296,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024070060333,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024070060406,horodatage_operation,Horodatage absent
+Q03,OV2024070060427,montant,Montant au format français
+Q05,OV2024070060485,id_client,Identifiant client absent
+Q03,OV2024070060712,montant,Montant au format français
+Q05,OV2024070060772,id_client,Identifiant client absent
+Q04,OV2024070060798,horodatage_operation,Horodatage absent
+Q01,OV2024070060974,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024070061209,id_client,Identifiant client absent
+Q01,OV2024070061248,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024070061263,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024070061731,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024070061751,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024070061921,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024070062004,horodatage_operation,Horodatage absent
+Q05,OV2024070062008,id_client,Identifiant client absent
+Q01,OV2024070062110,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024070062349,horodatage_operation,Horodatage absent
+Q05,OV2024070062503,id_client,Identifiant client absent
+Q02,OV2024070062798,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024070063135,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024070063293,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024070063393,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2024070063420,id_client,Identifiant client absent
+Q03,OV2024070063521,montant,Montant au format français
+Q03,OV2024070063569,montant,Montant au format français
+Q05,OV2024070063622,id_client,Identifiant client absent
+Q05,OV2024070063710,id_client,Identifiant client absent
+Q03,OV2024070063713,montant,Montant au format français
+Q04,OV2024070064097,horodatage_operation,Horodatage absent
+Q01,OV2024070064168,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024070064353,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024070064473,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024070064502,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024070064773,horodatage_operation,Horodatage absent
+Q03,OV2024070064954,montant,Montant au format français
+Q02,OV2024070065065,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q02,OV2024070065148,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2024070065350,montant,Montant au format français
+Q01,OV2024070065483,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024070065653,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024070065686,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024080065745,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024080065967,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024080065982,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024080065994,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024080066006,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024080066072,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024080066144,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024080066318,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024080066343,montant,Montant au format français
+Q03,OV2024080066700,montant,Montant au format français
+Q02,OV2024080066972,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024080067002,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024080067039,montant,Montant au format français
+Q04,OV2024080067145,horodatage_operation,Horodatage absent
+Q01,OV2024080067325,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024080067428,id_client,Identifiant client absent
+Q02,OV2024080067472,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2024080067513,montant,Montant au format français
+Q05,OV2024080067846,id_client,Identifiant client absent
+Q04,OV2024080067963,horodatage_operation,Horodatage absent
+Q03,OV2024080068204,montant,Montant au format français
+Q03,OV2024080068239,montant,Montant au format français
+Q01,OV2024080068268,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024080068454,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024080068470,id_client,Identifiant client absent
+Q01,OV2024080068582,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024080068592,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2024080068728,horodatage_operation,Horodatage absent
+Q05,OV2024080068788,id_client,Identifiant client absent
+Q05,OV2024080068905,id_client,Identifiant client absent
+Q01,OV2024080068947,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024080069200,id_client,Identifiant client absent
+Q01,OV2024080069237,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024080069360,montant,Montant au format français
+Q03,OV2024080069517,montant,Montant au format français
+Q03,OV2024080069524,montant,Montant au format français
+Q01,OV2024080069586,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024080069680,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024080069728,horodatage_operation,Horodatage absent
+Q01,OV2024080069734,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024080069820,horodatage_operation,Horodatage absent
+Q04,OV2024080069838,horodatage_operation,Horodatage absent
+Q01,OV2024080069913,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024080069993,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2024080069999,montant,Montant au format français
+Q01,OV2024080070251,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024080070474,id_client,Identifiant client absent
+Q03,OV2024080070586,montant,Montant au format français
+Q01,OV2024080070616,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024080070649,horodatage_operation,Horodatage absent
+Q04,OV2024080070663,horodatage_operation,Horodatage absent
+Q02,OV2024080070968,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024080071094,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024080071130,montant,Montant au format français
+Q04,OV2024080071166,horodatage_operation,Horodatage absent
+Q04,OV2024080071376,horodatage_operation,Horodatage absent
+Q01,OV2024080071453,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024080071576,id_client,Identifiant client absent
+Q01,OV2024080071701,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024080071835,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024080071908,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024080071923,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024080071942,horodatage_operation,Horodatage absent
+Q02,OV2024080072001,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024080072255,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024080072395,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024080072412,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024080072528,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024080072575,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024080072577,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024080072729,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024080073036,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2024090073125,horodatage_operation,Horodatage absent
+Q04,OV2024090073225,horodatage_operation,Horodatage absent
+Q03,OV2024090073467,montant,Montant au format français
+Q01,OV2024090073504,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024090073650,horodatage_operation,Horodatage absent
+Q03,OV2024090073746,montant,Montant au format français
+Q04,OV2024090073757,horodatage_operation,Horodatage absent
+Q01,OV2024090073918,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024090074013,horodatage_operation,Horodatage absent
+Q04,OV2024090074061,horodatage_operation,Horodatage absent
+Q05,OV2024090074069,id_client,Identifiant client absent
+Q03,OV2024090074095,montant,Montant au format français
+Q03,OV2024090074119,montant,Montant au format français
+Q03,OV2024090074198,montant,Montant au format français
+Q02,OV2024090074403,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2024090074513,montant,Montant au format français
+Q03,OV2024090074556,montant,Montant au format français
+Q04,OV2024090074593,horodatage_operation,Horodatage absent
+Q05,OV2024090074695,id_client,Identifiant client absent
+Q04,OV2024090074842,horodatage_operation,Horodatage absent
+Q05,OV2024090074960,id_client,Identifiant client absent
+Q05,OV2024090075066,id_client,Identifiant client absent
+Q05,OV2024090075069,id_client,Identifiant client absent
+Q03,OV2024090075152,montant,Montant au format français
+Q01,OV2024090075232,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024090075239,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024090075258,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024090075263,id_client,Identifiant client absent
+Q04,OV2024090075558,horodatage_operation,Horodatage absent
+Q03,OV2024090075741,montant,Montant au format français
+Q02,OV2024090075764,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024090075785,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024090075844,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024090075946,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024090075993,horodatage_operation,Horodatage absent
+Q05,OV2024090076117,id_client,Identifiant client absent
+Q01,OV2024090076148,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024090076248,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2024090076282,horodatage_operation,Horodatage absent
+Q05,OV2024090076331,id_client,Identifiant client absent
+Q04,OV2024090076464,horodatage_operation,Horodatage absent
+Q05,OV2024090076538,id_client,Identifiant client absent
+Q04,OV2024090076608,horodatage_operation,Horodatage absent
+Q02,OV2024090076660,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2024090077132,horodatage_operation,Horodatage absent
+Q05,OV2024090077427,id_client,Identifiant client absent
+Q05,OV2024090077567,id_client,Identifiant client absent
+Q01,OV2024090077586,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024090077723,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2024090077918,horodatage_operation,Horodatage absent
+Q04,OV2024090078049,horodatage_operation,Horodatage absent
+Q01,OV2024090078083,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024090078354,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024090078381,horodatage_operation,Horodatage absent
+Q01,OV2024090078496,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024090078533,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024090078575,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024090078760,id_client,Identifiant client absent
+Q01,OV2024090078768,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024090078794,montant,Montant au format français
+Q04,OV2024090078834,horodatage_operation,Horodatage absent
+Q04,OV2024090079107,horodatage_operation,Horodatage absent
+Q04,OV2024090079219,horodatage_operation,Horodatage absent
+Q05,OV2024090079286,id_client,Identifiant client absent
+Q03,OV2024090079300,montant,Montant au format français
+Q05,OV2024090079379,id_client,Identifiant client absent
+Q04,OV2024090079524,horodatage_operation,Horodatage absent
+Q03,OV2024090079582,montant,Montant au format français
+Q05,OV2024090079630,id_client,Identifiant client absent
+Q04,OV2024090079636,horodatage_operation,Horodatage absent
+Q01,OV2024090079760,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024090079887,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024090080034,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024100080213,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2024100080228,id_client,Identifiant client absent
+Q05,OV2024100080476,id_client,Identifiant client absent
+Q04,OV2024100080487,horodatage_operation,Horodatage absent
+Q05,OV2024100080571,id_client,Identifiant client absent
+Q03,OV2024100080716,montant,Montant au format français
+Q01,OV2024100080747,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024100080770,horodatage_operation,Horodatage absent
+Q01,OV2024100080892,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024100081024,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024100081060,montant,Montant au format français
+Q05,OV2024100081066,id_client,Identifiant client absent
+Q01,OV2024100081111,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024100081215,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024100081237,id_client,Identifiant client absent
+Q01,OV2024100081429,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024100081472,montant,Montant au format français
+Q01,OV2024100081509,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024100081627,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024100081655,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024100081714,id_client,Identifiant client absent
+Q01,OV2024100081811,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024100081878,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2024100081950,id_client,Identifiant client absent
+Q05,OV2024100081978,id_client,Identifiant client absent
+Q05,OV2024100081980,id_client,Identifiant client absent
+Q01,OV2024100082044,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024100082094,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024100082135,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024100082143,horodatage_operation,Horodatage absent
+Q02,OV2024100082193,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q02,OV2024100082255,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2024100082320,montant,Montant au format français
+Q01,OV2024100082324,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024100082522,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024100082586,montant,Montant au format français
+Q04,OV2024100082648,horodatage_operation,Horodatage absent
+Q01,OV2024100082669,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024100082905,horodatage_operation,Horodatage absent
+Q01,OV2024100082909,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024100082943,id_client,Identifiant client absent
+Q05,OV2024100083252,id_client,Identifiant client absent
+Q02,OV2024100083430,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024100083437,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024100083562,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024100083661,horodatage_operation,Horodatage absent
+Q05,OV2024100083707,id_client,Identifiant client absent
+Q01,OV2024100083798,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024100083817,horodatage_operation,Horodatage absent
+Q01,OV2024100084020,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024100084051,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024100084143,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024100084169,montant,Montant au format français
+Q01,OV2024100084304,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024100084365,horodatage_operation,Horodatage absent
+Q01,OV2024100084485,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024100084613,montant,Montant au format français
+Q05,OV2024100084762,id_client,Identifiant client absent
+Q03,OV2024100084910,montant,Montant au format français
+Q02,OV2024100084949,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024100085003,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024100085020,horodatage_operation,Horodatage absent
+Q03,OV2024100085059,montant,Montant au format français
+Q02,OV2024100085067,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024100085097,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024100085259,id_client,Identifiant client absent
+Q03,OV2024100085541,montant,Montant au format français
+Q01,OV2024100085574,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024100085625,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024100085678,id_client,Identifiant client absent
+Q03,OV2024100085709,montant,Montant au format français
+Q02,OV2024100085834,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024100085858,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024100086011,montant,Montant au format français
+Q04,OV2024100086156,horodatage_operation,Horodatage absent
+Q03,OV2024100086264,montant,Montant au format français
+Q04,OV2024100086399,horodatage_operation,Horodatage absent
+Q02,OV2024100086405,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2024100086453,horodatage_operation,Horodatage absent
+Q01,OV2024100086517,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024100086694,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2024100086714,montant,Montant au format français
+Q03,OV2024100086783,montant,Montant au format français
+Q01,OV2024100086818,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024100086826,horodatage_operation,Horodatage absent
+Q05,OV2024100086885,id_client,Identifiant client absent
+Q04,OV2024100086970,horodatage_operation,Horodatage absent
+Q03,OV2024100087113,montant,Montant au format français
+Q01,OV2024100087127,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024100087145,montant,Montant au format français
+Q01,OV2024100087176,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024100087260,id_client,Identifiant client absent
+Q03,OV2024100087326,montant,Montant au format français
+Q01,OV2024100087429,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024100087489,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024110087509,horodatage_operation,Horodatage absent
+Q01,OV2024110087512,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024110087532,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024110087624,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024110087679,montant,Montant au format français
+Q01,OV2024110087683,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024110087744,horodatage_operation,Horodatage absent
+Q04,OV2024110087755,horodatage_operation,Horodatage absent
+Q05,OV2024110087761,id_client,Identifiant client absent
+Q03,OV2024110087899,montant,Montant au format français
+Q04,OV2024110087918,horodatage_operation,Horodatage absent
+Q05,OV2024110087937,id_client,Identifiant client absent
+Q04,OV2024110088032,horodatage_operation,Horodatage absent
+Q01,OV2024110088212,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024110088258,horodatage_operation,Horodatage absent
+Q02,OV2024110088324,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q02,OV2024110088328,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2024110088359,horodatage_operation,Horodatage absent
+Q01,OV2024110088381,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024110088528,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024110088710,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024110088829,horodatage_operation,Horodatage absent
+Q05,OV2024110088835,id_client,Identifiant client absent
+Q03,OV2024110088973,montant,Montant au format français
+Q01,OV2024110088974,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024110088987,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024110089130,id_client,Identifiant client absent
+Q01,OV2024110089184,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024110089294,montant,Montant au format français
+Q01,OV2024110089301,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024110089414,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024110089508,horodatage_operation,Horodatage absent
+Q05,OV2024110090037,id_client,Identifiant client absent
+Q03,OV2024110090152,montant,Montant au format français
+Q02,OV2024110090368,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024110090383,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024110090412,horodatage_operation,Horodatage absent
+Q03,OV2024110090522,montant,Montant au format français
+Q01,OV2024110090584,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024110090691,id_client,Identifiant client absent
+Q02,OV2024110090692,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024110090853,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024110090876,id_client,Identifiant client absent
+Q01,OV2024110090891,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024110091082,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024110091102,montant,Montant au format français
+Q02,OV2024110091106,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024110091200,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024110091252,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2024110091254,id_client,Identifiant client absent
+Q03,OV2024110091275,montant,Montant au format français
+Q03,OV2024110091452,montant,Montant au format français
+Q04,OV2024110091601,horodatage_operation,Horodatage absent
+Q01,OV2024110091607,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024110091616,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024110091883,horodatage_operation,Horodatage absent
+Q05,OV2024110092041,id_client,Identifiant client absent
+Q01,OV2024110092042,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024110092135,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024110092651,horodatage_operation,Horodatage absent
+Q01,OV2024110092714,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024110092829,id_client,Identifiant client absent
+Q02,OV2024110092988,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024110093108,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024110093205,horodatage_operation,Horodatage absent
+Q01,OV2024110093370,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024110093510,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024110093623,horodatage_operation,Horodatage absent
+Q01,OV2024110093695,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024110093832,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2024110093873,id_client,Identifiant client absent
+Q03,OV2024110093917,montant,Montant au format français
+Q03,OV2024110093995,montant,Montant au format français
+Q03,OV2024110094033,montant,Montant au format français
+Q04,OV2024110094093,horodatage_operation,Horodatage absent
+Q05,OV2024110094513,id_client,Identifiant client absent
+Q04,OV2024120094756,horodatage_operation,Horodatage absent
+Q04,OV2024120094908,horodatage_operation,Horodatage absent
+Q03,OV2024120094996,montant,Montant au format français
+Q03,OV2024120095322,montant,Montant au format français
+Q02,OV2024120095352,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q02,OV2024120095421,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024120095634,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024120095780,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2024120095793,montant,Montant au format français
+Q05,OV2024120095888,id_client,Identifiant client absent
+Q03,OV2024120095967,montant,Montant au format français
+Q02,OV2024120095979,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024120095991,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024120096021,montant,Montant au format français
+Q02,OV2024120096099,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2024120096137,horodatage_operation,Horodatage absent
+Q01,OV2024120096314,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024120096325,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024120096580,id_client,Identifiant client absent
+Q01,OV2024120096693,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024120096771,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024120096891,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024120096911,horodatage_operation,Horodatage absent
+Q04,OV2024120097014,horodatage_operation,Horodatage absent
+Q02,OV2024120097054,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2024120097155,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024120097172,montant,Montant au format français
+Q01,OV2024120097177,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024120097226,montant,Montant au format français
+Q03,OV2024120097330,montant,Montant au format français
+Q05,OV2024120097338,id_client,Identifiant client absent
+Q01,OV2024120097377,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024120097707,montant,Montant au format français
+Q01,OV2024120097754,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024120097999,id_client,Identifiant client absent
+Q05,OV2024120098010,id_client,Identifiant client absent
+Q01,OV2024120098265,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024120098353,montant,Montant au format français
+Q01,OV2024120098365,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2024120098506,horodatage_operation,Horodatage absent
+Q04,OV2024120098537,horodatage_operation,Horodatage absent
+Q05,OV2024120098578,id_client,Identifiant client absent
+Q01,OV2024120098997,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024120099065,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024120099161,id_client,Identifiant client absent
+Q01,OV2024120099577,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024120099673,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024120099700,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2024120099884,montant,Montant au format français
+Q01,OV2024120099908,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024120100380,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2024120100425,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2024120100430,montant,Montant au format français
+Q01,OV2024120100514,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2024120100553,id_client,Identifiant client absent
+Q05,OV2024120100601,id_client,Identifiant client absent
+Q01,OV2024120100712,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2024120100946,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q02,OV2024120101189,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2024120101213,horodatage_operation,Horodatage absent
+Q04,OV2024120101268,horodatage_operation,Horodatage absent
+Q05,OV2024120101378,id_client,Identifiant client absent
+Q04,OV2024120101510,horodatage_operation,Horodatage absent
+Q04,OV2024120102169,horodatage_operation,Horodatage absent
+Q04,OV2025010102470,horodatage_operation,Horodatage absent
+Q04,OV2025010102480,horodatage_operation,Horodatage absent
+Q04,OV2025010102613,horodatage_operation,Horodatage absent
+Q01,OV2025010102943,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025010103047,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025010103321,montant,Montant au format français
+Q01,OV2025010103377,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025010103416,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025010103479,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025010103530,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025010103568,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025010103663,montant,Montant au format français
+Q01,OV2025010103677,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025010103963,id_client,Identifiant client absent
+Q01,OV2025010104101,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025010104203,montant,Montant au format français
+Q01,OV2025010104295,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025010104869,montant,Montant au format français
+Q01,OV2025010104943,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025010104969,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025010104971,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q02,OV2025010105059,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2025010105070,montant,Montant au format français
+Q01,OV2025010105135,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025010105173,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q02,OV2025010105329,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2025010105357,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025010105564,id_client,Identifiant client absent
+Q04,OV2025010106019,horodatage_operation,Horodatage absent
+Q05,OV2025010106049,id_client,Identifiant client absent
+Q01,OV2025010106086,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025010106086,montant,Montant au format français
+Q03,OV2025010106241,montant,Montant au format français
+Q01,OV2025010106301,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025010106329,montant,Montant au format français
+Q01,OV2025010106341,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025010106365,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025010106429,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025010106603,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2025010106725,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025010106744,horodatage_operation,Horodatage absent
+Q03,OV2025010106879,montant,Montant au format français
+Q05,OV2025010106902,id_client,Identifiant client absent
+Q04,OV2025010107007,horodatage_operation,Horodatage absent
+Q03,OV2025010107404,montant,Montant au format français
+Q03,OV2025010107458,montant,Montant au format français
+Q03,OV2025010107463,montant,Montant au format français
+Q05,OV2025010107711,id_client,Identifiant client absent
+Q01,OV2025010107767,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025010107809,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025010107822,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025010107822,id_client,Identifiant client absent
+Q03,OV2025010107916,montant,Montant au format français
+Q01,OV2025010108083,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025010108248,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025010108337,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2025010108421,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025010108473,montant,Montant au format français
+Q05,OV2025010108551,id_client,Identifiant client absent
+Q04,OV2025010108573,horodatage_operation,Horodatage absent
+Q03,OV2025010108577,montant,Montant au format français
+Q03,OV2025010108690,montant,Montant au format français
+Q04,OV2025010109035,horodatage_operation,Horodatage absent
+Q04,OV2025010109081,horodatage_operation,Horodatage absent
+Q01,OV2025010109258,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025010109362,montant,Montant au format français
+Q01,OV2025010109532,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025010109716,montant,Montant au format français
+Q01,OV2025010109791,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025010109798,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2025010109856,id_client,Identifiant client absent
+Q03,OV2025010109867,montant,Montant au format français
+Q01,OV2025010109923,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025020110044,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025020110070,montant,Montant au format français
+Q01,OV2025020110488,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025020110495,id_client,Identifiant client absent
+Q02,OV2025020110498,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q02,OV2025020110524,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2025020110807,montant,Montant au format français
+Q01,OV2025020110854,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025020111059,montant,Montant au format français
+Q02,OV2025020111081,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q02,OV2025020111122,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2025020111137,id_client,Identifiant client absent
+Q01,OV2025020111492,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025020111688,horodatage_operation,Horodatage absent
+Q05,OV2025020111740,id_client,Identifiant client absent
+Q01,OV2025020111864,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025020112070,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025020112106,id_client,Identifiant client absent
+Q02,OV2025020112119,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2025020112228,horodatage_operation,Horodatage absent
+Q01,OV2025020112335,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025020112340,horodatage_operation,Horodatage absent
+Q01,OV2025020112405,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025020112411,id_client,Identifiant client absent
+Q01,OV2025020112596,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025020112921,montant,Montant au format français
+Q05,OV2025020113003,id_client,Identifiant client absent
+Q04,OV2025020113018,horodatage_operation,Horodatage absent
+Q04,OV2025020113134,horodatage_operation,Horodatage absent
+Q05,OV2025020113160,id_client,Identifiant client absent
+Q03,OV2025020113225,montant,Montant au format français
+Q03,OV2025020113238,montant,Montant au format français
+Q05,OV2025020113321,id_client,Identifiant client absent
+Q05,OV2025020113345,id_client,Identifiant client absent
+Q01,OV2025020113709,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025020113910,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025020113944,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025020113955,horodatage_operation,Horodatage absent
+Q02,OV2025020114114,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2025020114121,id_client,Identifiant client absent
+Q04,OV2025020114239,horodatage_operation,Horodatage absent
+Q03,OV2025020114699,montant,Montant au format français
+Q01,OV2025020114710,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025020114766,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025020114784,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025020114996,montant,Montant au format français
+Q04,OV2025020115028,horodatage_operation,Horodatage absent
+Q01,OV2025020115122,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025020115144,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025020115199,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025020115230,id_client,Identifiant client absent
+Q01,OV2025020115393,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025020115426,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025020115765,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2025020115772,montant,Montant au format français
+Q03,OV2025020115842,montant,Montant au format français
+Q03,OV2025020116163,montant,Montant au format français
+Q01,OV2025020116573,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025020116607,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025020116607,montant,Montant au format français
+Q05,OV2025020116607,id_client,Identifiant client absent
+Q01,OV2025020116634,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025030117006,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025030117083,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025030117159,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025030117239,montant,Montant au format français
+Q03,OV2025030117398,montant,Montant au format français
+Q01,OV2025030117408,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025030117684,montant,Montant au format français
+Q01,OV2025030117688,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025030117854,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025030117862,montant,Montant au format français
+Q03,OV2025030117863,montant,Montant au format français
+Q03,OV2025030118028,montant,Montant au format français
+Q05,OV2025030118050,id_client,Identifiant client absent
+Q05,OV2025030118077,id_client,Identifiant client absent
+Q01,OV2025030118155,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025030118201,horodatage_operation,Horodatage absent
+Q03,OV2025030118267,montant,Montant au format français
+Q05,OV2025030118309,id_client,Identifiant client absent
+Q01,OV2025030118330,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025030118365,montant,Montant au format français
+Q01,OV2025030118436,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025030118533,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025030118631,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025030118659,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025030118863,id_client,Identifiant client absent
+Q02,OV2025030118871,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2025030118873,horodatage_operation,Horodatage absent
+Q04,OV2025030119011,horodatage_operation,Horodatage absent
+Q01,OV2025030119074,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025030119219,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025030119276,horodatage_operation,Horodatage absent
+Q03,OV2025030119291,montant,Montant au format français
+Q02,OV2025030119353,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q02,OV2025030119413,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2025030119452,horodatage_operation,Horodatage absent
+Q03,OV2025030119510,montant,Montant au format français
+Q01,OV2025030119604,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025030119615,horodatage_operation,Horodatage absent
+Q03,OV2025030119620,montant,Montant au format français
+Q05,OV2025030119761,id_client,Identifiant client absent
+Q03,OV2025030119783,montant,Montant au format français
+Q02,OV2025030119818,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2025030119821,montant,Montant au format français
+Q04,OV2025030120290,horodatage_operation,Horodatage absent
+Q02,OV2025030120405,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2025030120450,horodatage_operation,Horodatage absent
+Q03,OV2025030120462,montant,Montant au format français
+Q01,OV2025030120492,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025030120759,montant,Montant au format français
+Q05,OV2025030120812,id_client,Identifiant client absent
+Q01,OV2025030120876,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025030120914,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025030121014,horodatage_operation,Horodatage absent
+Q01,OV2025030121044,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025030121087,horodatage_operation,Horodatage absent
+Q04,OV2025030121692,horodatage_operation,Horodatage absent
+Q01,OV2025030121791,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025030121977,horodatage_operation,Horodatage absent
+Q01,OV2025030122047,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025030122148,horodatage_operation,Horodatage absent
+Q01,OV2025030122235,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025030122289,id_client,Identifiant client absent
+Q05,OV2025030122439,id_client,Identifiant client absent
+Q01,OV2025030122576,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025030122586,horodatage_operation,Horodatage absent
+Q04,OV2025030122632,horodatage_operation,Horodatage absent
+Q01,OV2025030122673,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025030122696,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2025030122726,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025030122802,montant,Montant au format français
+Q02,OV2025030122848,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q02,OV2025030122927,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2025030122936,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025030122959,montant,Montant au format français
+Q01,OV2025030122960,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025030123164,horodatage_operation,Horodatage absent
+Q01,OV2025030123286,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025030123369,montant,Montant au format français
+Q04,OV2025030123405,horodatage_operation,Horodatage absent
+Q04,OV2025030123438,horodatage_operation,Horodatage absent
+Q01,OV2025030123453,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025030123497,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2025030123561,id_client,Identifiant client absent
+Q04,OV2025030123712,horodatage_operation,Horodatage absent
+Q03,OV2025030123855,montant,Montant au format français
+Q04,OV2025030124116,horodatage_operation,Horodatage absent
+Q01,OV2025030124150,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025040124224,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025040124370,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025040124376,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2025040124444,montant,Montant au format français
+Q01,OV2025040124506,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025040124544,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2025040124617,montant,Montant au format français
+Q02,OV2025040124653,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2025040124655,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025040124662,id_client,Identifiant client absent
+Q01,OV2025040124708,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025040124759,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025040125017,horodatage_operation,Horodatage absent
+Q01,OV2025040125097,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025040125158,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025040125242,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025040125453,horodatage_operation,Horodatage absent
+Q01,OV2025040125464,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025040125573,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025040125580,horodatage_operation,Horodatage absent
+Q03,OV2025040125636,montant,Montant au format français
+Q01,OV2025040125671,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025040125700,horodatage_operation,Horodatage absent
+Q01,OV2025040125876,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025040126032,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2025040126065,id_client,Identifiant client absent
+Q04,OV2025040126087,horodatage_operation,Horodatage absent
+Q04,OV2025040126226,horodatage_operation,Horodatage absent
+Q03,OV2025040126230,montant,Montant au format français
+Q04,OV2025040126280,horodatage_operation,Horodatage absent
+Q03,OV2025040126527,montant,Montant au format français
+Q01,OV2025040126607,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025040126750,horodatage_operation,Horodatage absent
+Q05,OV2025040126951,id_client,Identifiant client absent
+Q01,OV2025040127056,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025040127285,montant,Montant au format français
+Q01,OV2025040127329,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025040127399,id_client,Identifiant client absent
+Q01,OV2025040127409,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025040127560,id_client,Identifiant client absent
+Q03,OV2025040127672,montant,Montant au format français
+Q04,OV2025040127674,horodatage_operation,Horodatage absent
+Q01,OV2025040127681,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025040127790,montant,Montant au format français
+Q05,OV2025040127866,id_client,Identifiant client absent
+Q02,OV2025040127974,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2025040128030,horodatage_operation,Horodatage absent
+Q05,OV2025040128217,id_client,Identifiant client absent
+Q01,OV2025040128486,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025040128617,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025040128641,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025040128895,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025040129005,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025040129159,id_client,Identifiant client absent
+Q05,OV2025040129231,id_client,Identifiant client absent
+Q01,OV2025040129572,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025040129601,montant,Montant au format français
+Q05,OV2025040129601,id_client,Identifiant client absent
+Q05,OV2025040129790,id_client,Identifiant client absent
+Q05,OV2025040129837,id_client,Identifiant client absent
+Q05,OV2025040129889,id_client,Identifiant client absent
+Q03,OV2025040129957,montant,Montant au format français
+Q01,OV2025040130055,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025040130130,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025040130218,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025040130250,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025040130307,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025040130373,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025040130603,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025040130713,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q02,OV2025040131103,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2025040131155,horodatage_operation,Horodatage absent
+Q05,OV2025040131311,id_client,Identifiant client absent
+Q04,OV2025040131363,horodatage_operation,Horodatage absent
+Q03,OV2025050131470,montant,Montant au format français
+Q03,OV2025050131531,montant,Montant au format français
+Q03,OV2025050131631,montant,Montant au format français
+Q03,OV2025050131800,montant,Montant au format français
+Q05,OV2025050131841,id_client,Identifiant client absent
+Q05,OV2025050131961,id_client,Identifiant client absent
+Q05,OV2025050131988,id_client,Identifiant client absent
+Q04,OV2025050132037,horodatage_operation,Horodatage absent
+Q05,OV2025050132112,id_client,Identifiant client absent
+Q05,OV2025050132330,id_client,Identifiant client absent
+Q04,OV2025050132663,horodatage_operation,Horodatage absent
+Q01,OV2025050132693,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025050132715,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025050132729,id_client,Identifiant client absent
+Q01,OV2025050132758,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025050132848,id_client,Identifiant client absent
+Q01,OV2025050132879,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025050133014,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2025050133057,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025050133085,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025050133154,montant,Montant au format français
+Q01,OV2025050133309,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025050133351,id_client,Identifiant client absent
+Q03,OV2025050133459,montant,Montant au format français
+Q02,OV2025050133514,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2025050133794,horodatage_operation,Horodatage absent
+Q04,OV2025050133927,horodatage_operation,Horodatage absent
+Q04,OV2025050133957,horodatage_operation,Horodatage absent
+Q02,OV2025050133985,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q02,OV2025050134133,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2025050134290,horodatage_operation,Horodatage absent
+Q04,OV2025050134780,horodatage_operation,Horodatage absent
+Q03,OV2025050134792,montant,Montant au format français
+Q01,OV2025050134863,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025050134879,horodatage_operation,Horodatage absent
+Q04,OV2025050135359,horodatage_operation,Horodatage absent
+Q02,OV2025050135463,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2025050135672,montant,Montant au format français
+Q01,OV2025050135930,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025050135978,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025050136141,horodatage_operation,Horodatage absent
+Q01,OV2025050136142,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025050136180,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025050136201,horodatage_operation,Horodatage absent
+Q05,OV2025050136328,id_client,Identifiant client absent
+Q01,OV2025050136381,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025050136453,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025050136503,montant,Montant au format français
+Q05,OV2025050136585,id_client,Identifiant client absent
+Q05,OV2025050136708,id_client,Identifiant client absent
+Q01,OV2025050136809,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025050136873,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025050137102,montant,Montant au format français
+Q03,OV2025050137147,montant,Montant au format français
+Q01,OV2025050137358,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025050137630,id_client,Identifiant client absent
+Q01,OV2025050137650,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025050137749,id_client,Identifiant client absent
+Q04,OV2025050137941,horodatage_operation,Horodatage absent
+Q05,OV2025050138042,id_client,Identifiant client absent
+Q05,OV2025050138317,id_client,Identifiant client absent
+Q05,OV2025050138498,id_client,Identifiant client absent
+Q02,OV2025050138580,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2025050138582,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025050138647,montant,Montant au format français
+Q01,OV2025050138927,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025050138983,montant,Montant au format français
+Q01,OV2025060139029,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025060139034,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025060139155,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025060139298,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025060139409,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025060139601,horodatage_operation,Horodatage absent
+Q04,OV2025060139616,horodatage_operation,Horodatage absent
+Q03,OV2025060139678,montant,Montant au format français
+Q05,OV2025060139732,id_client,Identifiant client absent
+Q01,OV2025060140081,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025060140096,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025060140125,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q02,OV2025060140225,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2025060140498,horodatage_operation,Horodatage absent
+Q01,OV2025060140619,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025060140644,horodatage_operation,Horodatage absent
+Q01,OV2025060140700,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025060140718,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025060140751,horodatage_operation,Horodatage absent
+Q03,OV2025060140857,montant,Montant au format français
+Q05,OV2025060140920,id_client,Identifiant client absent
+Q04,OV2025060141203,horodatage_operation,Horodatage absent
+Q01,OV2025060141254,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025060141279,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025060141444,id_client,Identifiant client absent
+Q04,OV2025060141583,horodatage_operation,Horodatage absent
+Q04,OV2025060141623,horodatage_operation,Horodatage absent
+Q02,OV2025060141644,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2025060141652,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025060141774,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025060141822,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025060141887,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025060142020,montant,Montant au format français
+Q01,OV2025060142042,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025060142102,id_client,Identifiant client absent
+Q02,OV2025060142192,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2025060142208,horodatage_operation,Horodatage absent
+Q01,OV2025060142312,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025060142333,montant,Montant au format français
+Q02,OV2025060142699,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2025060142755,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025060142822,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025060143050,horodatage_operation,Horodatage absent
+Q03,OV2025060143101,montant,Montant au format français
+Q04,OV2025060143197,horodatage_operation,Horodatage absent
+Q01,OV2025060143298,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025060143307,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025060143404,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2025060143424,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025060143494,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q02,OV2025060143523,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2025060143526,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025060143534,horodatage_operation,Horodatage absent
+Q03,OV2025060143551,montant,Montant au format français
+Q01,OV2025060144020,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025060144165,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025060144348,montant,Montant au format français
+Q01,OV2025060144544,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025060144545,montant,Montant au format français
+Q04,OV2025060144749,horodatage_operation,Horodatage absent
+Q02,OV2025060144865,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2025060144959,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025060145003,montant,Montant au format français
+Q03,OV2025060145106,montant,Montant au format français
+Q04,OV2025060145199,horodatage_operation,Horodatage absent
+Q01,OV2025060145214,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025060145266,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025060145346,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025060145387,horodatage_operation,Horodatage absent
+Q01,OV2025060145550,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025060145945,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025060146021,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2025060146132,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025060146161,montant,Montant au format français
+Q01,OV2025070146334,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025070146358,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025070146401,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025070146669,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025070146689,horodatage_operation,Horodatage absent
+Q03,OV2025070146784,montant,Montant au format français
+Q02,OV2025070147009,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2025070147089,montant,Montant au format français
+Q05,OV2025070147172,id_client,Identifiant client absent
+Q01,OV2025070147260,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025070147372,montant,Montant au format français
+Q05,OV2025070147568,id_client,Identifiant client absent
+Q03,OV2025070147635,montant,Montant au format français
+Q02,OV2025070147779,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2025070147884,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025070147884,horodatage_operation,Horodatage absent
+Q01,OV2025070147931,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025070147991,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025070148017,montant,Montant au format français
+Q02,OV2025070148205,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2025070148229,montant,Montant au format français
+Q04,OV2025070148266,horodatage_operation,Horodatage absent
+Q01,OV2025070148319,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025070148327,montant,Montant au format français
+Q03,OV2025070148599,montant,Montant au format français
+Q03,OV2025070148655,montant,Montant au format français
+Q03,OV2025070148757,montant,Montant au format français
+Q02,OV2025070148866,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2025070148979,id_client,Identifiant client absent
+Q03,OV2025070149047,montant,Montant au format français
+Q01,OV2025070149059,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025070149059,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2025070149072,horodatage_operation,Horodatage absent
+Q01,OV2025070149116,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025070149228,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025070149278,id_client,Identifiant client absent
+Q01,OV2025070149288,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025070149327,horodatage_operation,Horodatage absent
+Q04,OV2025070149482,horodatage_operation,Horodatage absent
+Q03,OV2025070149580,montant,Montant au format français
+Q01,OV2025070149619,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025070149659,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025070149733,montant,Montant au format français
+Q04,OV2025070149811,horodatage_operation,Horodatage absent
+Q01,OV2025070149850,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025070149884,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2025070149964,id_client,Identifiant client absent
+Q04,OV2025070150015,horodatage_operation,Horodatage absent
+Q01,OV2025070150067,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025070150197,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025070150207,id_client,Identifiant client absent
+Q02,OV2025070150300,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2025070150301,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025070150352,id_client,Identifiant client absent
+Q01,OV2025070150393,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025070150509,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025070150590,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025070150673,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2025070150775,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025070150904,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025070150926,id_client,Identifiant client absent
+Q03,OV2025070150938,montant,Montant au format français
+Q01,OV2025070150976,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025070151046,montant,Montant au format français
+Q04,OV2025070151075,horodatage_operation,Horodatage absent
+Q02,OV2025070151110,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2025070151395,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025070151423,horodatage_operation,Horodatage absent
+Q04,OV2025070151653,horodatage_operation,Horodatage absent
+Q03,OV2025070151833,montant,Montant au format français
+Q01,OV2025070151890,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025070151903,montant,Montant au format français
+Q04,OV2025070151955,horodatage_operation,Horodatage absent
+Q03,OV2025070152168,montant,Montant au format français
+Q01,OV2025070152344,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025070152556,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025070152604,horodatage_operation,Horodatage absent
+Q05,OV2025070152642,id_client,Identifiant client absent
+Q05,OV2025070152715,id_client,Identifiant client absent
+Q01,OV2025070152753,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025070152949,montant,Montant au format français
+Q03,OV2025070153146,montant,Montant au format français
+Q01,OV2025070153201,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025070153280,montant,Montant au format français
+Q01,OV2025070153522,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025070153532,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025070153533,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025070153575,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025070153698,montant,Montant au format français
+Q02,OV2025070153702,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2025070153703,horodatage_operation,Horodatage absent
+Q05,OV2025080153711,id_client,Identifiant client absent
+Q01,OV2025080153792,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025080153802,id_client,Identifiant client absent
+Q03,OV2025080153809,montant,Montant au format français
+Q01,OV2025080153865,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025080154108,montant,Montant au format français
+Q03,OV2025080154123,montant,Montant au format français
+Q02,OV2025080154141,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2025080154143,montant,Montant au format français
+Q01,OV2025080154467,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025080154496,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025080154500,id_client,Identifiant client absent
+Q01,OV2025080154547,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025080154575,montant,Montant au format français
+Q02,OV2025080154594,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2025080154668,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025080154927,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025080155156,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025080155191,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2025080155207,montant,Montant au format français
+Q03,OV2025080155275,montant,Montant au format français
+Q04,OV2025080155611,horodatage_operation,Horodatage absent
+Q01,OV2025080155827,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025080155894,horodatage_operation,Horodatage absent
+Q01,OV2025080155951,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025080156146,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025080156498,montant,Montant au format français
+Q01,OV2025080156546,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025080156681,montant,Montant au format français
+Q05,OV2025080156968,id_client,Identifiant client absent
+Q01,OV2025080157012,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025080157103,montant,Montant au format français
+Q03,OV2025080157189,montant,Montant au format français
+Q03,OV2025080157215,montant,Montant au format français
+Q02,OV2025080157327,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2025080157327,montant,Montant au format français
+Q03,OV2025080157499,montant,Montant au format français
+Q03,OV2025080157534,montant,Montant au format français
+Q02,OV2025080157712,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2025080157728,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025080157941,id_client,Identifiant client absent
+Q04,OV2025080158079,horodatage_operation,Horodatage absent
+Q01,OV2025080158241,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025080158326,horodatage_operation,Horodatage absent
+Q05,OV2025080158528,id_client,Identifiant client absent
+Q01,OV2025080158581,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025080158815,horodatage_operation,Horodatage absent
+Q01,OV2025080158821,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025080158853,horodatage_operation,Horodatage absent
+Q04,OV2025080158910,horodatage_operation,Horodatage absent
+Q03,OV2025080159007,montant,Montant au format français
+Q02,OV2025080159118,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2025080159143,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025080159157,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2025080159499,montant,Montant au format français
+Q01,OV2025080159771,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025080159786,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2025080159907,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025080160104,horodatage_operation,Horodatage absent
+Q01,OV2025080160466,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025080160549,horodatage_operation,Horodatage absent
+Q03,OV2025080160630,montant,Montant au format français
+Q04,OV2025080160631,horodatage_operation,Horodatage absent
+Q03,OV2025080160680,montant,Montant au format français
+Q05,OV2025080160706,id_client,Identifiant client absent
+Q02,OV2025080160835,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2025080160874,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025080160944,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025080160968,id_client,Identifiant client absent
+Q01,OV2025080161070,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025090161270,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025090161300,horodatage_operation,Horodatage absent
+Q04,OV2025090161375,horodatage_operation,Horodatage absent
+Q02,OV2025090161539,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q02,OV2025090161719,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2025090161734,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025090161892,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2025090161925,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025090162034,montant,Montant au format français
+Q01,OV2025090162114,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025090162126,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025090162169,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025090162307,id_client,Identifiant client absent
+Q01,OV2025090162465,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025090162473,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025090162531,id_client,Identifiant client absent
+Q03,OV2025090162571,montant,Montant au format français
+Q03,OV2025090162620,montant,Montant au format français
+Q01,OV2025090162760,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025090162785,horodatage_operation,Horodatage absent
+Q05,OV2025090162994,id_client,Identifiant client absent
+Q01,OV2025090163041,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025090163043,montant,Montant au format français
+Q01,OV2025090163140,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025090163194,id_client,Identifiant client absent
+Q03,OV2025090163320,montant,Montant au format français
+Q03,OV2025090163375,montant,Montant au format français
+Q01,OV2025090163439,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025090163456,id_client,Identifiant client absent
+Q01,OV2025090163507,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025090163532,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025090163746,horodatage_operation,Horodatage absent
+Q01,OV2025090164128,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025090164256,montant,Montant au format français
+Q03,OV2025090164367,montant,Montant au format français
+Q01,OV2025090164571,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025090164622,montant,Montant au format français
+Q04,OV2025090164714,horodatage_operation,Horodatage absent
+Q01,OV2025090164742,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025090164754,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025090164823,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025090164863,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025090164982,horodatage_operation,Horodatage absent
+Q04,OV2025090165117,horodatage_operation,Horodatage absent
+Q04,OV2025090165343,horodatage_operation,Horodatage absent
+Q03,OV2025090165357,montant,Montant au format français
+Q04,OV2025090165469,horodatage_operation,Horodatage absent
+Q04,OV2025090165673,horodatage_operation,Horodatage absent
+Q04,OV2025090165871,horodatage_operation,Horodatage absent
+Q01,OV2025090166050,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025090166052,horodatage_operation,Horodatage absent
+Q04,OV2025090166214,horodatage_operation,Horodatage absent
+Q03,OV2025090166224,montant,Montant au format français
+Q02,OV2025090166246,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2025090166697,montant,Montant au format français
+Q04,OV2025090166816,horodatage_operation,Horodatage absent
+Q05,OV2025090166891,id_client,Identifiant client absent
+Q01,OV2025090166964,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025090167018,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025090167040,montant,Montant au format français
+Q01,OV2025090167171,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025090167239,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025090167287,horodatage_operation,Horodatage absent
+Q01,OV2025090167310,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025090167361,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2025090167417,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025090167443,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2025090167516,montant,Montant au format français
+Q04,OV2025090167545,horodatage_operation,Horodatage absent
+Q01,OV2025090167637,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025090167750,montant,Montant au format français
+Q02,OV2025090167827,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2025090168015,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025090168015,montant,Montant au format français
+Q02,OV2025090168296,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2025090168345,id_client,Identifiant client absent
+Q05,OV2025090168351,id_client,Identifiant client absent
+Q01,OV2025100168426,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025100168509,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025100168518,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025100168616,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025100168657,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025100168672,id_client,Identifiant client absent
+Q01,OV2025100168711,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025100168886,montant,Montant au format français
+Q01,OV2025100169081,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025100169183,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2025100169263,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025100169310,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025100169809,montant,Montant au format français
+Q01,OV2025100169973,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025100170014,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2025100170024,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025100170084,horodatage_operation,Horodatage absent
+Q03,OV2025100170105,montant,Montant au format français
+Q01,OV2025100170191,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025100170227,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025100170310,horodatage_operation,Horodatage absent
+Q01,OV2025100170353,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025100170433,horodatage_operation,Horodatage absent
+Q03,OV2025100170499,montant,Montant au format français
+Q04,OV2025100170637,horodatage_operation,Horodatage absent
+Q01,OV2025100170781,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025100170967,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025100171020,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025100171334,horodatage_operation,Horodatage absent
+Q01,OV2025100171389,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025100171470,horodatage_operation,Horodatage absent
+Q03,OV2025100171558,montant,Montant au format français
+Q05,OV2025100171719,id_client,Identifiant client absent
+Q01,OV2025100171748,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025100171798,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025100171815,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2025100171970,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025100172005,id_client,Identifiant client absent
+Q05,OV2025100172024,id_client,Identifiant client absent
+Q01,OV2025100172160,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025100172163,horodatage_operation,Horodatage absent
+Q05,OV2025100172213,id_client,Identifiant client absent
+Q04,OV2025100172226,horodatage_operation,Horodatage absent
+Q04,OV2025100172251,horodatage_operation,Horodatage absent
+Q01,OV2025100172313,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025100172323,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025100172356,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025100172405,montant,Montant au format français
+Q01,OV2025100172517,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025100172580,montant,Montant au format français
+Q01,OV2025100172657,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025100172822,montant,Montant au format français
+Q01,OV2025100172970,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025100172984,horodatage_operation,Horodatage absent
+Q05,OV2025100173092,id_client,Identifiant client absent
+Q01,OV2025100173124,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025100173130,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025100173199,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2025100173203,id_client,Identifiant client absent
+Q04,OV2025100173249,horodatage_operation,Horodatage absent
+Q04,OV2025100173293,horodatage_operation,Horodatage absent
+Q04,OV2025100173457,horodatage_operation,Horodatage absent
+Q01,OV2025100173594,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025100173730,montant,Montant au format français
+Q01,OV2025100173802,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025100173814,horodatage_operation,Horodatage absent
+Q01,OV2025100173903,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025100173962,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025100173989,id_client,Identifiant client absent
+Q03,OV2025100174060,montant,Montant au format français
+Q01,OV2025100174118,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025100174181,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025100174331,montant,Montant au format français
+Q01,OV2025100174611,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025100174766,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025100175012,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025100175017,horodatage_operation,Horodatage absent
+Q01,OV2025100175086,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025100175284,horodatage_operation,Horodatage absent
+Q01,OV2025100175453,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025100175484,id_client,Identifiant client absent
+Q01,OV2025100175498,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025100175516,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025110175961,montant,Montant au format français
+Q05,OV2025110175987,id_client,Identifiant client absent
+Q03,OV2025110175993,montant,Montant au format français
+Q01,OV2025110176019,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025110176125,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025110176245,horodatage_operation,Horodatage absent
+Q04,OV2025110176395,horodatage_operation,Horodatage absent
+Q03,OV2025110176396,montant,Montant au format français
+Q05,OV2025110176600,id_client,Identifiant client absent
+Q03,OV2025110176697,montant,Montant au format français
+Q02,OV2025110176832,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2025110176894,horodatage_operation,Horodatage absent
+Q05,OV2025110176995,id_client,Identifiant client absent
+Q01,OV2025110177146,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025110177187,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025110177266,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025110177339,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025110177365,horodatage_operation,Horodatage absent
+Q03,OV2025110177623,montant,Montant au format français
+Q02,OV2025110177795,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2025110177882,horodatage_operation,Horodatage absent
+Q01,OV2025110177906,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025110178047,montant,Montant au format français
+Q01,OV2025110178123,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025110178124,horodatage_operation,Horodatage absent
+Q02,OV2025110178217,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2025110178248,id_client,Identifiant client absent
+Q01,OV2025110178437,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025110178516,horodatage_operation,Horodatage absent
+Q03,OV2025110178529,montant,Montant au format français
+Q04,OV2025110178542,horodatage_operation,Horodatage absent
+Q01,OV2025110178749,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025110178880,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025110178993,id_client,Identifiant client absent
+Q01,OV2025110178998,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025110179139,horodatage_operation,Horodatage absent
+Q01,OV2025110179147,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025110179221,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025110179284,montant,Montant au format français
+Q03,OV2025110179380,montant,Montant au format français
+Q05,OV2025110179485,id_client,Identifiant client absent
+Q04,OV2025110179591,horodatage_operation,Horodatage absent
+Q01,OV2025110179657,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025110179671,montant,Montant au format français
+Q01,OV2025110179924,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025110179952,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025110179956,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025110179972,horodatage_operation,Horodatage absent
+Q03,OV2025110179973,montant,Montant au format français
+Q01,OV2025110180127,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025110180185,id_client,Identifiant client absent
+Q05,OV2025110180390,id_client,Identifiant client absent
+Q05,OV2025110180423,id_client,Identifiant client absent
+Q01,OV2025110180465,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025110180514,horodatage_operation,Horodatage absent
+Q04,OV2025110180653,horodatage_operation,Horodatage absent
+Q05,OV2025110180753,id_client,Identifiant client absent
+Q01,OV2025110180800,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025110181252,id_client,Identifiant client absent
+Q05,OV2025110181371,id_client,Identifiant client absent
+Q01,OV2025110181552,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025110181813,horodatage_operation,Horodatage absent
+Q05,OV2025110181898,id_client,Identifiant client absent
+Q04,OV2025110181959,horodatage_operation,Horodatage absent
+Q03,OV2025110182279,montant,Montant au format français
+Q03,OV2025110182408,montant,Montant au format français
+Q01,OV2025110182412,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025110182504,id_client,Identifiant client absent
+Q04,OV2025110182584,horodatage_operation,Horodatage absent
+Q02,OV2025110182601,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2025110182673,horodatage_operation,Horodatage absent
+Q01,OV2025110182689,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025110182737,id_client,Identifiant client absent
+Q05,OV2025110182829,id_client,Identifiant client absent
+Q03,OV2025110182875,montant,Montant au format français
+Q03,OV2025120183036,montant,Montant au format français
+Q04,OV2025120183080,horodatage_operation,Horodatage absent
+Q01,OV2025120183095,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025120183162,horodatage_operation,Horodatage absent
+Q01,OV2025120183205,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025120183231,montant,Montant au format français
+Q01,OV2025120183356,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025120183564,horodatage_operation,Horodatage absent
+Q02,OV2025120183591,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2025120183963,id_client,Identifiant client absent
+Q01,OV2025120184025,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025120184043,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025120184337,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2025120184466,montant,Montant au format français
+Q01,OV2025120184497,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025120184732,id_client,Identifiant client absent
+Q01,OV2025120184823,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025120184973,id_client,Identifiant client absent
+Q04,OV2025120185083,horodatage_operation,Horodatage absent
+Q05,OV2025120185191,id_client,Identifiant client absent
+Q03,OV2025120185297,montant,Montant au format français
+Q01,OV2025120185315,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025120185395,montant,Montant au format français
+Q01,OV2025120185464,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025120185592,id_client,Identifiant client absent
+Q01,OV2025120185603,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025120185609,horodatage_operation,Horodatage absent
+Q03,OV2025120185686,montant,Montant au format français
+Q01,OV2025120185733,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025120185815,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2025120185914,id_client,Identifiant client absent
+Q05,OV2025120185962,id_client,Identifiant client absent
+Q05,OV2025120186054,id_client,Identifiant client absent
+Q02,OV2025120186320,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2025120186350,horodatage_operation,Horodatage absent
+Q05,OV2025120186364,id_client,Identifiant client absent
+Q03,OV2025120186373,montant,Montant au format français
+Q01,OV2025120186410,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025120186516,id_client,Identifiant client absent
+Q02,OV2025120186547,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2025120186574,montant,Montant au format français
+Q03,OV2025120186629,montant,Montant au format français
+Q01,OV2025120186724,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025120186817,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2025120186834,montant,Montant au format français
+Q05,OV2025120186897,id_client,Identifiant client absent
+Q01,OV2025120186929,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025120187068,montant,Montant au format français
+Q01,OV2025120187107,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025120187137,id_client,Identifiant client absent
+Q05,OV2025120187156,id_client,Identifiant client absent
+Q02,OV2025120187163,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2025120187215,horodatage_operation,Horodatage absent
+Q02,OV2025120187223,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2025120187294,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025120187296,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025120187330,montant,Montant au format français
+Q01,OV2025120187346,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2025120187558,id_client,Identifiant client absent
+Q03,OV2025120187576,montant,Montant au format français
+Q02,OV2025120187784,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2025120187804,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2025120187805,horodatage_operation,Horodatage absent
+Q02,OV2025120187900,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2025120188195,montant,Montant au format français
+Q04,OV2025120188232,horodatage_operation,Horodatage absent
+Q04,OV2025120188376,horodatage_operation,Horodatage absent
+Q01,OV2025120188410,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025120188466,montant,Montant au format français
+Q01,OV2025120188471,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025120188516,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025120188729,montant,Montant au format français
+Q01,OV2025120189354,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025120189414,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025120189605,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025120189636,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2025120189687,horodatage_operation,Horodatage absent
+Q04,OV2025120189718,horodatage_operation,Horodatage absent
+Q03,OV2025120189747,montant,Montant au format français
+Q01,OV2025120189780,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2025120189843,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2025120189994,montant,Montant au format français
+Q01,OV2025120190091,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2025120190169,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2026010190489,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026010191020,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026010191158,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2026010191177,horodatage_operation,Horodatage absent
+Q04,OV2026010191377,horodatage_operation,Horodatage absent
+Q03,OV2026010191485,montant,Montant au format français
+Q01,OV2026010191501,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2026010191538,horodatage_operation,Horodatage absent
+Q03,OV2026010191539,montant,Montant au format français
+Q02,OV2026010191666,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2026010191812,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026010191832,montant,Montant au format français
+Q05,OV2026010191916,id_client,Identifiant client absent
+Q01,OV2026010191976,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026010191996,id_client,Identifiant client absent
+Q04,OV2026010192341,horodatage_operation,Horodatage absent
+Q02,OV2026010192447,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2026010192545,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2026010192575,horodatage_operation,Horodatage absent
+Q01,OV2026010192674,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026010192915,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026010193457,id_client,Identifiant client absent
+Q01,OV2026010193520,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026010193694,montant,Montant au format français
+Q01,OV2026010193774,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026010193795,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026010193828,montant,Montant au format français
+Q05,OV2026010194149,id_client,Identifiant client absent
+Q01,OV2026010194298,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2026010194398,horodatage_operation,Horodatage absent
+Q04,OV2026010194501,horodatage_operation,Horodatage absent
+Q01,OV2026010194776,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026010194856,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026010194894,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026010194968,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2026010195038,horodatage_operation,Horodatage absent
+Q03,OV2026010195062,montant,Montant au format français
+Q04,OV2026010195148,horodatage_operation,Horodatage absent
+Q05,OV2026010195153,id_client,Identifiant client absent
+Q03,OV2026010195205,montant,Montant au format français
+Q02,OV2026010195427,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2026010195695,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026010195740,montant,Montant au format français
+Q03,OV2026010195922,montant,Montant au format français
+Q01,OV2026010195986,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026010196118,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026010196131,id_client,Identifiant client absent
+Q04,OV2026010196544,horodatage_operation,Horodatage absent
+Q05,OV2026010196732,id_client,Identifiant client absent
+Q02,OV2026010196807,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2026010196863,montant,Montant au format français
+Q05,OV2026010196907,id_client,Identifiant client absent
+Q04,OV2026010197136,horodatage_operation,Horodatage absent
+Q05,OV2026010197208,id_client,Identifiant client absent
+Q04,OV2026010197220,horodatage_operation,Horodatage absent
+Q01,OV2026010197407,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2026020197701,horodatage_operation,Horodatage absent
+Q01,OV2026020197916,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026020198066,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026020198087,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026020198142,montant,Montant au format français
+Q01,OV2026020198181,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026020198226,id_client,Identifiant client absent
+Q04,OV2026020198292,horodatage_operation,Horodatage absent
+Q01,OV2026020198420,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026020198484,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2026020198550,horodatage_operation,Horodatage absent
+Q05,OV2026020198680,id_client,Identifiant client absent
+Q05,OV2026020198840,id_client,Identifiant client absent
+Q01,OV2026020198968,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026020199043,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2026020199211,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026020199568,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026020199600,montant,Montant au format français
+Q01,OV2026020199729,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026020199786,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026020199936,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2026020200334,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026020200388,id_client,Identifiant client absent
+Q04,OV2026020200461,horodatage_operation,Horodatage absent
+Q01,OV2026020200470,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026020200673,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026020200840,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026020200985,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2026020201129,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026020201320,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q02,OV2026020201707,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2026020201799,montant,Montant au format français
+Q01,OV2026020201863,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026020201912,montant,Montant au format français
+Q01,OV2026020202056,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026020202117,id_client,Identifiant client absent
+Q03,OV2026020202317,montant,Montant au format français
+Q01,OV2026020202331,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026020202389,id_client,Identifiant client absent
+Q04,OV2026020202422,horodatage_operation,Horodatage absent
+Q01,OV2026020202430,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026020202463,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026020202634,montant,Montant au format français
+Q02,OV2026020202650,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2026020202686,id_client,Identifiant client absent
+Q01,OV2026020202716,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2026020202895,horodatage_operation,Horodatage absent
+Q03,OV2026020202914,montant,Montant au format français
+Q03,OV2026020202969,montant,Montant au format français
+Q03,OV2026020203057,montant,Montant au format français
+Q01,OV2026020203083,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2026020203199,horodatage_operation,Horodatage absent
+Q03,OV2026020203251,montant,Montant au format français
+Q03,OV2026020203370,montant,Montant au format français
+Q01,OV2026020203436,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026020203442,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2026020203442,horodatage_operation,Horodatage absent
+Q01,OV2026020203546,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026020203707,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026020204059,montant,Montant au format français
+Q01,OV2026030204465,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026030204492,id_client,Identifiant client absent
+Q01,OV2026030204532,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026030204660,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026030204674,montant,Montant au format français
+Q02,OV2026030204736,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2026030205035,horodatage_operation,Horodatage absent
+Q02,OV2026030205050,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2026030205252,horodatage_operation,Horodatage absent
+Q01,OV2026030205319,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026030205397,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026030205739,montant,Montant au format français
+Q01,OV2026030206083,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026030206140,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026030206146,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2026030206194,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026030206199,id_client,Identifiant client absent
+Q05,OV2026030206404,id_client,Identifiant client absent
+Q05,OV2026030206425,id_client,Identifiant client absent
+Q02,OV2026030206491,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2026030206635,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026030206733,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026030206742,montant,Montant au format français
+Q05,OV2026030206749,id_client,Identifiant client absent
+Q05,OV2026030206767,id_client,Identifiant client absent
+Q03,OV2026030206925,montant,Montant au format français
+Q04,OV2026030207144,horodatage_operation,Horodatage absent
+Q03,OV2026030207199,montant,Montant au format français
+Q04,OV2026030207247,horodatage_operation,Horodatage absent
+Q02,OV2026030207302,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2026030207402,montant,Montant au format français
+Q04,OV2026030207416,horodatage_operation,Horodatage absent
+Q01,OV2026030207438,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026030207477,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2026030207505,montant,Montant au format français
+Q05,OV2026030207585,id_client,Identifiant client absent
+Q01,OV2026030207606,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026030207624,id_client,Identifiant client absent
+Q04,OV2026030207694,horodatage_operation,Horodatage absent
+Q01,OV2026030207715,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026030207739,montant,Montant au format français
+Q05,OV2026030207743,id_client,Identifiant client absent
+Q01,OV2026030207777,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026030207795,montant,Montant au format français
+Q03,OV2026030207851,montant,Montant au format français
+Q03,OV2026030208047,montant,Montant au format français
+Q05,OV2026030208284,id_client,Identifiant client absent
+Q04,OV2026030208400,horodatage_operation,Horodatage absent
+Q01,OV2026030208411,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2026030208433,horodatage_operation,Horodatage absent
+Q04,OV2026030208561,horodatage_operation,Horodatage absent
+Q01,OV2026030208736,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026030208767,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2026030208799,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2026030208839,horodatage_operation,Horodatage absent
+Q05,OV2026030208902,id_client,Identifiant client absent
+Q01,OV2026030208988,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026030209103,id_client,Identifiant client absent
+Q05,OV2026030209229,id_client,Identifiant client absent
+Q01,OV2026030209256,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026030209326,montant,Montant au format français
+Q04,OV2026030209365,horodatage_operation,Horodatage absent
+Q05,OV2026030209556,id_client,Identifiant client absent
+Q01,OV2026030209699,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026030209714,id_client,Identifiant client absent
+Q03,OV2026030209724,montant,Montant au format français
+Q01,OV2026030209825,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026030209904,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026030209975,montant,Montant au format français
+Q03,OV2026030210244,montant,Montant au format français
+Q01,OV2026030210278,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026030210292,id_client,Identifiant client absent
+Q01,OV2026030210312,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026030210371,montant,Montant au format français
+Q01,OV2026030210391,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026030210616,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2026030210747,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2026030210866,horodatage_operation,Horodatage absent
+Q01,OV2026030210903,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026030211138,id_client,Identifiant client absent
+Q03,OV2026030211170,montant,Montant au format français
+Q04,OV2026030211295,horodatage_operation,Horodatage absent
+Q01,OV2026030211406,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026030211537,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026030211563,montant,Montant au format français
+Q04,OV2026030211585,horodatage_operation,Horodatage absent
+Q02,OV2026040211645,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2026040211648,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026040211674,id_client,Identifiant client absent
+Q03,OV2026040211779,montant,Montant au format français
+Q05,OV2026040211906,id_client,Identifiant client absent
+Q01,OV2026040212016,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026040212046,id_client,Identifiant client absent
+Q01,OV2026040212156,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026040212162,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026040212195,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026040212200,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2026040212230,id_client,Identifiant client absent
+Q04,OV2026040212237,horodatage_operation,Horodatage absent
+Q05,OV2026040212295,id_client,Identifiant client absent
+Q01,OV2026040212348,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026040212404,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026040212712,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026040212847,id_client,Identifiant client absent
+Q05,OV2026040212878,id_client,Identifiant client absent
+Q02,OV2026040212937,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2026040213042,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026040213087,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026040213123,id_client,Identifiant client absent
+Q04,OV2026040213339,horodatage_operation,Horodatage absent
+Q01,OV2026040213425,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026040213428,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026040213435,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2026040213550,montant,Montant au format français
+Q01,OV2026040213657,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026040213851,montant,Montant au format français
+Q01,OV2026040213882,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026040213894,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2026040213988,id_client,Identifiant client absent
+Q04,OV2026040214005,horodatage_operation,Horodatage absent
+Q01,OV2026040214015,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026040214055,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026040214081,montant,Montant au format français
+Q04,OV2026040214164,horodatage_operation,Horodatage absent
+Q01,OV2026040214225,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026040214228,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2026040214567,horodatage_operation,Horodatage absent
+Q01,OV2026040214657,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2026040214846,horodatage_operation,Horodatage absent
+Q04,OV2026040214918,horodatage_operation,Horodatage absent
+Q03,OV2026040214985,montant,Montant au format français
+Q04,OV2026040215032,horodatage_operation,Horodatage absent
+Q02,OV2026040215056,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2026040215255,id_client,Identifiant client absent
+Q01,OV2026040215404,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026040215496,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026040215523,montant,Montant au format français
+Q01,OV2026040215593,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2026040215676,horodatage_operation,Horodatage absent
+Q04,OV2026040216094,horodatage_operation,Horodatage absent
+Q03,OV2026040216104,montant,Montant au format français
+Q04,OV2026040216105,horodatage_operation,Horodatage absent
+Q02,OV2026040216117,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2026040216300,id_client,Identifiant client absent
+Q05,OV2026040216412,id_client,Identifiant client absent
+Q01,OV2026040216466,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2026040216564,horodatage_operation,Horodatage absent
+Q01,OV2026040216663,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026040216770,montant,Montant au format français
+Q05,OV2026040217057,id_client,Identifiant client absent
+Q03,OV2026040217249,montant,Montant au format français
+Q02,OV2026040217352,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2026040217398,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2026040217517,horodatage_operation,Horodatage absent
+Q02,OV2026040217599,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2026040217737,montant,Montant au format français
+Q01,OV2026040217807,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026040217866,montant,Montant au format français
+Q01,OV2026040217937,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026040218319,montant,Montant au format français
+Q05,OV2026040218326,id_client,Identifiant client absent
+Q05,OV2026040218454,id_client,Identifiant client absent
+Q03,OV2026040218560,montant,Montant au format français
+Q01,OV2026040218587,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026040218601,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026040218605,id_client,Identifiant client absent
+Q05,OV2026040218609,id_client,Identifiant client absent
+Q01,OV2026040218704,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026040218709,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2026050218980,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026050219062,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026050219080,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026050219230,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2026050219689,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026050219784,id_client,Identifiant client absent
+Q03,OV2026050220048,montant,Montant au format français
+Q03,OV2026050220231,montant,Montant au format français
+Q01,OV2026050220391,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026050220444,montant,Montant au format français
+Q03,OV2026050220511,montant,Montant au format français
+Q04,OV2026050220567,horodatage_operation,Horodatage absent
+Q04,OV2026050220651,horodatage_operation,Horodatage absent
+Q05,OV2026050220656,id_client,Identifiant client absent
+Q03,OV2026050220779,montant,Montant au format français
+Q05,OV2026050221066,id_client,Identifiant client absent
+Q05,OV2026050221121,id_client,Identifiant client absent
+Q05,OV2026050221144,id_client,Identifiant client absent
+Q03,OV2026050221178,montant,Montant au format français
+Q01,OV2026050221437,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026050221773,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2026050221774,horodatage_operation,Horodatage absent
+Q04,OV2026050221931,horodatage_operation,Horodatage absent
+Q05,OV2026050222128,id_client,Identifiant client absent
+Q02,OV2026050222410,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2026050222519,montant,Montant au format français
+Q04,OV2026050222694,horodatage_operation,Horodatage absent
+Q04,OV2026050222765,horodatage_operation,Horodatage absent
+Q01,OV2026050222820,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026050222859,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2026050222941,horodatage_operation,Horodatage absent
+Q03,OV2026050222970,montant,Montant au format français
+Q01,OV2026050223213,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026050223281,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026050223314,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2026050223379,horodatage_operation,Horodatage absent
+Q01,OV2026050223479,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026050223576,montant,Montant au format français
+Q04,OV2026050223798,horodatage_operation,Horodatage absent
+Q04,OV2026050223874,horodatage_operation,Horodatage absent
+Q05,OV2026050223999,id_client,Identifiant client absent
+Q05,OV2026050224006,id_client,Identifiant client absent
+Q05,OV2026050224050,id_client,Identifiant client absent
+Q03,OV2026050224080,montant,Montant au format français
+Q02,OV2026050224197,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2026050224259,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026050224342,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026050224408,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026050224423,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2026050224523,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026050224561,montant,Montant au format français
+Q01,OV2026050224777,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026050224789,id_client,Identifiant client absent
+Q04,OV2026050225001,horodatage_operation,Horodatage absent
+Q04,OV2026050225040,horodatage_operation,Horodatage absent
+Q01,OV2026050225066,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026050225099,montant,Montant au format français
+Q01,OV2026050225147,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026050225249,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2026050225376,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2026050225422,horodatage_operation,Horodatage absent
+Q04,OV2026050225478,horodatage_operation,Horodatage absent
+Q03,OV2026050225680,montant,Montant au format français
+Q01,OV2026050225696,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026050225754,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2026050225782,montant,Montant au format français
+Q03,OV2026050225815,montant,Montant au format français
+Q01,OV2026050225859,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026050225886,montant,Montant au format français
+Q05,OV2026050225985,id_client,Identifiant client absent
+Q01,OV2026050226087,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026060226150,montant,Montant au format français
+Q03,OV2026060226373,montant,Montant au format français
+Q01,OV2026060226393,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2026060226415,horodatage_operation,Horodatage absent
+Q01,OV2026060226497,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026060226583,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026060226586,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026060226718,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2026060226767,horodatage_operation,Horodatage absent
+Q01,OV2026060226804,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026060227006,montant,Montant au format français
+Q01,OV2026060227028,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026060227133,id_client,Identifiant client absent
+Q01,OV2026060227401,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026060227452,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2026060227539,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026060227600,id_client,Identifiant client absent
+Q05,OV2026060227618,id_client,Identifiant client absent
+Q01,OV2026060227788,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026060227817,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026060227898,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2026060228007,horodatage_operation,Horodatage absent
+Q04,OV2026060228018,horodatage_operation,Horodatage absent
+Q03,OV2026060228028,montant,Montant au format français
+Q05,OV2026060228283,id_client,Identifiant client absent
+Q01,OV2026060228387,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2026060228516,horodatage_operation,Horodatage absent
+Q01,OV2026060228609,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026060228720,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2026060228801,horodatage_operation,Horodatage absent
+Q05,OV2026060228846,id_client,Identifiant client absent
+Q01,OV2026060228914,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026060228988,montant,Montant au format français
+Q01,OV2026060229109,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026060229185,id_client,Identifiant client absent
+Q03,OV2026060229222,montant,Montant au format français
+Q01,OV2026060229332,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026060229422,montant,Montant au format français
+Q03,OV2026060229443,montant,Montant au format français
+Q04,OV2026060229640,horodatage_operation,Horodatage absent
+Q03,OV2026060229753,montant,Montant au format français
+Q04,OV2026060229882,horodatage_operation,Horodatage absent
+Q01,OV2026060230002,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026060230125,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026060230204,montant,Montant au format français
+Q01,OV2026060230429,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026060230549,id_client,Identifiant client absent
+Q03,OV2026060230634,montant,Montant au format français
+Q01,OV2026060230966,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026060231172,id_client,Identifiant client absent
+Q01,OV2026060231211,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026060231338,id_client,Identifiant client absent
+Q05,OV2026060231350,id_client,Identifiant client absent
+Q01,OV2026060231355,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026060231436,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026060231456,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026060231553,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026060231728,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026060231868,id_client,Identifiant client absent
+Q02,OV2026060232088,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2026060232277,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026060232278,montant,Montant au format français
+Q01,OV2026060232328,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026060232448,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026060232579,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026060233232,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026070233434,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2026070233547,horodatage_operation,Horodatage absent
+Q01,OV2026070233648,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026070233693,id_client,Identifiant client absent
+Q01,OV2026070233784,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026070233811,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026070233851,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2026070234308,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026070234365,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026070234500,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2026070234791,horodatage_operation,Horodatage absent
+Q01,OV2026070234803,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026070234845,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026070235065,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026070235328,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026070235340,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026070235350,montant,Montant au format français
+Q05,OV2026070235469,id_client,Identifiant client absent
+Q03,OV2026070235758,montant,Montant au format français
+Q02,OV2026070235906,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q02,OV2026070236046,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2026070236108,id_client,Identifiant client absent
+Q03,OV2026070236111,montant,Montant au format français
+Q01,OV2026070236163,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026070236253,id_client,Identifiant client absent
+Q05,OV2026070236427,id_client,Identifiant client absent
+Q01,OV2026070236619,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026070236719,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026070236828,montant,Montant au format français
+Q01,OV2026070236889,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026070236964,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2026070237113,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026070237159,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2026070237367,id_client,Identifiant client absent
+Q03,OV2026070237392,montant,Montant au format français
+Q01,OV2026070237606,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026070237701,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2026070237833,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026070238025,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026070238467,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026070238611,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2026070238678,horodatage_operation,Horodatage absent
+Q01,OV2026070238758,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026070238868,id_client,Identifiant client absent
+Q03,OV2026070238905,montant,Montant au format français
+Q04,OV2026070238918,horodatage_operation,Horodatage absent
+Q02,OV2026070239038,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2026070239606,id_client,Identifiant client absent
+Q01,OV2026070240069,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026070240166,id_client,Identifiant client absent
+Q01,OV2026070240233,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2026070240303,horodatage_operation,Horodatage absent
+Q04,OV2026070240426,horodatage_operation,Horodatage absent
+Q01,OV2026070240463,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2026070240758,horodatage_operation,Horodatage absent
+Q05,OV2026070240779,id_client,Identifiant client absent
+Q05,OV2026080240836,id_client,Identifiant client absent
+Q02,OV2026080240951,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2026080240970,horodatage_operation,Horodatage absent
+Q03,OV2026080241012,montant,Montant au format français
+Q04,OV2026080241029,horodatage_operation,Horodatage absent
+Q05,OV2026080241097,id_client,Identifiant client absent
+Q05,OV2026080241124,id_client,Identifiant client absent
+Q01,OV2026080241186,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026080241228,montant,Montant au format français
+Q04,OV2026080241309,horodatage_operation,Horodatage absent
+Q01,OV2026080241559,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026080241760,montant,Montant au format français
+Q03,OV2026080241851,montant,Montant au format français
+Q05,OV2026080241914,id_client,Identifiant client absent
+Q01,OV2026080241916,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026080241989,montant,Montant au format français
+Q02,OV2026080241997,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2026080242248,horodatage_operation,Horodatage absent
+Q03,OV2026080242255,montant,Montant au format français
+Q03,OV2026080242314,montant,Montant au format français
+Q03,OV2026080242339,montant,Montant au format français
+Q04,OV2026080242363,horodatage_operation,Horodatage absent
+Q03,OV2026080242688,montant,Montant au format français
+Q02,OV2026080242943,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2026080243034,id_client,Identifiant client absent
+Q05,OV2026080243362,id_client,Identifiant client absent
+Q03,OV2026080243485,montant,Montant au format français
+Q01,OV2026080243508,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026080243546,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026080243950,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026080244095,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026080244106,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026080244171,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2026080244245,horodatage_operation,Horodatage absent
+Q01,OV2026080244485,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026080244575,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026080244610,montant,Montant au format français
+Q03,OV2026080244665,montant,Montant au format français
+Q05,OV2026080244699,id_client,Identifiant client absent
+Q05,OV2026080244720,id_client,Identifiant client absent
+Q02,OV2026080244728,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2026080244960,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026080244997,montant,Montant au format français
+Q03,OV2026080245007,montant,Montant au format français
+Q02,OV2026080245112,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2026080245234,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026080245265,id_client,Identifiant client absent
+Q01,OV2026080245465,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026080245494,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026080245678,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026080245865,montant,Montant au format français
+Q01,OV2026080245960,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2026080246037,horodatage_operation,Horodatage absent
+Q05,OV2026080246397,id_client,Identifiant client absent
+Q04,OV2026080246516,horodatage_operation,Horodatage absent
+Q03,OV2026080246574,montant,Montant au format français
+Q04,OV2026080246620,horodatage_operation,Horodatage absent
+Q02,OV2026080246709,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2026080246981,montant,Montant au format français
+Q01,OV2026080247060,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2026080247110,horodatage_operation,Horodatage absent
+Q05,OV2026080247189,id_client,Identifiant client absent
+Q05,OV2026080247196,id_client,Identifiant client absent
+Q01,OV2026080247273,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026080247276,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2026080247287,montant,Montant au format français
+Q05,OV2026080247475,id_client,Identifiant client absent
+Q01,OV2026080247500,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2026080247683,horodatage_operation,Horodatage absent
+Q03,OV2026080247798,montant,Montant au format français
+Q03,OV2026080247866,montant,Montant au format français
+Q04,OV2026090248188,horodatage_operation,Horodatage absent
+Q04,OV2026090248220,horodatage_operation,Horodatage absent
+Q02,OV2026090248307,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2026090248308,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026090248658,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026090248781,montant,Montant au format français
+Q04,OV2026090248923,horodatage_operation,Horodatage absent
+Q05,OV2026090249086,id_client,Identifiant client absent
+Q01,OV2026090249407,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026090249427,id_client,Identifiant client absent
+Q03,OV2026090249576,montant,Montant au format français
+Q01,OV2026090249597,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026090249628,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026090249787,montant,Montant au format français
+Q01,OV2026090249798,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026090250123,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2026090250153,id_client,Identifiant client absent
+Q01,OV2026090250193,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026090250236,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026090250297,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2026090250378,id_client,Identifiant client absent
+Q04,OV2026090250724,horodatage_operation,Horodatage absent
+Q04,OV2026090250827,horodatage_operation,Horodatage absent
+Q04,OV2026090250887,horodatage_operation,Horodatage absent
+Q01,OV2026090250913,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026090250931,id_client,Identifiant client absent
+Q03,OV2026090251134,montant,Montant au format français
+Q02,OV2026090251258,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q04,OV2026090251375,horodatage_operation,Horodatage absent
+Q05,OV2026090251748,id_client,Identifiant client absent
+Q03,OV2026090251773,montant,Montant au format français
+Q01,OV2026090251860,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026090251870,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026090251951,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026090251963,montant,Montant au format français
+Q03,OV2026090252004,montant,Montant au format français
+Q01,OV2026090252045,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2026090252045,horodatage_operation,Horodatage absent
+Q03,OV2026090252046,montant,Montant au format français
+Q03,OV2026090252122,montant,Montant au format français
+Q01,OV2026090252337,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026090252365,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026090252448,id_client,Identifiant client absent
+Q01,OV2026090252530,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026090252531,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026090252577,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026090252640,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2026090252754,id_client,Identifiant client absent
+Q05,OV2026090252768,id_client,Identifiant client absent
+Q03,OV2026090253215,montant,Montant au format français
+Q01,OV2026090253254,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2026090253319,horodatage_operation,Horodatage absent
+Q01,OV2026090253464,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026090253511,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2026090253546,montant,Montant au format français
+Q01,OV2026090253680,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026090253906,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2026090253952,montant,Montant au format français
+Q03,OV2026090254104,montant,Montant au format français
+Q05,OV2026090254111,id_client,Identifiant client absent
+Q01,OV2026090254133,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026090254307,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026090254398,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026090254406,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026090254410,id_client,Identifiant client absent
+Q05,OV2026090254448,id_client,Identifiant client absent
+Q05,OV2026090254533,id_client,Identifiant client absent
+Q02,OV2026090254726,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2026090254777,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026090254854,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026090254914,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026090254966,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2026090255116,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026090255182,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026090255193,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2026090255269,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026100255412,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2026100255436,horodatage_operation,Horodatage absent
+Q01,OV2026100255454,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2026100255574,horodatage_operation,Horodatage absent
+Q03,OV2026100255802,montant,Montant au format français
+Q03,OV2026100255883,montant,Montant au format français
+Q05,OV2026100256085,id_client,Identifiant client absent
+Q01,OV2026100256238,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026100256263,montant,Montant au format français
+Q01,OV2026100256306,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026100256362,id_client,Identifiant client absent
+Q03,OV2026100256485,montant,Montant au format français
+Q05,OV2026100256531,id_client,Identifiant client absent
+Q05,OV2026100256687,id_client,Identifiant client absent
+Q02,OV2026100257058,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2026100257109,montant,Montant au format français
+Q01,OV2026100257142,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026100257280,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026100257448,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026100257519,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026100257535,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026100257732,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026100258134,id_client,Identifiant client absent
+Q04,OV2026100258142,horodatage_operation,Horodatage absent
+Q05,OV2026100258203,id_client,Identifiant client absent
+Q01,OV2026100258204,id_operation,Doublon technique (ligne rechargée deux fois)
+Q05,OV2026100258297,id_client,Identifiant client absent
+Q02,OV2026100258485,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q02,OV2026100258600,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2026100258688,id_client,Identifiant client absent
+Q01,OV2026100258753,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026100258847,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026100258876,montant,Montant au format français
+Q04,OV2026100258928,horodatage_operation,Horodatage absent
+Q01,OV2026100258968,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026100259106,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026100259186,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026100259260,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q05,OV2026100259527,id_client,Identifiant client absent
+Q01,OV2026100259585,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026100259726,montant,Montant au format français
+Q04,OV2026100259895,horodatage_operation,Horodatage absent
+Q02,OV2026100259918,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q03,OV2026100260088,montant,Montant au format français
+Q03,OV2026100260234,montant,Montant au format français
+Q01,OV2026100260368,id_operation,Doublon technique (ligne rechargée deux fois)
+Q04,OV2026100260551,horodatage_operation,Horodatage absent
+Q03,OV2026100260997,montant,Montant au format français
+Q01,OV2026100261018,id_operation,Doublon technique (ligne rechargée deux fois)
+Q02,OV2026100261087,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2026100261136,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026100261157,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026100261307,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026100261467,montant,Montant au format français
+Q04,OV2026100261510,horodatage_operation,Horodatage absent
+Q01,OV2026100261582,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026100261632,montant,Montant au format français
+Q01,OV2026100262105,id_operation,Doublon technique (ligne rechargée deux fois)
+Q03,OV2026100262198,montant,Montant au format français
+Q03,OV2026100262402,montant,Montant au format français
+Q02,OV2026100262451,iban_beneficiaire,IBAN bénéficiaire tronqué
+Q01,OV2026100262566,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026100262746,id_operation,Doublon technique (ligne rechargée deux fois)
+Q01,OV2026100262755,id_operation,Doublon technique (ligne rechargée deux fois)

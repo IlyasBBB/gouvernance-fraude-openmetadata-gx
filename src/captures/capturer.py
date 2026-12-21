@@ -43,6 +43,12 @@ CAPTURES = [
     (16, "p1_vue_entrainement_pseudonymisee", f"/table/{BASE}.ia.v_entrainement_cartes/schema", "VariableModele"),
     (17, "p1_porte_qualite_cartes", f"/table/{BASE}.operations.v_operations_cartes_controle/profiler/data-quality", "Q1 · Montant"),
     (18, "p1_glossaire_mode_parallele", "/glossary/Monetique_et_fraude.Mode_parallele", "parallèle"),
+    # phase 2 : virements instantanés et banque mobile
+    (19, "p2_registre_modele_canaux", "/mlmodel/registre_ia_banque.scoring_fraude_canaux", "Scoring fraude virements et mobile"),
+    (20, "p2_lineage_modele_canaux", "/mlmodel/registre_ia_banque.scoring_fraude_canaux/lineage", "scores_deploiement", "lineage"),
+    (21, "p2_porte_qualite_canaux", f"/table/{BASE}.operations.v_operations_canaux_controle/profiler/data-quality", "V1 · Montant"),
+    (22, "p2_tags_iban_beneficiaire", f"/table/{BASE}.operations.operations_canaux/schema", "adresse_ip", "filtre_iban"),
+    (23, "p2_glossaire_compte_mule", "/glossary/Monetique_et_fraude.Compte_mule", "mule"),
 ]
 
 
@@ -78,6 +84,11 @@ def main(choix):
                 page.wait_for_timeout(1200)
                 page.evaluate("""() => { const t = [...document.querySelectorAll('*')].find(e => e.childElementCount === 0
                                  && e.textContent.trim() === 'ratio_montant_habituel'); if (t) t.scrollIntoView(); }""")
+                page.wait_for_timeout(500)
+            if reglage == ["filtre_iban"]:   # n'affiche que les colonnes IBAN et leurs tags
+                page.get_by_placeholder("Trouver dans la table").first.fill("iban")
+                page.wait_for_timeout(2500)
+                page.evaluate("() => window.scrollBy(0, 650)")
                 page.wait_for_timeout(500)
             if reglage == ["lineage"]:     # masque la mini-carte et agrandit le graphe
                 page.add_style_tag(content=".react-flow__minimap { display: none !important; }")

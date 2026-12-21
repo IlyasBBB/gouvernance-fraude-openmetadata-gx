@@ -2,7 +2,8 @@
 
 L'action de publication nomme un cas d'après l'expectation (« expect_column_values_to_match_regex ») : on ne sait
 pas lequel est R3, R4 ou R5. Ce script relie chaque cas à sa règle : config/qualite/regles.yaml pour la phase 0
-(vues des transactions), config/phase1/regles_qualite_cartes.yaml pour la porte qualité de la phase 1 (vues cartes).
+(vues des transactions), config/phase1/regles_qualite_cartes.yaml pour la porte qualité de la phase 1 (vues cartes),
+config/phase2/regles_qualite_canaux.yaml pour celle de la phase 2 (virements instantanés et paiements mobiles).
 """
 import json
 import re
@@ -25,11 +26,17 @@ LIBELLES = {
     "Q4": "Horodatage au format AAAA-MM-JJ HH:MM:SS", "Q5": "Montant au format 1234.56", "Q6": "Clé de Luhn de la carte juste",
     "Q7": "Code pays en deux majuscules", "Q8": "Identifiant d'opération unique",
     "E1": "Fraude rattachée à une opération connue", "E2": "Fraude confirmée après l'opération",
+    # phase 2 : porte qualité des virements instantanés et paiements mobiles
+    "V1": "Montant renseigné", "V2": "Horodatage renseigné", "V3": "Client renseigné", "V4": "Montant au format 1234.56",
+    "V5": "IBAN bénéficiaire valide", "V6": "Identifiant d'opération unique", "V7": "Horodatage au format AAAA-MM-JJ HH:MM:SS",
+    "V8": "Type d'opération connu", "S1": "Client retrouvé parmi les porteurs de carte",
 }
 # table contrôlée -> (règles, périmètre affiché)
 PHASE0 = {"v_transactions_typees": "données reçues", "v_transactions_controle": "données corrigées"}
 PHASE1 = {"v_operations_cartes_typees": "phase 1, données reçues", "v_operations_cartes_controle": "phase 1, données corrigées",
           "v_etiquettes_cartes_brutes": "phase 1, étiquettes reçues", "v_etiquettes_cartes_controle": "phase 1, étiquettes corrigées"}
+PHASE2 = {"v_operations_canaux_typees": "phase 2, données reçues", "v_operations_canaux_controle": "phase 2, données corrigées",
+          "v_rapprochement_canaux": "phase 2, rapprochement des silos"}
 
 
 def serpent(nom):
@@ -41,6 +48,8 @@ def main():
     p1 = yaml.safe_load(open(RACINE / "config" / "phase1" / "regles_qualite_cartes.yaml", encoding="utf-8"))
     cles = {"phase0": {(r.get("colonne"), serpent(r["expectation"])): r for r in socle},
             "phase1": {(r.get("colonne"), serpent(r["expectation"])): r for r in p1["operations"] + p1["etiquettes"]}}
+    p2 = yaml.safe_load(open(RACINE / "config" / "phase2" / "regles_qualite_canaux.yaml", encoding="utf-8"))
+    cles["phase2"] = {(r.get("colonne"), serpent(r["expectation"])): r for r in p2["operations"] + p2["rapprochement"]}
     h = entetes()
     cas = requests.get(f"{OM}/dataQuality/testCases", headers=h, params={"limit": 1000}).json()["data"]
     n = 0
@@ -53,6 +62,8 @@ def main():
             r, perimetre = cles["phase0"].get((colonne, type_)), PHASE0[table]
         elif table in PHASE1:
             r, perimetre = cles["phase1"].get((colonne, type_)), PHASE1[table]
+        elif table in PHASE2:
+            r, perimetre = cles["phase2"].get((colonne, type_)), PHASE2[table]
         else:
             continue
         if not r:

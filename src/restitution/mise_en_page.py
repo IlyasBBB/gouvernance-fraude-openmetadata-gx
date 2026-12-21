@@ -160,7 +160,7 @@ ul, ol {{ margin: 0 0 2.6mm; padding-left: 6mm; }}
 li {{ margin-bottom: 1.2mm; }}
 code {{ font-family: Consolas, "Cascadia Mono", monospace; font-size: 9pt; color: #2B2B2B; hyphens: none; }}
 pre {{ font-family: Consolas, "Cascadia Mono", monospace; font-size: 8.6pt; line-height: 1.35; border: 0.5pt solid var(--filet);
-      padding: 3mm 4mm; white-space: pre-wrap; break-inside: avoid; text-align: left; }}
+      padding: 3mm 4mm; white-space: pre-wrap; break-inside: avoid; text-align: left !important; text-align-last: left !important; }}
 table {{ width: 100%; border-collapse: collapse; margin: 3mm 0 5mm; font-family: "Public Sans", sans-serif; font-size: 8.4pt;
         line-height: 1.35; text-align: left; hyphens: manual; }}
 table.garder {{ break-inside: avoid; }}

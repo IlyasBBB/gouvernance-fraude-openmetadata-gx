@@ -1,0 +1,7 @@
+# Variables ajoutées par la version 1.1 du modèle cartes (phase 2, condition C1 du comité IA de la phase 1).
+# Même format que config/phase1/variables.yaml ; la v1.1 lit les 21 variables de la v1.0 plus celles-ci.
+
+variables:
+  nb_operations_7j: {libelle: "Opérations de la carte dans les 7 jours précédents", sources: [carte_pseudo, horodatage_operation], famille: Cumul}
+  montant_7j: {libelle: "Montant dépensé avec la carte dans les 7 jours précédents", sources: [montant, carte_pseudo, horodatage_operation], famille: Cumul}
+  cumul_7j_habituel: {libelle: "Cumul des 7 derniers jours rapporté au montant habituel de la carte", sources: [montant, carte_pseudo, horodatage_operation], famille: Cumul}

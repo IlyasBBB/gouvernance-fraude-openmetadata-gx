@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "501c94fb-b2d7-47f9-a7de-79f904fe478b",
+      "name": "operations.v_operations_canaux_controle"
+    },
+    "batch_definition": {
+      "id": "f34bb4fe-d647-4e51-906d-e8a064f9db3d",
+      "name": "toute_la_table"
+    },
+    "datasource": {
+      "id": "cb0fe5e8-5a94-4c40-b4a5-de54b26c6896",
+      "name": "fraude_db"
+    }
+  },
+  "id": "e92f6926-476f-4b63-888d-e2dc37a811a9",
+  "name": "phase2_operations_corrige",
+  "suite": {
+    "id": "8fa4595f-7370-4c76-bda1-35fbe28174ec",
+    "name": "phase2_operations_corrige"
+  }
+}

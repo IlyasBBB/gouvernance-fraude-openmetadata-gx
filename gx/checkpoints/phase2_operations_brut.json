@@ -1,0 +1,35 @@
+{
+  "actions": [
+    {
+      "name": "data_docs",
+      "site_names": [],
+      "type": "update_data_docs"
+    },
+    {
+      "config_file_path": "../gx/openmetadata",
+      "database_name": "banque_fraude",
+      "database_service_name": "banque_fraude_pg",
+      "expectation_suite_table_config_map": null,
+      "name": "OpenMetadataValidationAction",
+      "ometa_conn": null,
+      "schema_name": "depot",
+      "table_name": "v_operations_canaux_typees",
+      "type": "open_metadata_validation_action"
+    }
+  ],
+  "id": "7ca0bf17-688d-48c3-a134-80eb5d70345b",
+  "name": "phase2_operations_brut",
+  "result_format": {
+    "partial_unexpected_count": 100000,
+    "result_format": "COMPLETE",
+    "unexpected_index_column_names": [
+      "id_operation"
+    ]
+  },
+  "validation_definitions": [
+    {
+      "id": "01887594-f6a0-4f14-bef6-beadc50e82cd",
+      "name": "phase2_operations_brut"
+    }
+  ]
+}

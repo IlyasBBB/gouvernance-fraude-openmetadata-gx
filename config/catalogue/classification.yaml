@@ -27,7 +27,7 @@ classifications:
       Phase 1. Ce qu'un système d'IA a le droit de faire d'une donnée (cours p. 103 à 111). La finalité fixe le
       niveau de risque : la détection de fraude est hors haut risque, le scoring de crédit est à haut risque.
     tags:
-      VariableModele: Colonne lue par le modèle de scoring des cartes (directement ou pour calculer une variable).
+      VariableModele: Colonne lue par un modèle de scoring (cartes en phase 1, virements et mobile en phase 2), directement ou pour calculer une variable.
       AttributEquite: Sert uniquement à mesurer l'équité des décisions. Interdit comme variable du modèle.
       FinaliteFraudeUniquement: Donnée réservée à la détection de la fraude. Réutilisation pour le crédit ou le marketing interdite.
 
@@ -55,6 +55,9 @@ colonnes:
   carte_pseudo: [Loi_09_08.DonneePersonnelle, Confidentialite.Interne]
   ville_residence: [PII.Sensitive, Loi_09_08.DonneePersonnelle, Confidentialite.Confidentiel]
   region: [Confidentialite.Interne]
+  iban_emetteur: [PII.Sensitive, Loi_09_08.DonneeBancaire, Confidentialite.Secret]
+  iban_beneficiaire: [PII.Sensitive, Loi_09_08.DonneeBancaire, Confidentialite.Secret]
+  beneficiaire_pseudo: [Loi_09_08.DonneePersonnelle, Confidentialite.Interne]
 
 # Niveau de chaque table
 tables:
@@ -85,6 +88,24 @@ tables:
   ia.v_entrainement_cartes: Confidentialite.Interne
   ia.v_groupes_equite: Confidentialite.Interne
   ia.scores_pilote: Confidentialite.Interne
+  # phase 2
+  depot.operations_canaux_brutes: Confidentialite.Secret
+  depot.v_operations_canaux_typees: Confidentialite.Secret
+  depot.comptes_clients_bruts: Confidentialite.Secret
+  depot.evenements_mobile_bruts: Confidentialite.Confidentiel
+  depot.fraudes_canaux_brutes: Confidentialite.Confidentiel
+  referentiel.comptes_canaux: Confidentialite.Secret
+  operations.operations_canaux: Confidentialite.Secret
+  operations.v_operations_canaux_controle: Confidentialite.Secret
+  operations.evenements_mobile: Confidentialite.Confidentiel
+  fraude.fraudes_canaux: Confidentialite.Confidentiel
+  qualite.quarantaine_canaux: Confidentialite.Secret
+  qualite.v_rapprochement_canaux: Confidentialite.Interne
+  ia.v_pont_cartes_clients: Confidentialite.Interne
+  ia.v_entrainement_canaux: Confidentialite.Interne
+  ia.v_evenements_mobile: Confidentialite.Interne
+  ia.v_groupes_equite_clients: Confidentialite.Interne
+  ia.scores_deploiement: Confidentialite.Interne
 
 # Les 20 champs clés, marqués Qualite.ChampCritique sur les tables de transactions
 champs_critiques_tables: [depot.transactions_brutes, depot.v_transactions_typees, operations.transactions, operations.v_transactions_controle]

@@ -1,0 +1,75 @@
+# Porte qualité des nouvelles sources de la phase 2 (virements instantanés, paiements mobiles).
+# Cours p. 32-33 : toute nouvelle source passe les prérequis data avant d'être utilisée ; même score pondéré et même
+# seuil de 98 % qu'en phases 0 et 1 (config/qualite/score.yaml).
+# Data Owner : Directeur de la monétique. Data Steward : Data Steward fraude.
+
+operations:
+  - id: V1
+    dimension: Complétude
+    criticite: critique
+    expectation: ExpectColumnValuesToNotBeNull
+    colonne: montant
+    justification: Sans montant, le virement ne peut être ni scoré ni compté dans les pertes.
+  - id: V2
+    dimension: Complétude
+    criticite: critique
+    expectation: ExpectColumnValuesToNotBeNull
+    colonne: horodatage_operation
+    justification: Sans horodatage, impossible de scorer avant l'exécution ni de rapprocher l'opération des événements mobiles qui la précèdent.
+    defauts_vises: [Q04]
+  - id: V3
+    dimension: Complétude
+    criticite: critique
+    expectation: ExpectColumnValuesToNotBeNull
+    colonne: id_client
+    justification: Sans client, l'opération ne peut pas être croisée avec ses cartes et sa banque mobile (les silos du cours, p. 28).
+    defauts_vises: [Q05]
+  - id: V4
+    dimension: Validité
+    criticite: majeure
+    expectation: ExpectColumnValuesToMatchRegex
+    colonne: montant
+    regex: '^[0-9]+\.[0-9]{2}$'
+    justification: Un montant au format français est lu comme vide par le modèle.
+    defauts_vises: [Q03]
+  - id: V5
+    dimension: Exactitude
+    criticite: majeure
+    expectation: ExpectColumnValuesToBeInSet
+    colonne: iban_beneficiaire_valide
+    valeurs: [true]
+    justification: Un IBAN bénéficiaire faux empêche de reconnaître un compte mule déjà vu dans une autre fraude.
+    defauts_vises: [Q02]
+  - id: V6
+    dimension: Unicité
+    criticite: critique
+    expectation: ExpectColumnValuesToBeUnique
+    colonne: id_operation
+    justification: Un virement en double compte deux fois dans les pertes et dans l'entraînement.
+    defauts_vises: [Q01]
+  - id: V7
+    dimension: Validité
+    criticite: critique
+    expectation: ExpectColumnValuesToMatchRegex
+    colonne: horodatage_operation
+    regex: '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
+    justification: Le scoring avant exécution compare l'opération aux événements des minutes précédentes, à la seconde.
+  - id: V8
+    dimension: Validité
+    criticite: mineure
+    expectation: ExpectColumnValuesToBeInSet
+    colonne: type_operation
+    valeurs: [VIREMENT_INSTANTANE, PAIEMENT_MOBILE]
+    justification: Un type d'opération inconnu ne peut pas être rattaché au bon modèle ni au bon tableau de bord.
+
+rapprochement:
+  - id: S1
+    dimension: Cohérence
+    criticite: critique
+    expectation: ExpectColumnValuesToBeInSet
+    colonne: client_rapproche
+    valeurs: [true]
+    justification: Chaque opération des nouveaux canaux doit retrouver son client parmi les porteurs de carte ; c'est la condition pour lever les silos.
+
+champs_cles: [id_operation, horodatage_operation, type_operation, id_client, iban_emetteur, montant, devise,
+              canal_initiation, score_moteur_regles]

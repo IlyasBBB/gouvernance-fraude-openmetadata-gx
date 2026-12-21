@@ -13,3 +13,6 @@ Exécutés dans l'ordre sur la base `banque_fraude` (conteneur `fraude-db`) par 
 | [`11_remediation_cartes.sql`](11_remediation_cartes.sql) | Phase 1 : contrôle de Luhn, dédoublonnage, numéros de carte repris du référentiel, quarantaine, étiquettes cohérentes |
 | [`12_vue_entrainement.sql`](12_vue_entrainement.sql) | Phase 1 : schéma `ia`, vue d'entraînement pseudonymisée, vue des attributs d'équité, journal du pilote, rôle `equipe_ia` |
 | [`13_vues_controle_cartes.sql`](13_vues_controle_cartes.sql) | Phase 1 : vues sur lesquelles tourne la porte qualité, avant et après correction |
+| [`14_depot_canaux.sql`](14_depot_canaux.sql) | Phase 2 : charge tels quels les virements, paiements mobiles, événements de la banque mobile, comptes et fraudes |
+| [`15_remediation_canaux.sql`](15_remediation_canaux.sql) | Phase 2 : référentiel des comptes, dédoublonnage, client repris par l'IBAN émetteur, quarantaine (horodatage absent, IBAN bénéficiaire faux), étiquettes |
+| [`16_vues_canaux.sql`](16_vues_canaux.sql) | Phase 2 : pont carte vers client, vues pseudonymisées des nouveaux canaux, attributs d'équité par client, journal `ia.scores_deploiement`, vues de contrôle et de rapprochement |

@@ -18,3 +18,10 @@ liens:
   - [depot.operations_cartes_brutes, qualite.quarantaine_cartes, "sql/11_remediation_cartes.sql : lignes non corrigeables et doublons"]
   - [depot.fraudes_cartes_brutes, fraude.fraudes_cartes, "sql/11_remediation_cartes.sql : étiquettes rattachées à une opération connue"]
   - [depot.fraudes_cartes_brutes, qualite.quarantaine_cartes, "sql/11_remediation_cartes.sql : étiquettes incohérentes"]
+  # phase 2 : virements instantanés et banque mobile
+  - [depot.comptes_clients_bruts, referentiel.comptes_canaux, "sql/15_remediation_canaux.sql : typage"]
+  - [depot.operations_canaux_brutes, operations.operations_canaux, "sql/15_remediation_canaux.sql : dédoublonnage, typage, quarantaine"]
+  - [referentiel.comptes_canaux, operations.operations_canaux, "sql/15_remediation_canaux.sql : client repris du référentiel par l'IBAN"]
+  - [depot.operations_canaux_brutes, qualite.quarantaine_canaux, "sql/15_remediation_canaux.sql : lignes non corrigeables et doublons"]
+  - [depot.evenements_mobile_bruts, operations.evenements_mobile, "sql/15_remediation_canaux.sql : typage"]
+  - [depot.fraudes_canaux_brutes, fraude.fraudes_canaux, "sql/15_remediation_canaux.sql : étiquettes rattachées à une opération connue"]

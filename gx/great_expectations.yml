@@ -145,6 +145,39 @@ fluent_datasources:
             partitioner:
         table_name: v_etiquettes_cartes_controle
         schema_name: fraude
+      depot.v_operations_canaux_typees:
+        type: table
+        id: bd3a164b-d5b5-4f18-9d17-3d04066e6e1b
+        batch_metadata: {}
+        batch_definitions:
+          toute_la_table:
+            id: ec235bff-df9d-4bad-9057-78e7bf2c06c7
+            partitioner:
+        table_name: v_operations_canaux_typees
+        schema_name: depot
+      operations.v_operations_canaux_controle:
+        type: table
+        id: 501c94fb-b2d7-47f9-a7de-79f904fe478b
+        batch_metadata: {}
+        batch_definitions:
+          toute_la_table:
+            id: f34bb4fe-d647-4e51-906d-e8a064f9db3d
+            partitioner:
+        table_name: v_operations_canaux_controle
+        schema_name: operations
+      qualite.v_rapprochement_canaux:
+        type: table
+        id: 7b4a828e-eabb-401b-aa0d-278c5336c281
+        batch_metadata: {}
+        batch_definitions:
+          toute_la_table:
+            id: 1d5e94a2-1ec4-47fa-9ecc-86b4477fe450
+            partitioner:
+        table_name: v_rapprochement_canaux
+        schema_name: qualite
     connection_string: ${FRAUDE_DB_URL}
 analytics_enabled:
 data_context_id: abc44ea6-e5c0-4c82-a791-f8218793fd97
+progress_bars:
+  globally: false
+  metric_calculations: false

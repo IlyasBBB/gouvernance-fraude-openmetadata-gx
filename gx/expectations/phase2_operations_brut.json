@@ -1,0 +1,131 @@
+{
+  "expectations": [
+    {
+      "description": "V1 : Sans montant, le virement ne peut \u00eatre ni scor\u00e9 ni compt\u00e9 dans les pertes.",
+      "id": "e914265a-28a4-4841-ae60-b7417a534bfe",
+      "kwargs": {
+        "column": "montant"
+      },
+      "meta": {
+        "criticite": "critique",
+        "dimension": "Compl\u00e9tude",
+        "id": "V1"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "description": "V2 : Sans horodatage, impossible de scorer avant l'ex\u00e9cution ni de rapprocher l'op\u00e9ration des \u00e9v\u00e9nements mobiles qui la pr\u00e9c\u00e8dent.",
+      "id": "f5cc1876-bbd2-4590-9f3e-333badbafecc",
+      "kwargs": {
+        "column": "horodatage_operation"
+      },
+      "meta": {
+        "criticite": "critique",
+        "dimension": "Compl\u00e9tude",
+        "id": "V2"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "description": "V3 : Sans client, l'op\u00e9ration ne peut pas \u00eatre crois\u00e9e avec ses cartes et sa banque mobile (les silos du cours, p. 28).",
+      "id": "97338cc1-6900-4c0f-a691-64bd9d42d549",
+      "kwargs": {
+        "column": "id_client"
+      },
+      "meta": {
+        "criticite": "critique",
+        "dimension": "Compl\u00e9tude",
+        "id": "V3"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "description": "V4 : Un montant au format fran\u00e7ais est lu comme vide par le mod\u00e8le.",
+      "id": "1674e5ea-8536-4687-8291-5b239fa6b91d",
+      "kwargs": {
+        "column": "montant",
+        "regex": "^[0-9]+\\.[0-9]{2}$"
+      },
+      "meta": {
+        "criticite": "majeure",
+        "dimension": "Validit\u00e9",
+        "id": "V4"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_match_regex"
+    },
+    {
+      "description": "V5 : Un IBAN b\u00e9n\u00e9ficiaire faux emp\u00eache de reconna\u00eetre un compte mule d\u00e9j\u00e0 vu dans une autre fraude.",
+      "id": "cb51f0e7-8a45-4dd2-899f-69b6aa83cc02",
+      "kwargs": {
+        "column": "iban_beneficiaire_valide",
+        "value_set": [
+          true
+        ]
+      },
+      "meta": {
+        "criticite": "majeure",
+        "dimension": "Exactitude",
+        "id": "V5"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "description": "V6 : Un virement en double compte deux fois dans les pertes et dans l'entra\u00eenement.",
+      "id": "ed8a3689-a180-44c1-89af-80dabe375c92",
+      "kwargs": {
+        "column": "id_operation"
+      },
+      "meta": {
+        "criticite": "critique",
+        "dimension": "Unicit\u00e9",
+        "id": "V6"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_unique"
+    },
+    {
+      "description": "V7 : Le scoring avant ex\u00e9cution compare l'op\u00e9ration aux \u00e9v\u00e9nements des minutes pr\u00e9c\u00e9dentes, \u00e0 la seconde.",
+      "id": "894eb3f6-05f4-4a3d-9527-a9e34cb36b1a",
+      "kwargs": {
+        "column": "horodatage_operation",
+        "regex": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$"
+      },
+      "meta": {
+        "criticite": "critique",
+        "dimension": "Validit\u00e9",
+        "id": "V7"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_match_regex"
+    },
+    {
+      "description": "V8 : Un type d'op\u00e9ration inconnu ne peut pas \u00eatre rattach\u00e9 au bon mod\u00e8le ni au bon tableau de bord.",
+      "id": "65a0527f-6ddb-43fe-9c66-e997a63532f0",
+      "kwargs": {
+        "column": "type_operation",
+        "value_set": [
+          "VIREMENT_INSTANTANE",
+          "PAIEMENT_MOBILE"
+        ]
+      },
+      "meta": {
+        "criticite": "mineure",
+        "dimension": "Validit\u00e9",
+        "id": "V8"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    }
+  ],
+  "id": "8da15676-3735-42a8-81ab-97d4060d9473",
+  "meta": {
+    "great_expectations_version": "1.25.0"
+  },
+  "name": "phase2_operations_brut",
+  "notes": null
+}

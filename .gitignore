@@ -23,3 +23,5 @@ node_modules/
 
 # Phase 1 : extraction cartes regeneree par src/phase1/generer_cartes.py (41 Mo, graine fixe)
 data/raw/phase1/operations_cartes.csv
+# Phase 2 : virements et paiements mobiles regeneres par src/phase2/generer_canaux.py (49 Mo, graine fixe)
+data/raw/phase2/operations_canaux.csv

@@ -15,6 +15,8 @@ RACINE = Path(__file__).resolve().parents[2]
 SCORE = json.load(open(RACINE / "livrables" / "score_qualite.json", encoding="utf-8"))
 P1 = json.load(open(RACINE / "livrables" / "phase1" / "resultats_pilote.json", encoding="utf-8"))
 CRIT1 = yaml.safe_load(open(RACINE / "config" / "phase1" / "criteres_go.yaml", encoding="utf-8"))
+P2 = json.load(open(RACINE / "livrables" / "phase2" / "resultats_deploiement.json", encoding="utf-8"))
+C2 = json.load(open(RACINE / "livrables" / "phase2" / "conditions_phase1.json", encoding="utf-8"))
 REGLES = yaml.safe_load(open(RACINE / "config" / "qualite" / "regles.yaml", encoding="utf-8"))
 SEUIL = yaml.safe_load(open(RACINE / "config" / "qualite" / "score.yaml", encoding="utf-8"))["decision"]["go"]["score_global_min"]
 POLICES = Path(__file__).resolve().parent / "polices"
@@ -127,6 +129,63 @@ def phase1():
 <section>
   <h2>Les preuves dans le catalogue</h2>
   <p class="sous-titre">Captures d’OpenMetadata, prises automatiquement par <code>src/captures/capturer.py</code>.</p>
+  {figs}
+</section>"""
+
+
+def phase2():
+    t, e, d = P2["tous_canaux"], P2["echelle_banque"], P2["decision"]
+    pc_, ss = P2["pilote_canaux"]["modele"], P2["pilote_canaux"]["sans_silos"]
+    fig = RACINE / "livrables" / "phase2" / "figures"
+    cap = RACINE / "livrables" / "captures"
+    t1 = next(x for x in C2["robustesse"]["v1_1"] if x["test"].startswith("T1"))
+    tb = [("Part de la fraude bloquée, tous canaux", "40" + NBSP + "%", "60" + NBSP + "%", f"{pct(t['part_bloquee_deploiement'], 1)} (prudent {pct(e['prudent']['part_bloquee_pct'], 1)})"),
+          ("Pertes de fraude par an", "150 M MAD", "120 M MAD", f"{nombre(int(e['pertes_annuelles_mad'] / 1e5 + 0.5) / 10, 1)} M MAD (prudent {nombre(int(e['prudent']['pertes_annuelles_mad'] / 1e5 + 0.5) / 10, 1)} M MAD)"),
+          ("Alertes traitées par an", "250" + NBSP + "000", "175" + NBSP + "000", nombre(e['alertes_par_an'])),
+          ("Cartes bloquées à tort", "à mesurer", "−30" + NBSP + "%", f"−{nombre(abs(e['variation_cartes_bloquees_a_tort_pct']), 1)}{NBSP}%")]
+    lignes_tb = "".join(f"<tr><th scope='row'>{a}</th><td class='num'>{b}</td><td class='num'>{c}</td><td class='num apres-txt'>{v}</td></tr>" for a, b, c, v in tb)
+    lignes_g = "".join(f"<tr><th scope='row'>{escape(x['critere'])}</th><td class='num'>{nombre(x['valeur'], 2) if isinstance(x['valeur'], float) else x['valeur']}</td>"
+                       f"<td class='etat'>{'vert' if x['ok'] else '<b class=rouge>rouge</b>'}</td></tr>" for x in d["garde_fous"])
+    captures = [("20_p2_lineage_modele_canaux.png", "Lineage du modèle des nouveaux canaux : cartes, virements et banque mobile convergent vers un seul score."),
+                ("21_p2_porte_qualite_canaux.png", "La porte qualité des virements et paiements mobiles, publiée dans OpenMetadata : les 8 contrôles sur les opérations réussis après correction (la règle S1, sur le rapprochement des silos, est publiée à part).")]
+    figs = "".join(f'<figure class="capture"><img src="{image(cap / f)}" alt="{escape(x)}"><figcaption>{escape(x)}</figcaption></figure>' for f, x in captures)
+    return f"""
+<section>
+  <div class="entete phase"><span>Phase 2 · déploiement aux virements instantanés et à la banque mobile</span><span>six derniers mois rejoués</span></div>
+  <h2 class="titre-phase">Tous canaux, {pct(t['part_bloquee_deploiement'], 0)} de la fraude bloquée avant la perte, contre {pct(t['part_bloquee_regles'], 0)} avec les règles</h2>
+  <p class="sous-titre">Le modèle cartes passe en production en version 1.1 : le test du fractionnement ne lui coûte plus que {nombre(t1['perte_points_montant'], 1)} points.
+  Un second modèle score les virements et les paiements mobiles avant leur exécution, en une dizaine de millisecondes. Les règles actuelles lèvent leurs alertes
+  sur les virements après le départ des fonds : elles n’en bloquent aucun.</p>
+  <div class="chiffres">
+    <div class="chiffre"><div class="valeur">{pct(t['part_bloquee_deploiement'], 1)}</div><p class="avant-txt">{pct(t['part_bloquee_regles'], 1)} avec les règles</p><p class="libelle">Fraude bloquée tous canaux, en montant. Critère du cours : 60{NBSP}%.</p></div>
+    <div class="chiffre"><div class="valeur">{nombre(t['alertes_deploiement'])}</div><p class="avant-txt">{nombre(t['alertes_regles'])} avec les règles</p><p class="libelle">Alertes en 6 mois, tous canaux.</p></div>
+    <div class="chiffre"><div class="valeur">{pct(pc_['part_fraude_bloquee_montant'], 1)}</div><p class="avant-txt">{pct(ss['part_fraude_bloquee_montant'], 1)} sans croiser les silos</p><p class="libelle">Fraude des virements et du mobile retenue avant l’exécution.</p></div>
+    <div class="chiffre"><div class="valeur">{nombre(t['pertes_deploiement_mad'])}</div><p class="avant-txt">{nombre(t['pertes_regles_mad'])} avec les règles</p><p class="libelle">Pertes en MAD sur 6 mois, tous canaux.</p></div>
+  </div>
+  <div class="decision">
+    <span class="mot cond">GO sous conditions</span><p><b>Décision du comité IA :</b> le critère du cours est atteint sur les six mois, et encore à 71,9 % dans le scénario prudent. Réserve : les clients de l’Oriental sont retenus à tort
+    {nombre(P2['equite_ratio_max'], 2)} fois plus que la moyenne, sur 11 clients. Avant d’étendre le service : en trouver la cause, déclarer à la CNDP le rapprochement des fichiers
+    cartes, virements et mobile, retirer les variables des cartes si elles n’apportent toujours rien, former les analystes au rappel des clients manipulés.</p>
+  </div>
+  <figure class="graphe"><img src="{image(fig / 'p2_tous_canaux.png')}" alt="Fraude bloquée par canal et tous canaux : règles actuelles et déploiement"></figure>
+</section>
+
+<section>
+  <h2>Ce que rapporte le croisement des silos</h2>
+  <p class="sous-titre">Le même modèle, privé des huit variables qui croisent la banque mobile, les cartes et les comptes mules, à nombre d’alertes presque égal :
+  les pertes triplent. Les variables les plus utiles viennent du journal de la banque mobile.</p>
+  <figure class="graphe"><img src="{image(fig / 'p2_silos.png')}" alt="Fraude retenue, précision et pertes, avec et sans les variables croisées"></figure>
+</section>
+
+<section>
+  <h2>Le tableau de bord du COMEX au mois 18</h2>
+  <p class="sous-titre">Cibles du cours pour le mois 18. Le scénario prudent prend moitié cartes, moitié nouveaux canaux, chacun à son plus mauvais mois.</p>
+  <div class="tableau"><table>
+    <thead><tr><th>Indicateur</th><th class="num">Aujourd’hui</th><th class="num">Cible mois 18</th><th class="num">Rejeu, à l’échelle de la banque</th></tr></thead>
+    <tbody>{lignes_tb}</tbody></table></div>
+  <div class="tableau"><table>
+    <thead><tr><th>Garde-fou de la phase 2</th><th class="num">Mesuré</th><th class="etat">État</th></tr></thead>
+    <tbody>{lignes_g}</tbody></table></div>
   {figs}
 </section>"""
 
@@ -306,9 +365,10 @@ a:focus-visible {{ outline: 2px solid var(--petrole); outline-offset: 2px; }}
 <main>
 <header>
   <div class="entete"><span>Note au Comité exécutif · détection de la fraude aux paiements</span><span>21/12/2026 · Ilyas Ben Alla</span></div>
-  <h1>Des données fiables, puis un modèle qui bloque deux fois plus de fraude que les règles</h1>
+  <h1>Des données fiables, puis des modèles qui bloquent la fraude avant la perte, sur tous les canaux</h1>
   <p class="chapeau">Phase 0 : contrôle qualité des {nombre(SCORE['lignes_brutes'])} transactions reçues, jusqu’au passage du seuil de 98{NBSP}%.
-  Phase 1 : pilote de 6 mois d’un modèle de scoring sur les cartes, en parallèle des règles. Données fictives générées pour l’exercice.</p>
+  Phase 1 : pilote de 6 mois d’un modèle de scoring sur les cartes, en parallèle des règles. Phase 2 : déploiement aux virements instantanés
+  et à la banque mobile. Données fictives générées pour l’exercice.</p>
   <div class="entete phase" style="margin-top:48px"><span>Phase 0 · prérequis data</span><span>données reçues puis corrigées</span></div>
 </header>
 
@@ -379,6 +439,8 @@ a:focus-visible {{ outline: 2px solid var(--petrole); outline-offset: 2px; }}
 
 {phase1()}
 
+{phase2()}
+
 <section>
   <h2>Ce qui reste à faire</h2>
   <ol class="suite">
@@ -387,18 +449,20 @@ a:focus-visible {{ outline: 2px solid var(--petrole); outline-offset: 2px; }}
     <li><span>Ajouter les 9 règles complémentaires au contrôle quotidien publié dans OpenMetadata.</span><span class="qui">Data Steward fraude</span></li>
     <li><span>Regrouper les villes rares par région dans la vue du prestataire : le k-anonymat (ville, tranche d’âge) est de 2.</span><span class="qui">DPO et RSSI</span></li>
     <li><span>Obtenir l’autorisation de la CNDP pour le CIN (loi 09-08, art. 12 e) et pour le profilage du modèle, avant tout envoi au prestataire et toute mise en production.</span><span class="qui">DPO</span></li>
-    <li><span>Réentraîner le modèle avec des fraudes fractionnées et un cumul sur 7 jours, jusqu’à perdre au plus 15 points au test d’attaque T1 ; garder une règle de cumul simple en attendant.</span><span class="qui">Équipe IA, Direction de la monétique</span></li>
-    <li><span>Former les analystes fraude à la lecture des trois raisons affichées pour chaque alerte du modèle.</span><span class="qui">Équipe fraude</span></li>
+    <li><span>Expliquer pourquoi les clients de l’Oriental et de Tanger-Tétouan-Al Hoceïma sont plus souvent retenus à tort, et le corriger avant d’étendre le service à toute la banque.</span><span class="qui">Équipe IA</span></li>
+    <li><span>Déclarer à la CNDP le rapprochement des fichiers cartes, virements et banque mobile, en complément de la demande de profilage.</span><span class="qui">DPO</span></li>
+    <li><span>Former les analystes au rappel des clients dont le virement est retenu : questions ouvertes, jamais « confirmez-vous ce virement ? ».</span><span class="qui">Équipe fraude</span></li>
   </ol>
   <p class="note">Dans ce projet, tous ces rôles sont tenus par Ilyas Ben Alla.</p>
 </section>
 
 <footer>
-  <p>Sources : <code>notebooks/controle_qualite_gx.ipynb</code> et <code>notebooks/phase1_pilote_cartes.ipynb</code>, <code>livrables/phase1/resultats_pilote.json</code>,
+  <p>Sources : <code>notebooks/controle_qualite_gx.ipynb</code> et <code>notebooks/phase1_pilote_cartes.ipynb</code>, <code>notebooks/phase2_deploiement.ipynb</code>, <code>livrables/phase1/resultats_pilote.json</code>,
+  <code>livrables/phase2/resultats_deploiement.json</code>,
   rapport complet <a href="rapport_projet.pdf">rapport_projet.pdf</a>. Résultats phase 0 publiés dans OpenMetadata 2.1
   sur <code>depot.v_transactions_typees</code> et <code>operations.v_transactions_controle</code>.
-  Détail des contrôles : <a href="gx_data_docs/index.html">Data Docs Great Expectations</a>. Calculs du 20/12/2026 (phase 0) et du 21/12/2026 (phase 1).
-  Phase 0 : les montants sont ceux du jeu fictif, sans les hypothèses économiques du cours. Phase 1 : le tableau de bord applique les variations mesurées au pilote aux hypothèses du cours (150 M MAD de pertes, 250 000 alertes par an).</p>
+  Détail des contrôles : <a href="gx_data_docs/index.html">Data Docs Great Expectations</a>. Calculs du 20/12/2026 (phase 0) et du 21/12/2026 (phases 1 et 2).
+  Phase 0 : les montants sont ceux du jeu fictif, sans les hypothèses économiques du cours. Phases 1 et 2 : le tableau de bord applique les variations mesurées aux hypothèses du cours (150 M MAD de pertes, 250 000 alertes par an).</p>
 </footer>
 </main>
 </body>

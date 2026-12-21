@@ -42,11 +42,14 @@ def calculer(df):
 
     # Vitesse : opérations et montant de la même carte dans l'heure et les 24 h précédentes
     indexe = df.set_index("horodatage_operation")
-    for fenetre, nom in (("1h", "1h"), ("24h", "24h")):
+    for fenetre, nom in (("1h", "1h"), ("24h", "24h"), ("7D", "7j")):
         r = indexe.groupby("carte_pseudo", sort=False)["montant"].rolling(fenetre)
         df[f"nb_operations_{nom}"] = r.count().to_numpy() - 1
-        if nom == "24h":
-            df["montant_24h"] = r.sum().to_numpy() - df["montant"].to_numpy()
+        if nom in ("24h", "7j"):
+            df[f"montant_{nom}"] = r.sum().to_numpy() - df["montant"].to_numpy()
+    # Cumul sur 7 jours, opération comprise, rapporté au montant habituel de la carte (version 1.1, condition C1 :
+    # un fraudeur qui découpe ses achats garde un cumul élevé même si chaque achat est petit)
+    df["cumul_7j_habituel"] = ((df["montant_7j"] + df["montant"]) / mediane_passee).fillna(1.0).clip(upper=500)
     precedente = g["horodatage_operation"].shift(1)
     df["minutes_depuis_precedente"] = ((t - precedente).dt.total_seconds() / 60).fillna(60 * 24 * 90).clip(upper=60 * 24 * 90)
     df["log_minutes_depuis_precedente"] = np.log1p(df["minutes_depuis_precedente"])
@@ -92,3 +95,6 @@ VARIABLES = [
     "hors_ville_habituelle", "etranger", "heure", "nuit", "retrait", "mcc_risque", "mode_puce",
     "mode_sans_contact", "mode_piste", "mode_ecommerce", "historique_court",
 ]
+
+# Version 1.1 du modèle (phase 2, condition C1 du comité IA) : variables de cumul sur 7 jours en plus
+VARIABLES_V11 = VARIABLES + ["nb_operations_7j", "montant_7j", "cumul_7j_habituel"]

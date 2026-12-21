@@ -1,0 +1,138 @@
+{
+  "date_calcul": "2026-12-21T15:50:46+00:00",
+  "version": "scoring-cartes-1.1",
+  "seuil": 0.0596,
+  "copies_fractionnees_ajoutees": 284,
+  "validation": {
+    "part_fraude_bloquee_montant": 77.2,
+    "part_fraude_bloquee_nombre": 57.4,
+    "alertes": 352,
+    "precision_alertes": 41.8,
+    "cartes_bloquees_a_tort": 186,
+    "pertes_mad": 77250.91
+  },
+  "pilote": {
+    "v1_0": {
+      "part_fraude_bloquee_montant": 69.8,
+      "part_fraude_bloquee_nombre": 55.1,
+      "alertes": 360,
+      "precision_alertes": 43.3,
+      "cartes_bloquees_a_tort": 186,
+      "pertes_mad": 95029.93
+    },
+    "v1_1": {
+      "part_fraude_bloquee_montant": 67.5,
+      "part_fraude_bloquee_nombre": 55.1,
+      "alertes": 333,
+      "precision_alertes": 46.8,
+      "cartes_bloquees_a_tort": 159,
+      "pertes_mad": 102020.38
+    }
+  },
+  "robustesse": {
+    "v1_0": [
+      {
+        "test": "T0 référence (pilote tel quel)",
+        "bloquee_montant": 69.8,
+        "bloquee_nombre": 55.1,
+        "perte_points_montant": 0.0
+      },
+      {
+        "test": "T1 montants découpés sous 1 000 MAD",
+        "bloquee_montant": 43.9,
+        "bloquee_nombre": 47.3,
+        "perte_points_montant": 25.9
+      },
+      {
+        "test": "T2 fraudeur patient (une opération par jour)",
+        "bloquee_montant": 58.3,
+        "bloquee_nombre": 38.9,
+        "perte_points_montant": 11.5
+      },
+      {
+        "test": "T3 imitation complète des habitudes (pire cas)",
+        "bloquee_montant": 22.6,
+        "bloquee_nombre": 21.2,
+        "perte_points_montant": 47.2
+      },
+      {
+        "test": "T4 panne de la donnée appareil et réseau",
+        "bloquee_montant": 58.3,
+        "bloquee_nombre": 36.7,
+        "perte_points_montant": 11.5,
+        "alertes": 324
+      }
+    ],
+    "v1_1": [
+      {
+        "test": "T0 référence (pilote tel quel)",
+        "bloquee_montant": 67.5,
+        "bloquee_nombre": 55.1,
+        "perte_points_montant": 0.0
+      },
+      {
+        "test": "T1 montants découpés sous 1 000 MAD",
+        "bloquee_montant": 53.8,
+        "bloquee_nombre": 51.2,
+        "perte_points_montant": 13.7
+      },
+      {
+        "test": "T2 fraudeur patient (une opération par jour)",
+        "bloquee_montant": 58.9,
+        "bloquee_nombre": 42.0,
+        "perte_points_montant": 8.6
+      },
+      {
+        "test": "T3 imitation complète des habitudes (pire cas)",
+        "bloquee_montant": 42.0,
+        "bloquee_nombre": 28.3,
+        "perte_points_montant": 25.5
+      },
+      {
+        "test": "T4 panne de la donnée appareil et réseau",
+        "bloquee_montant": 56.3,
+        "bloquee_nombre": 37.5,
+        "perte_points_montant": 11.2,
+        "alertes": 299
+      }
+    ]
+  },
+  "equite_ratio_max": {
+    "v1_0": 1.22,
+    "v1_1": 1.25
+  },
+  "conditions": [
+    {
+      "id": "C1",
+      "condition": "Réentraîner avec des fraudes fractionnées et un cumul sur 7 jours",
+      "critere": "perte T1 et T2 ≤ 15 points",
+      "valeur": 13.7,
+      "levee": true
+    },
+    {
+      "id": "C2",
+      "condition": "Demande d'autorisation de profilage à la CNDP",
+      "critere": "dossier prêt à déposer",
+      "valeur": "docs/phase2/dossier_cndp.md",
+      "levee": true
+    },
+    {
+      "id": "C3",
+      "condition": "Règle de cumul simple à côté du modèle en attendant C1",
+      "critere": "règle écrite, retirée quand C1 est levée",
+      "valeur": "docs/phase2/levee_conditions.md",
+      "levee": true
+    },
+    {
+      "id": "C4",
+      "condition": "Former les analystes à la lecture des raisons d'alerte",
+      "critere": "notice et support de formation rédigés",
+      "valeur": "docs/phase2/notice_analystes.md",
+      "levee": true
+    }
+  ],
+  "criteres_cours_v1_1": {
+    "part_fraude_bloquee_ok": true,
+    "alertes_en_baisse": true
+  }
+}
