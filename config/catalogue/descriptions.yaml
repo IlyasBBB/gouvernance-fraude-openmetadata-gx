@@ -8,8 +8,9 @@ description_service: >
   Serveur PostgreSQL du projet fraude (conteneur fraude-db). Il regroupe les copies des systèmes sources
   (monétique, moteur de règles, équipe fraude) et les zones de traitement de la gouvernance.
 description_base: >
-  Base du cas d'usage « détection de la fraude aux paiements ». Six schémas : dépôt des fichiers reçus,
-  référentiel client, opérations corrigées, fraude, qualité et vue du prestataire. Données fictives.
+  Base du cas d'usage « détection de la fraude aux paiements ». Sept schémas : dépôt des fichiers reçus,
+  référentiel client, opérations corrigées, fraude, qualité, vue du prestataire et, depuis la phase 1,
+  le schéma ia du modèle de scoring des cartes. Données fictives.
 
 schemas:
   depot: Zone de dépôt. Copie exacte des fichiers reçus des systèmes sources, tout en texte, rien n'y est corrigé.
@@ -18,6 +19,9 @@ schemas:
   fraude: Données du système d'alerte et de l'équipe fraude.
   qualite: Lignes écartées par les contrôles et historique des scores qualité.
   prestataire: Ce que voit le prestataire externe. Uniquement des données pseudonymisées.
+  ia: >
+    Phase 1, pilote de scoring des cartes. Vues pseudonymisées lues par le modèle et journal de ses décisions.
+    Finalité unique : la détection de la fraude carte. Toute autre réutilisation (crédit, marketing) est interdite.
 
 tables:
   depot.transactions_brutes: >
@@ -45,6 +49,33 @@ tables:
   prestataire.v_transactions_pseudonymisees: >
     Transactions pseudonymisées selon docs/regle_pseudonymisation.md. Seule source à laquelle le prestataire
     a accès. Aucune donnée directement identifiante.
+
+  # ---- Phase 1 : historique des cartes des particuliers ----
+  depot.operations_cartes_brutes: >
+    Phase 1. Extraction du système monétique pour les cartes des particuliers, telle que reçue
+    (fichier phase1/operations_cartes.csv) : 6 mois de chauffe, 24 mois d'historique et 6 mois de pilote.
+    Contient des doublons et des valeurs mal formées. Source : système monétique.
+  depot.porteurs_cartes_bruts: "Phase 1. Référentiel des porteurs de carte tel que reçu (fichier phase1/clients_cartes.csv). Source : système monétique."
+  depot.fraudes_cartes_brutes: "Phase 1. Fraudes carte confirmées par l'équipe fraude, telles que reçues (fichier phase1/fraudes_cartes.csv)."
+  depot.v_operations_cartes_typees: Phase 1. Vue technique sur les opérations cartes reçues, avec le montant converti et le contrôle de la clé de Luhn. Sert à la porte qualité.
+  depot.v_etiquettes_cartes_brutes: Phase 1. Contrôle des étiquettes reçues, chaque fraude doit viser une opération connue et être confirmée après elle.
+  referentiel.porteurs_cartes: Phase 1. Fiche de référence de chaque porteur de carte, source unique du numéro de carte et de l'identité.
+  operations.operations_cartes: >
+    Phase 1. Opérations cartes prêtes à l'analyse : doublons retirés, numéros de carte repris du référentiel,
+    lignes non corrigeables mises en quarantaine (qualite.quarantaine_cartes).
+  operations.v_operations_cartes_controle: Phase 1. Vue de contrôle sur operations.operations_cartes, mêmes colonnes texte que la zone de dépôt, pour rejouer la porte qualité après correction.
+  fraude.fraudes_cartes: Phase 1. Fraudes carte confirmées et rattachées à une opération connue. Ce sont les étiquettes de l'entraînement.
+  fraude.v_etiquettes_cartes_controle: Phase 1. Contrôle des étiquettes après correction.
+  qualite.quarantaine_cartes: Phase 1. Opérations et étiquettes écartées lors de la remédiation de l'historique cartes, avec le motif.
+  ia.v_entrainement_cartes: >
+    Phase 1. Seule source lue par le modèle de scoring. Pseudonymisée : numéro de carte et appareil remplacés
+    par un pseudonyme HMAC, adresse IP réduite au réseau. Aucun nom, CIN ni date de naissance.
+  ia.v_groupes_equite: >
+    Phase 1. Tranche d'âge et région de chaque carte pseudonymisée. Sert uniquement à mesurer l'équité des
+    décisions du modèle ; interdite comme variable du modèle.
+  ia.scores_pilote: >
+    Phase 1. Journal du pilote en parallèle des règles : score du modèle, décision du modèle, décision des
+    règles et raisons de chaque alerte, pour l'analyste et pour l'audit.
 
 colonnes:
   id_transaction: Identifiant unique de l'opération dans le système monétique. Format TX + année + 7 chiffres.
@@ -80,7 +111,7 @@ colonnes:
   statut_investigation: État du traitement par l'analyste. OUVERTE ou CLOTUREE.
   conclusion: Résultat de l'enquête. FRAUDE_AVEREE, FAUX_POSITIF ou EN_COURS.
   date_confirmation: Date à laquelle l'équipe fraude a confirmé la fraude.
-  type_fraude: Typologie de la fraude (carte volée, contrefaçon, prise de contrôle de compte, phishing, usurpation d'identité).
+  type_fraude: Typologie de la fraude. Phase 0 (tous canaux) : carte volée, contrefaçon, prise de contrôle de compte, phishing, usurpation d'identité. Phase 1 (cartes) : CARTE_VOLEE, CONTREFACON_CARTE, FRAUDE_ECOMMERCE, FRACTIONNEMENT_ECOMMERCE.
   montant_perdu: Perte subie par la banque en dirhams. 0 si l'opération a été refusée à temps.
   source_detection: Qui a détecté la fraude. MOTEUR_REGLES, CLIENT ou BANQUE_CORRESPONDANTE.
   num_ligne: Position de la ligne dans le fichier reçu, pour retrouver l'original.
@@ -104,3 +135,26 @@ colonnes:
   lignes_controlees: Nombre de lignes contrôlées par la règle.
   lignes_non_conformes: Nombre de lignes qui ne respectent pas la règle.
   taux_conformite: Part des lignes conformes, en pourcentage.
+  # ---- Phase 1 ----
+  id_operation: Identifiant unique de l'opération carte dans le système monétique. Format OC + année et mois + 7 chiffres.
+  horodatage_operation: Date et heure de l'opération carte, à la seconde (AAAA-MM-JJ HH:MM:SS).
+  numero_carte: Numéro de la carte (16 chiffres, clé de Luhn). Donnée bancaire, jamais lue par le modèle en clair.
+  date_emission_carte: Date d'émission de la carte au porteur.
+  mode_saisie: Façon dont la carte a été lue (PUCE, SANS_CONTACT, PISTE magnétique, ECOMMERCE).
+  ville_operation: Ville du commerce ou du distributeur au Maroc. Vide pour un paiement à l'étranger.
+  pays_operation: Pays du commerce, code ISO à deux lettres.
+  regle_principale: Règle du moteur actuel qui a le plus contribué à l'alerte (vide sans alerte).
+  statut_operation: Issue de l'opération (ACCEPTEE, REFUSEE après alerte, ANNULEE).
+  ville_residence: Ville de résidence du porteur, telle que déclarée à la banque.
+  region: Région administrative de résidence du porteur. Sert uniquement à mesurer l'équité.
+  carte_valide: Vrai si la clé de Luhn du numéro de carte est juste (contrôle Q6 de la porte qualité).
+  operation_connue: Vrai si l'étiquette de fraude vise une opération présente dans l'extraction (contrôle E1).
+  confirmation_apres: Vrai si la fraude a été confirmée le jour de l'opération ou après (contrôle E2).
+  carte_pseudo: Pseudonyme du numéro de carte (HMAC-SHA256 tronqué, clé gardée hors du catalogue).
+  fraude: Étiquette d'entraînement, vraie si l'équipe fraude a confirmé la fraude.
+  version_modele: Version du modèle qui a produit le score.
+  score_modele: Probabilité de fraude estimée par le modèle, entre 0 et 1.
+  decision_modele: Décision du modèle au seuil retenu (ALERTE ou ACCEPTEE).
+  decision_regles: Décision du moteur de règles actuel sur la même opération, pour la comparaison du pilote.
+  raisons: Les variables qui ont le plus poussé le score, en clair pour l'analyste qui traite l'alerte.
+  date_scoring: Date et heure du calcul du score.

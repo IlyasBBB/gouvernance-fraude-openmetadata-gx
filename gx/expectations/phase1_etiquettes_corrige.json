@@ -1,0 +1,44 @@
+{
+  "expectations": [
+    {
+      "description": "E1 : Une fraude rattach\u00e9e \u00e0 une op\u00e9ration inexistante est une \u00e9tiquette perdue pour l'entra\u00eenement.",
+      "id": "491b7d1a-2dfd-489a-9618-62f8f72cc447",
+      "kwargs": {
+        "column": "operation_connue",
+        "value_set": [
+          true
+        ]
+      },
+      "meta": {
+        "criticite": "critique",
+        "dimension": "Coh\u00e9rence",
+        "id": "E1"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "description": "E2 : Une confirmation dat\u00e9e avant l'op\u00e9ration trahit une erreur de saisie ou de rattachement de l'\u00e9tiquette.",
+      "id": "d9c7ae5a-ac09-4bb2-9c9c-0af623959867",
+      "kwargs": {
+        "column": "confirmation_apres",
+        "value_set": [
+          true
+        ]
+      },
+      "meta": {
+        "criticite": "majeure",
+        "dimension": "Coh\u00e9rence",
+        "id": "E2"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    }
+  ],
+  "id": "1713b817-e418-4e01-8aa8-daa8f2e9a14c",
+  "meta": {
+    "great_expectations_version": "1.25.0"
+  },
+  "name": "phase1_etiquettes_corrige",
+  "notes": null
+}

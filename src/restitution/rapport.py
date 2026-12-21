@@ -13,6 +13,8 @@ import yaml
 
 RACINE = Path(__file__).resolve().parents[2]
 SCORE = json.load(open(RACINE / "livrables" / "score_qualite.json", encoding="utf-8"))
+P1 = json.load(open(RACINE / "livrables" / "phase1" / "resultats_pilote.json", encoding="utf-8"))
+CRIT1 = yaml.safe_load(open(RACINE / "config" / "phase1" / "criteres_go.yaml", encoding="utf-8"))
 REGLES = yaml.safe_load(open(RACINE / "config" / "qualite" / "regles.yaml", encoding="utf-8"))
 SEUIL = yaml.safe_load(open(RACINE / "config" / "qualite" / "score.yaml", encoding="utf-8"))["decision"]["go"]["score_global_min"]
 POLICES = Path(__file__).resolve().parent / "polices"
@@ -43,6 +45,90 @@ def pct(x, dec=2):
 
 def police(fichier):
     return base64.b64encode((POLICES / fichier).read_bytes()).decode()
+
+
+def image(chemin, largeur_max=None):
+    """Image intégrée au fichier (JPEG qualité 90 pour les captures, PNG pour les graphiques)."""
+    from io import BytesIO
+    from PIL import Image
+    im = Image.open(chemin).convert("RGB")
+    if largeur_max and im.width > largeur_max:
+        im = im.resize((largeur_max, round(im.height * largeur_max / im.width)), Image.LANCZOS)
+    tampon = BytesIO()
+    if chemin.suffix == ".png" and "figures" in str(chemin):
+        im.save(tampon, "PNG", optimize=True)
+        return "data:image/png;base64," + base64.b64encode(tampon.getvalue()).decode()
+    im.save(tampon, "JPEG", quality=90, optimize=True)
+    return "data:image/jpeg;base64," + base64.b64encode(tampon.getvalue()).decode()
+
+
+def phase1():
+    pm, pr, e, d = P1["pilote"]["modele"], P1["pilote"]["regles"], P1["echelle_banque"], P1["decision"]
+    fig = RACINE / "livrables" / "phase1" / "figures"
+    cap = RACINE / "livrables" / "captures"
+    g = CRIT1["garde_fous"]
+    pire = max(t["perte_points_montant"] for t in P1["robustesse"] if t["test"][:2] in ("T1", "T2"))
+    psi = max(x["psi_max"] for x in P1["suivi_mensuel"])
+    gardes = [("Porte qualité de l’historique d’entraînement", f"≥ {nombre(g['porte_qualite_score_min'])}{NBSP}%", pct(P1['porte_qualite']['corrige']['score_global'], 0)),
+              ("Équité : cartes bloquées à tort d’un groupe, rapporté à la moyenne", f"≤ {nombre(g['equite_ratio_faux_positifs_max'], 1)}", nombre(P1['equite_ratio_max'], 2)),
+              ("Robustesse : perte sur les attaques T1 et T2", f"≤ {g['robustesse_perte_rappel_max_points']} points", f"{nombre(pire, 1)} points"),
+              ("Dérive : PSI le plus élevé d’un mois du pilote", f"&lt; {nombre(g['derive_psi_arret'], 2)}", nombre(psi, 3))]
+    lignes_g = "".join(f"<tr><th scope='row'>{a}</th><td class='num'>{b}</td><td class='num'>{c}</td>"
+                       f"<td class='etat'>{'vert' if x['ok'] else '<b class=rouge>rouge</b>'}</td></tr>" for (a, b, c), x in zip(gardes, d["garde_fous"]))
+    tb = [("Part de la fraude bloquée", "40" + NBSP + "%", "50" + NBSP + "%", pct(pm['part_fraude_bloquee_montant'], 1)),
+          ("Pertes de fraude par an", "150 M MAD", "135 M MAD", f"{nombre(e['pertes_annuelles_mad'] / 1e6, 1)} M MAD (prudent {nombre(e['pertes_annuelles_prudent_mad'] / 1e6, 1)} M MAD)"),
+          ("Alertes traitées par an", "250" + NBSP + "000", "210" + NBSP + "000", nombre(e['alertes_par_an'])),
+          ("Cartes bloquées à tort", "à mesurer", "−20" + NBSP + "%", f"−{nombre(abs(e['variation_cartes_bloquees_a_tort_pct']), 1)}{NBSP}%")]
+    lignes_tb = "".join(f"<tr><th scope='row'>{a}</th><td class='num'>{b}</td><td class='num'>{c}</td><td class='num apres-txt'>{v}</td></tr>" for a, b, c, v in tb)
+    captures = [("13_p1_registre_modele_ia.png", "Le modèle inscrit au registre des systèmes d’IA d’OpenMetadata, avec son propriétaire et ses tags d’usage."),
+                ("15_p1_lineage_modele.png", "Lineage : tables sources, vue d’entraînement pseudonymisée, modèle, journal des décisions du pilote."),
+                ("17_p1_porte_qualite_cartes.png", "La porte qualité de l’historique cartes, publiée dans OpenMetadata : les 8 contrôles sur les opérations réussis après correction."),
+                ("12_data_quality_apres_correction.png", "Phase 0 : les 8 règles socle sur les transactions corrigées, 8 succès.")]
+    figs = "".join(f'<figure class="capture"><img src="{image(cap / f)}" alt="{escape(t)}"><figcaption>{escape(t)}</figcaption></figure>' for f, t in captures)
+    return f"""
+<section>
+  <div class="entete phase"><span>Phase 1 · pilote de scoring des cartes, 6 mois en parallèle des règles</span><span>01/05 au 31/10/2026</span></div>
+  <h2 class="titre-phase">Le modèle bloquerait {pct(pm['part_fraude_bloquee_montant'], 0)} de la fraude, contre {pct(pr['part_fraude_bloquee_montant'], 0)} pour les règles</h2>
+  <p class="sous-titre">Un modèle de gradient boosting, entraîné sur 18 mois d’historique pseudonymisé, a scoré chaque opération carte pendant 6 mois sans rien bloquer.
+  Les chiffres ci-dessous disent ce qui se serait passé s’il avait décidé à la place des règles, sur les mêmes {nombre(P1['periodes']['pilote']['operations'])} opérations.</p>
+  <div class="chiffres">
+    <div class="chiffre"><div class="valeur">{pct(pm['part_fraude_bloquee_montant'], 1)}</div><p class="avant-txt">{pct(pr['part_fraude_bloquee_montant'], 1)} avec les règles</p><p class="libelle">Fraude bloquée, en montant. Critère du cours : 50{NBSP}%.</p></div>
+    <div class="chiffre"><div class="valeur">{nombre(pm['alertes'])}</div><p class="avant-txt">{nombre(pr['alertes'])} avec les règles</p><p class="libelle">Alertes en 6 mois. Critère du cours : en baisse.</p></div>
+    <div class="chiffre"><div class="valeur">{pct(pm['precision_alertes'], 1)}</div><p class="avant-txt">{pct(pr['precision_alertes'], 1)} avec les règles</p><p class="libelle">Alertes qui sont vraiment une fraude.</p></div>
+    <div class="chiffre"><div class="valeur">{nombre(pm['cartes_bloquees_a_tort'])}</div><p class="avant-txt">{nombre(pr['cartes_bloquees_a_tort'])} avec les règles</p><p class="libelle">Cartes de clients honnêtes bloquées à tort.</p></div>
+  </div>
+  <div class="decision">
+    <span class="mot cond">GO sous conditions</span><p><b>Décision du comité IA :</b> les deux critères du cours sont atteints, mais un fraudeur qui découpe ses achats sous 1{NBSP}000{NBSP}MAD
+    fait retomber la détection à {pct(P1['robustesse'][1]['bloquee_montant'], 1)}. Avant la production : réentraîner avec des fraudes fractionnées, déposer la demande
+    d’autorisation de profilage à la CNDP, garder une règle de cumul en attendant, former les analystes aux raisons d’alerte.</p>
+  </div>
+  <figure class="graphe"><img src="{image(fig / 'p1_comparaison_pilote.png')}" alt="Part de la fraude bloquée et nombre d’alertes : règles, régression logistique, modèle retenu"></figure>
+</section>
+
+<section>
+  <h2>Le tableau de bord du COMEX à la fin du pilote</h2>
+  <p class="sous-titre">Cibles du cours pour la fin du pilote, et variations mesurées appliquées à la banque du cours (250 M MAD de fraude tentée par an, 250{NBSP}000 alertes).</p>
+  <div class="tableau"><table>
+    <thead><tr><th>Indicateur</th><th class="num">Aujourd’hui</th><th class="num">Cible fin du pilote</th><th class="num">Pilote, à l’échelle de la banque</th></tr></thead>
+    <tbody>{lignes_tb}</tbody></table></div>
+  <figure class="graphe"><img src="{image(fig / 'p1_suivi_mensuel.png')}" alt="Fraude bloquée mois par mois et dérive des variables pendant le pilote"></figure>
+</section>
+
+<section>
+  <h2>Les garde-fous d’une IA de confiance</h2>
+  <p class="sous-titre">Fixés avant le pilote, à partir des sept principes du cours. Un garde-fou rouge transforme le GO en GO sous conditions.</p>
+  <div class="tableau"><table>
+    <thead><tr><th>Garde-fou</th><th class="num">Seuil</th><th class="num">Mesuré</th><th class="etat">État</th></tr></thead>
+    <tbody>{lignes_g}</tbody></table></div>
+  <p class="note">Le modèle ne lit aucune donnée d’identité : il est entraîné sur une vue pseudonymisée avec la clé de la phase 0. Il est hors haut risque au sens
+  de l’AI Act (la détection de fraude est exclue de l’annexe III), mais la loi 09-08 s’applique au profilage.</p>
+</section>
+
+<section>
+  <h2>Les preuves dans le catalogue</h2>
+  <p class="sous-titre">Captures d’OpenMetadata, prises automatiquement par <code>src/captures/capturer.py</code>.</p>
+  {figs}
+</section>"""
 
 
 def graphique_regles():
@@ -104,7 +190,7 @@ def main():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Ilyas Ben Alla">
-<title>Qualité des données fraude</title>
+<title>Données et IA fraude</title>
 <style>
 @font-face {{ font-family: "EB Garamond"; font-weight: 400 800; font-display: swap;
   src: url(data:font/woff2;base64,{police("eb-garamond-latin.woff2")}) format("woff2"); }}
@@ -188,6 +274,17 @@ ol.suite li {{ counter-increment: a; display: grid; grid-template-columns: 2rem 
 ol.suite li::before {{ content: counter(a); font-family: "EB Garamond", Georgia, serif; font-weight: 600; font-size: 1.2rem; }}
 ol.suite .qui {{ color: var(--encre-2); font-size: .9rem; }}
 .note {{ font-size: .88rem; color: var(--encre-2); }}
+.entete.phase {{ margin-top: 96px; }}
+h2.titre-phase {{ font-size: clamp(1.9rem, 4vw, 2.7rem); margin: 32px 0 12px; max-width: 22ch; }}
+.decision .mot.cond {{ align-self: start; }}
+figure {{ margin: 28px 0 0; }}
+figure img {{ width: 100%; height: auto; display: block; background: #fff; }}
+figure.graphe img {{ padding: 8px; border: 1px solid var(--filet); }}
+figure.capture {{ margin-top: 32px; }}
+figure.capture img {{ border: 1px solid var(--filet); }}
+figcaption {{ font-size: .88rem; color: var(--encre-2); margin-top: 8px; }}
+b.rouge {{ color: var(--brique); }}
+td.etat, th.etat {{ padding-left: 28px; }}
 footer {{ margin-top: 72px; padding-top: 14px; border-top: 2px solid var(--encre); color: var(--encre-2); font-size: .85rem; }}
 footer p {{ max-width: none; }}
 a {{ color: var(--petrole); text-underline-offset: 3px; }}
@@ -208,10 +305,11 @@ a:focus-visible {{ outline: 2px solid var(--petrole); outline-offset: 2px; }}
 <body>
 <main>
 <header>
-  <div class="entete"><span>Note au Comité exécutif · phase 0, prérequis data</span><span>21/12/2026 · Ilyas Ben Alla, Data Steward fraude</span></div>
-  <h1>Les données de transactions passent le seuil de 98 % après correction</h1>
-  <p class="chapeau">Contrôle qualité des {nombre(SCORE['lignes_brutes'])} transactions reçues pour le projet de détection de la fraude aux paiements.
-  Données fictives générées pour l’exercice.</p>
+  <div class="entete"><span>Note au Comité exécutif · détection de la fraude aux paiements</span><span>21/12/2026 · Ilyas Ben Alla</span></div>
+  <h1>Des données fiables, puis un modèle qui bloque deux fois plus de fraude que les règles</h1>
+  <p class="chapeau">Phase 0 : contrôle qualité des {nombre(SCORE['lignes_brutes'])} transactions reçues, jusqu’au passage du seuil de 98{NBSP}%.
+  Phase 1 : pilote de 6 mois d’un modèle de scoring sur les cartes, en parallèle des règles. Données fictives générées pour l’exercice.</p>
+  <div class="entete phase" style="margin-top:48px"><span>Phase 0 · prérequis data</span><span>données reçues puis corrigées</span></div>
 </header>
 
 <section aria-label="Critères de passage">
@@ -279,6 +377,8 @@ a:focus-visible {{ outline: 2px solid var(--petrole); outline-offset: 2px; }}
   </div>
 </section>
 
+{phase1()}
+
 <section>
   <h2>Ce qui reste à faire</h2>
   <ol class="suite">
@@ -286,16 +386,19 @@ a:focus-visible {{ outline: 2px solid var(--petrole); outline-offset: 2px; }}
     <li><span>Imposer le format de date ISO dans l’extraction : sur 587 dates mal formées, 291 n’ont été rétablies qu’au jour près.</span><span class="qui">System Owner (DSI)</span></li>
     <li><span>Ajouter les 9 règles complémentaires au contrôle quotidien publié dans OpenMetadata.</span><span class="qui">Data Steward fraude</span></li>
     <li><span>Regrouper les villes rares par région dans la vue du prestataire : le k-anonymat (ville, tranche d’âge) est de 2.</span><span class="qui">DPO et RSSI</span></li>
-    <li><span>Obtenir l’autorisation de la CNDP pour le CIN (loi 09-08, art. 12 e) avant tout envoi au prestataire.</span><span class="qui">DPO</span></li>
+    <li><span>Obtenir l’autorisation de la CNDP pour le CIN (loi 09-08, art. 12 e) et pour le profilage du modèle, avant tout envoi au prestataire et toute mise en production.</span><span class="qui">DPO</span></li>
+    <li><span>Réentraîner le modèle avec des fraudes fractionnées et un cumul sur 7 jours, jusqu’à perdre au plus 15 points au test d’attaque T1 ; garder une règle de cumul simple en attendant.</span><span class="qui">Équipe IA, Direction de la monétique</span></li>
+    <li><span>Former les analystes fraude à la lecture des trois raisons affichées pour chaque alerte du modèle.</span><span class="qui">Équipe fraude</span></li>
   </ol>
   <p class="note">Dans ce projet, tous ces rôles sont tenus par Ilyas Ben Alla.</p>
 </section>
 
 <footer>
-  <p>Sources : <code>notebooks/controle_qualite_gx.ipynb</code> (Great Expectations 1.25), résultats publiés dans OpenMetadata 2.1
+  <p>Sources : <code>notebooks/controle_qualite_gx.ipynb</code> et <code>notebooks/phase1_pilote_cartes.ipynb</code>, <code>livrables/phase1/resultats_pilote.json</code>,
+  rapport complet <a href="rapport_projet.pdf">rapport_projet.pdf</a>. Résultats phase 0 publiés dans OpenMetadata 2.1
   sur <code>depot.v_transactions_typees</code> et <code>operations.v_transactions_controle</code>.
-  Détail des contrôles : <a href="gx_data_docs/index.html">Data Docs Great Expectations</a>. Calcul du {escape(SCORE['date_calcul'][:10])}.
-  Les montants sont ceux du jeu fictif ; les hypothèses économiques du cours (150 M MAD de pertes annuelles) n’entrent pas dans ce calcul.</p>
+  Détail des contrôles : <a href="gx_data_docs/index.html">Data Docs Great Expectations</a>. Calculs du 20/12/2026 (phase 0) et du 21/12/2026 (phase 1).
+  Phase 0 : les montants sont ceux du jeu fictif, sans les hypothèses économiques du cours. Phase 1 : le tableau de bord applique les variations mesurées au pilote aux hypothèses du cours (150 M MAD de pertes, 250 000 alertes par an).</p>
 </footer>
 </main>
 </body>

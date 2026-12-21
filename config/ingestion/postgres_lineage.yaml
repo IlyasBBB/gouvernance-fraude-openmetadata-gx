@@ -8,7 +8,7 @@ source:
       processViewLineage: true
       processQueryLineage: false
       schemaFilterPattern:
-        includes: [depot, referentiel, operations, fraude, qualite, prestataire]
+        includes: [depot, referentiel, operations, fraude, qualite, prestataire, ia]
 sink:
   type: metadata-rest
   config: {}

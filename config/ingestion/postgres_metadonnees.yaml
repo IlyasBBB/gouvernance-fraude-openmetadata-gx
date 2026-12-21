@@ -17,7 +17,7 @@ source:
       includeViews: true
       includeTags: true
       schemaFilterPattern:
-        includes: [depot, referentiel, operations, fraude, qualite, prestataire]
+        includes: [depot, referentiel, operations, fraude, qualite, prestataire, ia]
 sink:
   type: metadata-rest
   config: {}

@@ -11,3 +11,10 @@ liens:
   - [depot.fraudes_averees_brutes, fraude.fraudes_averees, "sql/03_remediation.sql : typage"]
   - [operations.v_transactions_controle, qualite.resultats_controles, "notebooks/controle_qualite_gx.ipynb : historique des scores"]
   - [depot.v_transactions_typees, qualite.resultats_controles, "notebooks/controle_qualite_gx.ipynb : historique des scores"]
+  # phase 1 : historique des cartes
+  - [depot.operations_cartes_brutes, operations.operations_cartes, "sql/11_remediation_cartes.sql : dédoublonnage, typage, quarantaine"]
+  - [depot.porteurs_cartes_bruts, referentiel.porteurs_cartes, "sql/11_remediation_cartes.sql : typage"]
+  - [referentiel.porteurs_cartes, operations.operations_cartes, "sql/11_remediation_cartes.sql : numéro de carte repris du référentiel"]
+  - [depot.operations_cartes_brutes, qualite.quarantaine_cartes, "sql/11_remediation_cartes.sql : lignes non corrigeables et doublons"]
+  - [depot.fraudes_cartes_brutes, fraude.fraudes_cartes, "sql/11_remediation_cartes.sql : étiquettes rattachées à une opération connue"]
+  - [depot.fraudes_cartes_brutes, qualite.quarantaine_cartes, "sql/11_remediation_cartes.sql : étiquettes incohérentes"]

@@ -22,6 +22,14 @@ classifications:
     description: Marqueurs de gouvernance de la qualité.
     tags:
       ChampCritique: L'un des 20 champs clés dont la complétude doit atteindre 98 % (cours p. 33).
+  Usage_IA:
+    description: >
+      Phase 1. Ce qu'un système d'IA a le droit de faire d'une donnée (cours p. 103 à 111). La finalité fixe le
+      niveau de risque : la détection de fraude est hors haut risque, le scoring de crédit est à haut risque.
+    tags:
+      VariableModele: Colonne lue par le modèle de scoring des cartes (directement ou pour calculer une variable).
+      AttributEquite: Sert uniquement à mesurer l'équité des décisions. Interdit comme variable du modèle.
+      FinaliteFraudeUniquement: Donnée réservée à la détection de la fraude. Réutilisation pour le crédit ou le marketing interdite.
 
 # Tags par nom de colonne, appliqués dans toutes les tables où la colonne existe
 colonnes:
@@ -42,6 +50,11 @@ colonnes:
   appareil_pseudo: [Loi_09_08.DonneePersonnelle, Confidentialite.Interne]
   tranche_age: [Confidentialite.Interne]
   reseau_ip: [Confidentialite.Interne]
+  # phase 1
+  numero_carte: [PII.Sensitive, Loi_09_08.DonneeBancaire, Confidentialite.Secret]
+  carte_pseudo: [Loi_09_08.DonneePersonnelle, Confidentialite.Interne]
+  ville_residence: [PII.Sensitive, Loi_09_08.DonneePersonnelle, Confidentialite.Confidentiel]
+  region: [Confidentialite.Interne]
 
 # Niveau de chaque table
 tables:
@@ -57,6 +70,21 @@ tables:
   fraude.alertes: Confidentialite.Confidentiel
   fraude.fraudes_averees: Confidentialite.Confidentiel
   prestataire.v_transactions_pseudonymisees: Confidentialite.Interne
+  # phase 1
+  depot.operations_cartes_brutes: Confidentialite.Secret
+  depot.v_operations_cartes_typees: Confidentialite.Secret
+  depot.porteurs_cartes_bruts: Confidentialite.Secret
+  referentiel.porteurs_cartes: Confidentialite.Secret
+  operations.operations_cartes: Confidentialite.Secret
+  operations.v_operations_cartes_controle: Confidentialite.Secret
+  qualite.quarantaine_cartes: Confidentialite.Secret
+  depot.fraudes_cartes_brutes: Confidentialite.Confidentiel
+  depot.v_etiquettes_cartes_brutes: Confidentialite.Confidentiel
+  fraude.fraudes_cartes: Confidentialite.Confidentiel
+  fraude.v_etiquettes_cartes_controle: Confidentialite.Confidentiel
+  ia.v_entrainement_cartes: Confidentialite.Interne
+  ia.v_groupes_equite: Confidentialite.Interne
+  ia.scores_pilote: Confidentialite.Interne
 
 # Les 20 champs clés, marqués Qualite.ChampCritique sur les tables de transactions
 champs_critiques_tables: [depot.transactions_brutes, depot.v_transactions_typees, operations.transactions, operations.v_transactions_controle]

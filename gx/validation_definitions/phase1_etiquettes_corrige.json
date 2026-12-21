@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "66034b34-5cc8-4607-924e-a5f30eedf1e7",
+      "name": "fraude.v_etiquettes_cartes_controle"
+    },
+    "batch_definition": {
+      "id": "3478e075-2fe1-4aa6-821c-381797030554",
+      "name": "toute_la_table"
+    },
+    "datasource": {
+      "id": "cb0fe5e8-5a94-4c40-b4a5-de54b26c6896",
+      "name": "fraude_db"
+    }
+  },
+  "id": "9182a3c7-9fa7-49d8-8e9c-ee1d0e933d83",
+  "name": "phase1_etiquettes_corrige",
+  "suite": {
+    "id": "1713b817-e418-4e01-8aa8-daa8f2e9a14c",
+    "name": "phase1_etiquettes_corrige"
+  }
+}

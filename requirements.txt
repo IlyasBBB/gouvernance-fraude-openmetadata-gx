@@ -11,3 +11,6 @@ PyYAML==6.0.5
 SQLAlchemy==2.0.59
 playwright==1.66.1
 pypdf==5.4.0
+scikit-learn==1.6.1
+matplotlib==3.10.1
+joblib==1.6.0

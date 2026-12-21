@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "7697f95f-f14c-414e-9052-be99e906af99",
+      "name": "depot.v_etiquettes_cartes_brutes"
+    },
+    "batch_definition": {
+      "id": "e4f26a42-255e-442b-8156-e3857374abc1",
+      "name": "toute_la_table"
+    },
+    "datasource": {
+      "id": "cb0fe5e8-5a94-4c40-b4a5-de54b26c6896",
+      "name": "fraude_db"
+    }
+  },
+  "id": "fd603bf7-958d-471d-8c04-1f6d3389bc24",
+  "name": "phase1_etiquettes_brut",
+  "suite": {
+    "id": "480ac8a6-92c3-4ecf-a129-d23f13321e9b",
+    "name": "phase1_etiquettes_brut"
+  }
+}

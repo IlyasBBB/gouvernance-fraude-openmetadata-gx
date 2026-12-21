@@ -1,0 +1,89 @@
+# Porte qualité de la phase 1 : contrôles de l'historique cartes AVANT tout entraînement.
+# Cours p. 105 : « Un modèle n'est jamais plus fiable que les données qui l'ont entraîné. »
+# Même méthode que la phase 0 (config/qualite/regles.yaml) et même score pondéré (config/qualite/score.yaml).
+# Data Owner : Directeur de la monétique. Data Steward : Data Steward fraude.
+
+operations:
+  - id: Q1
+    dimension: Complétude
+    criticite: critique
+    expectation: ExpectColumnValuesToNotBeNull
+    colonne: montant
+    justification: Sans montant, l'opération ne peut être ni scorée ni comptée dans les pertes.
+  - id: Q2
+    dimension: Complétude
+    criticite: critique
+    expectation: ExpectColumnValuesToNotBeNull
+    colonne: horodatage_operation
+    justification: Sans date, l'opération ne peut pas être placée dans le découpage historique / pilote ni dans les fenêtres de vitesse.
+    defauts_vises: [P06]
+  - id: Q3
+    dimension: Complétude
+    criticite: majeure
+    expectation: ExpectColumnValuesToNotBeNull
+    colonne: mcc
+    justification: Le code commerçant est une variable du modèle ; vide, il fausse le profil habituel du client.
+    defauts_vises: [P02]
+  - id: Q4
+    dimension: Validité
+    criticite: critique
+    expectation: ExpectColumnValuesToMatchRegex
+    colonne: horodatage_operation
+    regex: '^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$'
+    justification: Les variables de vitesse (opérations sur 1 h et 24 h) exigent un horodatage à la seconde dans un format unique.
+  - id: Q5
+    dimension: Validité
+    criticite: majeure
+    expectation: ExpectColumnValuesToMatchRegex
+    colonne: montant
+    regex: '^[0-9]+\.[0-9]{2}$'
+    justification: Un montant au format français est lu comme vide par le modèle.
+    defauts_vises: [P03]
+  - id: Q6
+    dimension: Exactitude
+    criticite: majeure
+    expectation: ExpectColumnValuesToBeInSet
+    colonne: carte_valide
+    valeurs: [true]
+    justification: Un numéro de carte dont la clé de Luhn est fausse crée une « nouvelle carte » sans historique, donc un faux nouveau client pour le modèle.
+    defauts_vises: [P05]
+  - id: Q7
+    dimension: Validité
+    criticite: mineure
+    expectation: ExpectColumnValuesToMatchRegex
+    colonne: pays_operation
+    regex: '^[A-Z]{2}$'
+    justification: Un code pays en minuscules est vu comme un pays inconnu, donc comme une opération « à l'étranger ».
+    defauts_vises: [P04]
+  - id: Q8
+    dimension: Unicité
+    criticite: critique
+    expectation: ExpectColumnValuesToBeUnique
+    colonne: id_operation
+    justification: Une opération en double compte deux fois et, si c'est une fraude, double son poids à l'entraînement.
+    defauts_vises: [P01]
+
+etiquettes:
+  - id: E1
+    dimension: Cohérence
+    criticite: critique
+    expectation: ExpectColumnValuesToBeInSet
+    colonne: operation_connue
+    valeurs: [true]
+    justification: Une fraude rattachée à une opération inexistante est une étiquette perdue pour l'entraînement.
+    defauts_vises: [P08]
+  - id: E2
+    dimension: Cohérence
+    criticite: majeure
+    expectation: ExpectColumnValuesToBeInSet
+    colonne: confirmation_apres
+    valeurs: [true]
+    justification: Une confirmation datée avant l'opération trahit une erreur de saisie ou de rattachement de l'étiquette.
+    defauts_vises: [P07]
+
+# Champs clés de la complétude (équivalent des 20 champs clés de la phase 0, p. 33) :
+# toutes les colonnes lues par le modèle ou par le calcul des KPI. id_appareil, adresse_ip et ville_operation
+# sont vides par construction pour une partie des opérations (paiement en magasin, opération à l'étranger).
+champs_cles: [id_operation, horodatage_operation, montant, devise, numero_carte, id_client, type_operation,
+              mode_saisie, id_commercant, mcc, pays_operation, score_moteur_regles, alerte_generee,
+              statut_operation, date_chargement]

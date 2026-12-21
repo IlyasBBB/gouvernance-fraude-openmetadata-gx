@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "d744b202-1134-4938-84aa-fdfcab9e6cc0",
+      "name": "depot.v_operations_cartes_typees"
+    },
+    "batch_definition": {
+      "id": "b38f1d57-8fba-42c7-a7b6-0c05588155b3",
+      "name": "toute_la_table"
+    },
+    "datasource": {
+      "id": "cb0fe5e8-5a94-4c40-b4a5-de54b26c6896",
+      "name": "fraude_db"
+    }
+  },
+  "id": "baa978f4-ee82-4efb-b571-445fb127a778",
+  "name": "phase1_operations_brut",
+  "suite": {
+    "id": "9545410c-d23e-45f7-9ae9-54c90fd255d7",
+    "name": "phase1_operations_brut"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "expectations": [
+    {
+      "description": "Q1 : Sans montant, l'op\u00e9ration ne peut \u00eatre ni scor\u00e9e ni compt\u00e9e dans les pertes.",
+      "id": "da0ab394-004d-4b79-9fe7-0dee92299c13",
+      "kwargs": {
+        "column": "montant"
+      },
+      "meta": {
+        "criticite": "critique",
+        "dimension": "Compl\u00e9tude",
+        "id": "Q1"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "description": "Q2 : Sans date, l'op\u00e9ration ne peut pas \u00eatre plac\u00e9e dans le d\u00e9coupage historique / pilote ni dans les fen\u00eatres de vitesse.",
+      "id": "295ed26a-7577-4463-8225-5bdab939fc96",
+      "kwargs": {
+        "column": "horodatage_operation"
+      },
+      "meta": {
+        "criticite": "critique",
+        "dimension": "Compl\u00e9tude",
+        "id": "Q2"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "description": "Q3 : Le code commer\u00e7ant est une variable du mod\u00e8le ; vide, il fausse le profil habituel du client.",
+      "id": "c9074c09-91bd-4d9e-82e6-7e21b814fa48",
+      "kwargs": {
+        "column": "mcc"
+      },
+      "meta": {
+        "criticite": "majeure",
+        "dimension": "Compl\u00e9tude",
+        "id": "Q3"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "description": "Q4 : Les variables de vitesse (op\u00e9rations sur 1 h et 24 h) exigent un horodatage \u00e0 la seconde dans un format unique.",
+      "id": "c3da1bd1-5db8-45bd-908b-293200c5c554",
+      "kwargs": {
+        "column": "horodatage_operation",
+        "regex": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$"
+      },
+      "meta": {
+        "criticite": "critique",
+        "dimension": "Validit\u00e9",
+        "id": "Q4"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_match_regex"
+    },
+    {
+      "description": "Q5 : Un montant au format fran\u00e7ais est lu comme vide par le mod\u00e8le.",
+      "id": "7dd63882-b297-4ce8-8dab-dbdff50a28d4",
+      "kwargs": {
+        "column": "montant",
+        "regex": "^[0-9]+\\.[0-9]{2}$"
+      },
+      "meta": {
+        "criticite": "majeure",
+        "dimension": "Validit\u00e9",
+        "id": "Q5"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_match_regex"
+    },
+    {
+      "description": "Q6 : Un num\u00e9ro de carte dont la cl\u00e9 de Luhn est fausse cr\u00e9e une \u00ab nouvelle carte \u00bb sans historique, donc un faux nouveau client pour le mod\u00e8le.",
+      "id": "422798b3-4c7c-41f7-9565-c14642254ef7",
+      "kwargs": {
+        "column": "carte_valide",
+        "value_set": [
+          true
+        ]
+      },
+      "meta": {
+        "criticite": "majeure",
+        "dimension": "Exactitude",
+        "id": "Q6"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "description": "Q7 : Un code pays en minuscules est vu comme un pays inconnu, donc comme une op\u00e9ration \u00ab \u00e0 l'\u00e9tranger \u00bb.",
+      "id": "eb167174-cf6b-4494-98fd-ada01af1dc6b",
+      "kwargs": {
+        "column": "pays_operation",
+        "regex": "^[A-Z]{2}$"
+      },
+      "meta": {
+        "criticite": "mineure",
+        "dimension": "Validit\u00e9",
+        "id": "Q7"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_match_regex"
+    },
+    {
+      "description": "Q8 : Une op\u00e9ration en double compte deux fois et, si c'est une fraude, double son poids \u00e0 l'entra\u00eenement.",
+      "id": "3490808b-aeee-4484-b9ad-6d93005eb54b",
+      "kwargs": {
+        "column": "id_operation"
+      },
+      "meta": {
+        "criticite": "critique",
+        "dimension": "Unicit\u00e9",
+        "id": "Q8"
+      },
+      "severity": "critical",
+      "type": "expect_column_values_to_be_unique"
+    }
+  ],
+  "id": "992cc7cc-0bf9-4a5a-92e1-a684c437a5ca",
+  "meta": {
+    "great_expectations_version": "1.25.0"
+  },
+  "name": "phase1_operations_corrige",
+  "notes": null
+}

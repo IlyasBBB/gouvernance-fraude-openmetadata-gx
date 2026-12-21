@@ -1,0 +1,1031 @@
+{
+  "date_calcul": "2026-12-21T12:21:50+00:00",
+  "version_modele": "scoring-cartes-1.0",
+  "periodes": {
+    "entrainement": {
+      "debut": "2024-05-01 00:28:03",
+      "fin": "2025-10-31 23:50:17",
+      "operations": 137740,
+      "fraudes": 656
+    },
+    "validation": {
+      "debut": "2025-11-01 00:36:17",
+      "fin": "2026-04-30 23:58:31",
+      "operations": 45460,
+      "fraudes": 256
+    },
+    "pilote": {
+      "debut": "2026-05-01 00:39:27",
+      "fin": "2026-10-31 23:40:50",
+      "operations": 46583,
+      "fraudes": 283
+    }
+  },
+  "fraudes_connues_a_l_entrainement": 622,
+  "porte_qualite": {
+    "brut": {
+      "score_global": 99.76,
+      "scores_par_dimension": {
+        "Cohérence": 99.72,
+        "Complétude": 99.87,
+        "Exactitude": 99.86,
+        "Unicité": 99.19,
+        "Validité": 99.9
+      },
+      "completude_champs_cles": 99.97,
+      "doublons_techniques": 2248,
+      "mois_historique_fraude": 24,
+      "decision": "GO SOUS CONDITIONS",
+      "raisons": [
+        "2248 doublons techniques"
+      ],
+      "regles": [
+        {
+          "id": "Q1",
+          "dimension": "Complétude",
+          "criticite": "critique",
+          "lignes_controlees": 278041,
+          "lignes_non_conformes": 0,
+          "taux_conformite": 100.0
+        },
+        {
+          "id": "Q5",
+          "dimension": "Validité",
+          "criticite": "majeure",
+          "lignes_controlees": 278041,
+          "lignes_non_conformes": 554,
+          "taux_conformite": 99.8
+        },
+        {
+          "id": "Q2",
+          "dimension": "Complétude",
+          "criticite": "critique",
+          "lignes_controlees": 278041,
+          "lignes_non_conformes": 405,
+          "taux_conformite": 99.85
+        },
+        {
+          "id": "Q4",
+          "dimension": "Validité",
+          "criticite": "critique",
+          "lignes_controlees": 278041,
+          "lignes_non_conformes": 0,
+          "taux_conformite": 100.0
+        },
+        {
+          "id": "Q3",
+          "dimension": "Complétude",
+          "criticite": "majeure",
+          "lignes_controlees": 278041,
+          "lignes_non_conformes": 824,
+          "taux_conformite": 99.7
+        },
+        {
+          "id": "Q6",
+          "dimension": "Exactitude",
+          "criticite": "majeure",
+          "lignes_controlees": 278041,
+          "lignes_non_conformes": 398,
+          "taux_conformite": 99.86
+        },
+        {
+          "id": "Q7",
+          "dimension": "Validité",
+          "criticite": "mineure",
+          "lignes_controlees": 278041,
+          "lignes_non_conformes": 536,
+          "taux_conformite": 99.81
+        },
+        {
+          "id": "Q8",
+          "dimension": "Unicité",
+          "criticite": "critique",
+          "lignes_controlees": 278041,
+          "lignes_non_conformes": 2248,
+          "taux_conformite": 99.19
+        },
+        {
+          "id": "E1",
+          "dimension": "Cohérence",
+          "criticite": "critique",
+          "lignes_controlees": 1208,
+          "lignes_non_conformes": 3,
+          "taux_conformite": 99.75
+        },
+        {
+          "id": "E2",
+          "dimension": "Cohérence",
+          "criticite": "majeure",
+          "lignes_controlees": 1208,
+          "lignes_non_conformes": 4,
+          "taux_conformite": 99.67
+        }
+      ],
+      "detection_defauts": {
+        "P01": 100.0,
+        "P02": 100.0,
+        "P03": 100.0,
+        "P04": 100.0,
+        "P05": 100.0,
+        "P06": 100.0,
+        "P07": 100.0,
+        "P08": 100.0
+      }
+    },
+    "corrige": {
+      "score_global": 100.0,
+      "scores_par_dimension": {
+        "Cohérence": 100.0,
+        "Complétude": 100.0,
+        "Exactitude": 100.0,
+        "Unicité": 100.0,
+        "Validité": 100.0
+      },
+      "completude_champs_cles": 100.0,
+      "doublons_techniques": 0,
+      "mois_historique_fraude": 24,
+      "decision": "GO",
+      "raisons": [],
+      "regles": [
+        {
+          "id": "Q1",
+          "dimension": "Complétude",
+          "criticite": "critique",
+          "lignes_controlees": 275690,
+          "lignes_non_conformes": 0,
+          "taux_conformite": 100.0
+        },
+        {
+          "id": "Q5",
+          "dimension": "Validité",
+          "criticite": "majeure",
+          "lignes_controlees": 275690,
+          "lignes_non_conformes": 0,
+          "taux_conformite": 100.0
+        },
+        {
+          "id": "Q2",
+          "dimension": "Complétude",
+          "criticite": "critique",
+          "lignes_controlees": 275690,
+          "lignes_non_conformes": 0,
+          "taux_conformite": 100.0
+        },
+        {
+          "id": "Q4",
+          "dimension": "Validité",
+          "criticite": "critique",
+          "lignes_controlees": 275690,
+          "lignes_non_conformes": 0,
+          "taux_conformite": 100.0
+        },
+        {
+          "id": "Q3",
+          "dimension": "Complétude",
+          "criticite": "majeure",
+          "lignes_controlees": 275690,
+          "lignes_non_conformes": 0,
+          "taux_conformite": 100.0
+        },
+        {
+          "id": "Q6",
+          "dimension": "Exactitude",
+          "criticite": "majeure",
+          "lignes_controlees": 275690,
+          "lignes_non_conformes": 0,
+          "taux_conformite": 100.0
+        },
+        {
+          "id": "Q7",
+          "dimension": "Validité",
+          "criticite": "mineure",
+          "lignes_controlees": 275690,
+          "lignes_non_conformes": 0,
+          "taux_conformite": 100.0
+        },
+        {
+          "id": "Q8",
+          "dimension": "Unicité",
+          "criticite": "critique",
+          "lignes_controlees": 275690,
+          "lignes_non_conformes": 0,
+          "taux_conformite": 100.0
+        },
+        {
+          "id": "E1",
+          "dimension": "Cohérence",
+          "criticite": "critique",
+          "lignes_controlees": 1195,
+          "lignes_non_conformes": 0,
+          "taux_conformite": 100.0
+        },
+        {
+          "id": "E2",
+          "dimension": "Cohérence",
+          "criticite": "majeure",
+          "lignes_controlees": 1195,
+          "lignes_non_conformes": 0,
+          "taux_conformite": 100.0
+        }
+      ]
+    }
+  },
+  "budget_alertes_validation": 1298,
+  "comparaison_validation": {
+    "regles": {
+      "validation": {
+        "operations": 45460,
+        "fraudes": 256,
+        "fraude_mad": 338454.0,
+        "part_fraude_bloquee_montant": 40.4,
+        "part_fraude_bloquee_nombre": 17.6,
+        "pertes_mad": 201656.7,
+        "alertes": 1546,
+        "precision_alertes": 2.9,
+        "faux_positifs": 1501,
+        "cartes_bloquees_a_tort": 970,
+        "cout_total_mad": 387176.7
+      },
+      "seuil": "score moteur >= 70"
+    },
+    "logistique": {
+      "validation": {
+        "operations": 45460,
+        "fraudes": 256,
+        "fraude_mad": 338454.0,
+        "part_fraude_bloquee_montant": 57.6,
+        "part_fraude_bloquee_nombre": 35.9,
+        "pertes_mad": 143344.68,
+        "alertes": 703,
+        "precision_alertes": 13.1,
+        "faux_positifs": 611,
+        "cartes_bloquees_a_tort": 458,
+        "cout_total_mad": 227704.68
+      },
+      "seuil": 0.9088,
+      "auc_roc": 0.915,
+      "precision_moyenne": 0.079
+    },
+    "boosting": {
+      "validation": {
+        "operations": 45460,
+        "fraudes": 256,
+        "fraude_mad": 338454.0,
+        "part_fraude_bloquee_montant": 74.3,
+        "part_fraude_bloquee_nombre": 55.1,
+        "pertes_mad": 87083.85,
+        "alertes": 363,
+        "precision_alertes": 38.8,
+        "faux_positifs": 222,
+        "cartes_bloquees_a_tort": 191,
+        "cout_total_mad": 130643.85
+      },
+      "seuil": 0.0524,
+      "auc_roc": 0.956,
+      "precision_moyenne": 0.383
+    }
+  },
+  "modele_retenu": "boosting",
+  "justification_choix": "validation : logistique 57.6 %, boosting 74.3 % de fraude bloquée (montant) ; modèle retenu : boosting",
+  "seuil": 0.0524,
+  "pilote": {
+    "regles": {
+      "operations": 46583,
+      "fraudes": 283,
+      "fraude_mad": 314226.17,
+      "part_fraude_bloquee_montant": 28.9,
+      "part_fraude_bloquee_nombre": 12.0,
+      "pertes_mad": 223528.67,
+      "alertes": 1528,
+      "precision_alertes": 2.2,
+      "faux_positifs": 1494,
+      "cartes_bloquees_a_tort": 970,
+      "cout_total_mad": 406888.67
+    },
+    "modele": {
+      "operations": 46583,
+      "fraudes": 283,
+      "fraude_mad": 314226.17,
+      "part_fraude_bloquee_montant": 69.8,
+      "part_fraude_bloquee_nombre": 55.1,
+      "pertes_mad": 95029.93,
+      "alertes": 360,
+      "precision_alertes": 43.3,
+      "faux_positifs": 204,
+      "cartes_bloquees_a_tort": 186,
+      "cout_total_mad": 138229.93
+    },
+    "autres_candidats": {
+      "logistique": {
+        "operations": 46583,
+        "fraudes": 283,
+        "fraude_mad": 314226.17,
+        "part_fraude_bloquee_montant": 49.5,
+        "part_fraude_bloquee_nombre": 36.0,
+        "pertes_mad": 158699.8,
+        "alertes": 652,
+        "precision_alertes": 15.6,
+        "faux_positifs": 550,
+        "cartes_bloquees_a_tort": 435,
+        "cout_total_mad": 236939.8
+      }
+    }
+  },
+  "pilote_par_type_de_fraude": [
+    {
+      "type_fraude": "CARTE_VOLEE",
+      "fraudes": 48,
+      "bloquees_modele": 9,
+      "bloquees_regles": 1
+    },
+    {
+      "type_fraude": "CONTREFACON_CARTE",
+      "fraudes": 17,
+      "bloquees_modele": 16,
+      "bloquees_regles": 11
+    },
+    {
+      "type_fraude": "FRACTIONNEMENT_ECOMMERCE",
+      "fraudes": 159,
+      "bloquees_modele": 88,
+      "bloquees_regles": 4
+    },
+    {
+      "type_fraude": "FRAUDE_ECOMMERCE",
+      "fraudes": 59,
+      "bloquees_modele": 43,
+      "bloquees_regles": 18
+    }
+  ],
+  "echelle_banque": {
+    "fraude_tentee_mad": 250000000,
+    "pertes_annuelles_mad": 75500000,
+    "pertes_annuelles_prudent_mad": 105500000,
+    "part_bloquee_prudente": 57.8,
+    "alertes_par_an": 58901,
+    "variation_alertes_pct": -76.4,
+    "variation_cartes_bloquees_a_tort_pct": -80.8
+  },
+  "business_case": {
+    "central": {
+      "fraude_evitee_mad": 74500000,
+      "alertes_en_moins_mad": 22931880,
+      "cout_projet_mad": -18000000,
+      "gain_net_annee1_avant_run_mad": 79431880,
+      "cout_run_annuel_mad": -6000000
+    },
+    "prudent": {
+      "fraude_evitee_mad": 44500000,
+      "alertes_en_moins_mad": 22931880,
+      "cout_projet_mad": -18000000,
+      "gain_net_annee1_avant_run_mad": 49431880,
+      "cout_run_annuel_mad": -6000000
+    },
+    "cours_p30": {
+      "fraude_evitee_mad": 30000000,
+      "alertes_en_moins_mad": 9000000,
+      "cout_projet_mad": -18000000,
+      "gain_net_annee1_avant_run_mad": 21000000
+    }
+  },
+  "equite": {
+    "tranche_age": [
+      {
+        "groupe": "18-29",
+        "systeme": "modele",
+        "cartes_actives": 424,
+        "cartes_bloquees_a_tort": 28,
+        "taux_pct": 6.6,
+        "ratio_a_la_moyenne": 1.04
+      },
+      {
+        "groupe": "30-44",
+        "systeme": "modele",
+        "cartes_actives": 835,
+        "cartes_bloquees_a_tort": 56,
+        "taux_pct": 6.71,
+        "ratio_a_la_moyenne": 1.05
+      },
+      {
+        "groupe": "45-59",
+        "systeme": "modele",
+        "cartes_actives": 729,
+        "cartes_bloquees_a_tort": 48,
+        "taux_pct": 6.58,
+        "ratio_a_la_moyenne": 1.03
+      },
+      {
+        "groupe": "60+",
+        "systeme": "modele",
+        "cartes_actives": 929,
+        "cartes_bloquees_a_tort": 54,
+        "taux_pct": 5.81,
+        "ratio_a_la_moyenne": 0.91
+      },
+      {
+        "groupe": "18-29",
+        "systeme": "regles",
+        "cartes_actives": 424,
+        "cartes_bloquees_a_tort": 154,
+        "taux_pct": 36.32,
+        "ratio_a_la_moyenne": 1.09
+      },
+      {
+        "groupe": "30-44",
+        "systeme": "regles",
+        "cartes_actives": 835,
+        "cartes_bloquees_a_tort": 289,
+        "taux_pct": 34.61,
+        "ratio_a_la_moyenne": 1.04
+      },
+      {
+        "groupe": "45-59",
+        "systeme": "regles",
+        "cartes_actives": 729,
+        "cartes_bloquees_a_tort": 246,
+        "taux_pct": 33.74,
+        "ratio_a_la_moyenne": 1.01
+      },
+      {
+        "groupe": "60+",
+        "systeme": "regles",
+        "cartes_actives": 929,
+        "cartes_bloquees_a_tort": 281,
+        "taux_pct": 30.25,
+        "ratio_a_la_moyenne": 0.91
+      }
+    ],
+    "region": [
+      {
+        "groupe": "Béni Mellal-Khénifra",
+        "systeme": "modele",
+        "cartes_actives": 57,
+        "cartes_bloquees_a_tort": 4,
+        "taux_pct": 7.02,
+        "ratio_a_la_moyenne": 1.1
+      },
+      {
+        "groupe": "Casablanca-Settat",
+        "systeme": "modele",
+        "cartes_actives": 966,
+        "cartes_bloquees_a_tort": 63,
+        "taux_pct": 6.52,
+        "ratio_a_la_moyenne": 1.02
+      },
+      {
+        "groupe": "Fès-Meknès",
+        "systeme": "modele",
+        "cartes_actives": 373,
+        "cartes_bloquees_a_tort": 29,
+        "taux_pct": 7.77,
+        "ratio_a_la_moyenne": 1.22
+      },
+      {
+        "groupe": "Laâyoune-Sakia El Hamra",
+        "systeme": "modele",
+        "cartes_actives": 63,
+        "cartes_bloquees_a_tort": 3,
+        "taux_pct": 4.76,
+        "ratio_a_la_moyenne": 0.75
+      },
+      {
+        "groupe": "Marrakech-Safi",
+        "systeme": "modele",
+        "cartes_actives": 359,
+        "cartes_bloquees_a_tort": 23,
+        "taux_pct": 6.41,
+        "ratio_a_la_moyenne": 1.0
+      },
+      {
+        "groupe": "Oriental",
+        "systeme": "modele",
+        "cartes_actives": 115,
+        "cartes_bloquees_a_tort": 6,
+        "taux_pct": 5.22,
+        "ratio_a_la_moyenne": 0.82
+      },
+      {
+        "groupe": "Rabat-Salé-Kénitra",
+        "systeme": "modele",
+        "cartes_actives": 448,
+        "cartes_bloquees_a_tort": 27,
+        "taux_pct": 6.03,
+        "ratio_a_la_moyenne": 0.95
+      },
+      {
+        "groupe": "Souss-Massa",
+        "systeme": "modele",
+        "cartes_actives": 182,
+        "cartes_bloquees_a_tort": 13,
+        "taux_pct": 7.14,
+        "ratio_a_la_moyenne": 1.12
+      },
+      {
+        "groupe": "Tanger-Tétouan-Al Hoceïma",
+        "systeme": "modele",
+        "cartes_actives": 354,
+        "cartes_bloquees_a_tort": 18,
+        "taux_pct": 5.08,
+        "ratio_a_la_moyenne": 0.8
+      },
+      {
+        "groupe": "Béni Mellal-Khénifra",
+        "systeme": "regles",
+        "cartes_actives": 57,
+        "cartes_bloquees_a_tort": 23,
+        "taux_pct": 40.35,
+        "ratio_a_la_moyenne": 1.21
+      },
+      {
+        "groupe": "Casablanca-Settat",
+        "systeme": "regles",
+        "cartes_actives": 966,
+        "cartes_bloquees_a_tort": 317,
+        "taux_pct": 32.82,
+        "ratio_a_la_moyenne": 0.99
+      },
+      {
+        "groupe": "Fès-Meknès",
+        "systeme": "regles",
+        "cartes_actives": 373,
+        "cartes_bloquees_a_tort": 128,
+        "taux_pct": 34.32,
+        "ratio_a_la_moyenne": 1.03
+      },
+      {
+        "groupe": "Laâyoune-Sakia El Hamra",
+        "systeme": "regles",
+        "cartes_actives": 63,
+        "cartes_bloquees_a_tort": 23,
+        "taux_pct": 36.51,
+        "ratio_a_la_moyenne": 1.1
+      },
+      {
+        "groupe": "Marrakech-Safi",
+        "systeme": "regles",
+        "cartes_actives": 359,
+        "cartes_bloquees_a_tort": 119,
+        "taux_pct": 33.15,
+        "ratio_a_la_moyenne": 1.0
+      },
+      {
+        "groupe": "Oriental",
+        "systeme": "regles",
+        "cartes_actives": 115,
+        "cartes_bloquees_a_tort": 38,
+        "taux_pct": 33.04,
+        "ratio_a_la_moyenne": 0.99
+      },
+      {
+        "groupe": "Rabat-Salé-Kénitra",
+        "systeme": "regles",
+        "cartes_actives": 448,
+        "cartes_bloquees_a_tort": 151,
+        "taux_pct": 33.71,
+        "ratio_a_la_moyenne": 1.01
+      },
+      {
+        "groupe": "Souss-Massa",
+        "systeme": "regles",
+        "cartes_actives": 182,
+        "cartes_bloquees_a_tort": 57,
+        "taux_pct": 31.32,
+        "ratio_a_la_moyenne": 0.94
+      },
+      {
+        "groupe": "Tanger-Tétouan-Al Hoceïma",
+        "systeme": "regles",
+        "cartes_actives": 354,
+        "cartes_bloquees_a_tort": 114,
+        "taux_pct": 32.2,
+        "ratio_a_la_moyenne": 0.97
+      }
+    ]
+  },
+  "equite_ratio_max": 1.22,
+  "robustesse": [
+    {
+      "test": "T0 référence (pilote tel quel)",
+      "bloquee_montant": 69.8,
+      "bloquee_nombre": 55.1,
+      "perte_points_montant": 0.0
+    },
+    {
+      "test": "T1 montants découpés sous 1 000 MAD",
+      "bloquee_montant": 43.9,
+      "bloquee_nombre": 47.3,
+      "perte_points_montant": 25.9
+    },
+    {
+      "test": "T2 fraudeur patient (une opération par jour)",
+      "bloquee_montant": 58.3,
+      "bloquee_nombre": 38.9,
+      "perte_points_montant": 11.5
+    },
+    {
+      "test": "T3 imitation complète des habitudes (pire cas)",
+      "bloquee_montant": 22.6,
+      "bloquee_nombre": 21.2,
+      "perte_points_montant": 47.2
+    },
+    {
+      "test": "T4 panne de la donnée appareil et réseau",
+      "bloquee_montant": 58.3,
+      "bloquee_nombre": 36.7,
+      "perte_points_montant": 11.5,
+      "alertes": 324
+    }
+  ],
+  "importance_variables": [
+    {
+      "variable": "log_minutes_depuis_precedente",
+      "libelle": "Temps écoulé depuis l'opération précédente (log)",
+      "importance": 0.2742
+    },
+    {
+      "variable": "ratio_montant_habituel",
+      "libelle": "Montant rapporté à la médiane des opérations passées de la carte",
+      "importance": 0.1873
+    },
+    {
+      "variable": "montant_24h",
+      "libelle": "Montant dépensé avec la carte dans les 24 h précédentes",
+      "importance": 0.1717
+    },
+    {
+      "variable": "nouvel_appareil",
+      "libelle": "Appareil jamais vu sur cette carte (paiement en ligne)",
+      "importance": 0.1641
+    },
+    {
+      "variable": "nouveau_reseau_ip",
+      "libelle": "Réseau internet jamais vu sur cette carte",
+      "importance": 0.1436
+    },
+    {
+      "variable": "log_montant",
+      "libelle": "Montant de l'opération (échelle log)",
+      "importance": 0.1279
+    },
+    {
+      "variable": "mode_puce",
+      "libelle": "Paiement à la puce",
+      "importance": 0.0855
+    },
+    {
+      "variable": "heure",
+      "libelle": "Heure de l'opération",
+      "importance": 0.0546
+    },
+    {
+      "variable": "mode_piste",
+      "libelle": "Lecture de la piste magnétique",
+      "importance": 0.0318
+    },
+    {
+      "variable": "retrait",
+      "libelle": "Retrait au distributeur",
+      "importance": 0.0199
+    },
+    {
+      "variable": "mode_ecommerce",
+      "libelle": "Paiement en ligne",
+      "importance": 0.0179
+    },
+    {
+      "variable": "nouveau_mcc",
+      "libelle": "Type de commerce jamais vu sur cette carte",
+      "importance": 0.0169
+    },
+    {
+      "variable": "mcc_risque",
+      "libelle": "Commerce à risque (bijouterie, jeux, électronique, hôtel)",
+      "importance": 0.0149
+    },
+    {
+      "variable": "nb_operations_24h",
+      "libelle": "Opérations de la carte dans les 24 h précédentes",
+      "importance": 0.0146
+    },
+    {
+      "variable": "hors_ville_habituelle",
+      "libelle": "Paiement en magasin hors de la ville habituelle de la carte",
+      "importance": 0.0139
+    },
+    {
+      "variable": "nb_operations_1h",
+      "libelle": "Opérations de la carte dans l'heure précédente",
+      "importance": 0.0118
+    },
+    {
+      "variable": "etranger",
+      "libelle": "Opération hors du Maroc",
+      "importance": 0.0098
+    },
+    {
+      "variable": "nouveau_pays",
+      "libelle": "Pays jamais vu sur cette carte",
+      "importance": 0.0038
+    },
+    {
+      "variable": "mode_sans_contact",
+      "libelle": "Paiement sans contact",
+      "importance": 0.0033
+    },
+    {
+      "variable": "historique_court",
+      "libelle": "Moins de 5 opérations connues sur la carte",
+      "importance": -0.0004
+    },
+    {
+      "variable": "nuit",
+      "libelle": "Opération entre minuit et 5 h",
+      "importance": -0.0004
+    }
+  ],
+  "exemples_alertes": [
+    {
+      "id_operation": "OC2026100271158",
+      "score_modele": 0.9353,
+      "montant": 3400.0,
+      "mode_saisie": "PISTE",
+      "fraude": 1,
+      "raisons": "Montant rapporté à la médiane des opérations passées de la carte (−0,83) ; Montant dépensé avec la carte dans les 24 h précédentes (−0,25) ; Lecture de la piste magnétique (−0,15)"
+    },
+    {
+      "id_operation": "OC2026060241811",
+      "score_modele": 0.9256,
+      "montant": 4618.04,
+      "mode_saisie": "ECOMMERCE",
+      "fraude": 1,
+      "raisons": "Temps écoulé depuis l'opération précédente (log) (−0,58) ; Montant dépensé avec la carte dans les 24 h précédentes (−0,33) ; Type de commerce jamais vu sur cette carte (−0,07)"
+    },
+    {
+      "id_operation": "OC2026070252517",
+      "score_modele": 0.921,
+      "montant": 25.2,
+      "mode_saisie": "ECOMMERCE",
+      "fraude": 1,
+      "raisons": "Appareil jamais vu sur cette carte (paiement en ligne) (−0,92) ; Réseau internet jamais vu sur cette carte (−0,88) ; Montant rapporté à la médiane des opérations passées de la carte (−0,47)"
+    },
+    {
+      "id_operation": "OC2026090263289",
+      "score_modele": 0.9168,
+      "montant": 17.88,
+      "mode_saisie": "ECOMMERCE",
+      "fraude": 1,
+      "raisons": "Appareil jamais vu sur cette carte (paiement en ligne) (−0,92) ; Réseau internet jamais vu sur cette carte (−0,88) ; Montant rapporté à la médiane des opérations passées de la carte (−0,64)"
+    },
+    {
+      "id_operation": "OC2026090268545",
+      "score_modele": 0.9088,
+      "montant": 22.59,
+      "mode_saisie": "ECOMMERCE",
+      "fraude": 1,
+      "raisons": "Appareil jamais vu sur cette carte (paiement en ligne) (−0,91) ; Réseau internet jamais vu sur cette carte (−0,88) ; Montant rapporté à la médiane des opérations passées de la carte (−0,79)"
+    },
+    {
+      "id_operation": "OC2026100275214",
+      "score_modele": 0.9023,
+      "montant": 4831.95,
+      "mode_saisie": "PISTE",
+      "fraude": 1,
+      "raisons": "Montant rapporté à la médiane des opérations passées de la carte (−0,64) ; Montant de l'opération (échelle log) (−0,25) ; Montant dépensé avec la carte dans les 24 h précédentes (−0,25)"
+    },
+    {
+      "id_operation": "OC2026060241793",
+      "score_modele": 0.8884,
+      "montant": 3962.07,
+      "mode_saisie": "ECOMMERCE",
+      "fraude": 1,
+      "raisons": "Montant rapporté à la médiane des opérations passées de la carte (−0,87) ; Temps écoulé depuis l'opération précédente (log) (−0,86) ; Montant de l'opération (échelle log) (−0,65)"
+    },
+    {
+      "id_operation": "OC2026070253091",
+      "score_modele": 0.8879,
+      "montant": 15.25,
+      "mode_saisie": "ECOMMERCE",
+      "fraude": 1,
+      "raisons": "Appareil jamais vu sur cette carte (paiement en ligne) (−0,89) ; Réseau internet jamais vu sur cette carte (−0,87) ; Montant rapporté à la médiane des opérations passées de la carte (−0,78)"
+    }
+  ],
+  "suivi_mensuel": [
+    {
+      "mois": "2026-05",
+      "operations": 7844,
+      "fraudes": 32,
+      "bloquee_modele_montant": 57.8,
+      "bloquee_regles_montant": 24.0,
+      "alertes_modele": 59,
+      "alertes_regles": 270,
+      "psi_max": 0.086,
+      "variable_psi_max": "nouveau_mcc",
+      "part_nouveau_mcc_pct": 2.3,
+      "psi_montant_des_fraudes": 1.92,
+      "part_nouveau_mcc_entrainement_pct": 8.6
+    },
+    {
+      "mois": "2026-06",
+      "operations": 7610,
+      "fraudes": 46,
+      "bloquee_modele_montant": 72.3,
+      "bloquee_regles_montant": 28.8,
+      "alertes_modele": 45,
+      "alertes_regles": 233,
+      "psi_max": 0.079,
+      "variable_psi_max": "nouveau_mcc",
+      "part_nouveau_mcc_pct": 2.5,
+      "psi_montant_des_fraudes": 0.145,
+      "part_nouveau_mcc_entrainement_pct": 8.6
+    },
+    {
+      "mois": "2026-07",
+      "operations": 7794,
+      "fraudes": 42,
+      "bloquee_modele_montant": 76.1,
+      "bloquee_regles_montant": 3.2,
+      "alertes_modele": 66,
+      "alertes_regles": 241,
+      "psi_max": 0.089,
+      "variable_psi_max": "nouveau_mcc",
+      "part_nouveau_mcc_pct": 2.3,
+      "psi_montant_des_fraudes": 1.799,
+      "part_nouveau_mcc_entrainement_pct": 8.6
+    },
+    {
+      "mois": "2026-08",
+      "operations": 8008,
+      "fraudes": 59,
+      "bloquee_modele_montant": 70.7,
+      "bloquee_regles_montant": 40.2,
+      "alertes_modele": 68,
+      "alertes_regles": 258,
+      "psi_max": 0.095,
+      "variable_psi_max": "nouveau_mcc",
+      "part_nouveau_mcc_pct": 2.1,
+      "psi_montant_des_fraudes": 0.484,
+      "part_nouveau_mcc_entrainement_pct": 8.6
+    },
+    {
+      "mois": "2026-09",
+      "operations": 7682,
+      "fraudes": 64,
+      "bloquee_modele_montant": 63.0,
+      "bloquee_regles_montant": 28.6,
+      "alertes_modele": 77,
+      "alertes_regles": 257,
+      "psi_max": 0.095,
+      "variable_psi_max": "nouveau_mcc",
+      "part_nouveau_mcc_pct": 2.1,
+      "psi_montant_des_fraudes": 0.616,
+      "part_nouveau_mcc_entrainement_pct": 8.6
+    },
+    {
+      "mois": "2026-10",
+      "operations": 7645,
+      "fraudes": 40,
+      "bloquee_modele_montant": 76.8,
+      "bloquee_regles_montant": 31.1,
+      "alertes_modele": 45,
+      "alertes_regles": 269,
+      "psi_max": 0.111,
+      "variable_psi_max": "nouveau_mcc",
+      "part_nouveau_mcc_pct": 1.8,
+      "psi_montant_des_fraudes": 1.223,
+      "part_nouveau_mcc_entrainement_pct": 8.6
+    }
+  ],
+  "regle_de_choix": {
+    "regle": "logistique si elle passe 50.0 % en validation et si le boosting gagne moins de 3 points",
+    "logistique_validation": 57.6,
+    "boosting_validation": 74.3,
+    "ecart_points": 16.7,
+    "choix": "boosting"
+  },
+  "usure_regles_par_trimestre": [
+    {
+      "trimestre": "T2 2024",
+      "fraudes": 44,
+      "bloquee_regles_montant": 52.8
+    },
+    {
+      "trimestre": "T3 2024",
+      "fraudes": 121,
+      "bloquee_regles_montant": 72.3
+    },
+    {
+      "trimestre": "T4 2024",
+      "fraudes": 91,
+      "bloquee_regles_montant": 53.0
+    },
+    {
+      "trimestre": "T1 2025",
+      "fraudes": 110,
+      "bloquee_regles_montant": 49.2
+    },
+    {
+      "trimestre": "T2 2025",
+      "fraudes": 111,
+      "bloquee_regles_montant": 48.0
+    },
+    {
+      "trimestre": "T3 2025",
+      "fraudes": 133,
+      "bloquee_regles_montant": 41.3
+    },
+    {
+      "trimestre": "T4 2025",
+      "fraudes": 141,
+      "bloquee_regles_montant": 46.1
+    },
+    {
+      "trimestre": "T1 2026",
+      "fraudes": 122,
+      "bloquee_regles_montant": 37.3
+    },
+    {
+      "trimestre": "T2 2026",
+      "fraudes": 117,
+      "bloquee_regles_montant": 26.8
+    },
+    {
+      "trimestre": "T3 2026",
+      "fraudes": 165,
+      "bloquee_regles_montant": 29.0
+    },
+    {
+      "trimestre": "T4 2026",
+      "fraudes": 40,
+      "bloquee_regles_montant": 31.1
+    }
+  ],
+  "representativite_age_entrainement": [
+    {
+      "tranche_age": "18-29",
+      "operations": 20127,
+      "fraudes": 62,
+      "taux_pct": 0.31
+    },
+    {
+      "tranche_age": "30-44",
+      "operations": 37041,
+      "fraudes": 177,
+      "taux_pct": 0.48
+    },
+    {
+      "tranche_age": "45-59",
+      "operations": 35042,
+      "fraudes": 165,
+      "taux_pct": 0.47
+    },
+    {
+      "tranche_age": "60+",
+      "operations": 45530,
+      "fraudes": 252,
+      "taux_pct": 0.55
+    }
+  ],
+  "journal_pilote_lignes": 1825,
+  "sobriete": {
+    "duree_entrainement_deux_modeles_s": 18.0,
+    "taille_modele_ko": 663,
+    "materiel": "processeur d'un ordinateur portable, sans carte graphique"
+  },
+  "decision": {
+    "decision": "GO SOUS CONDITIONS",
+    "criteres_cours": [
+      {
+        "critere": "Part de la fraude bloquée ≥ 50 % (p. 31)",
+        "valeur": 69.8,
+        "ok": true
+      },
+      {
+        "critere": "Alertes en baisse par rapport aux règles (p. 31)",
+        "valeur": "360 contre 1528",
+        "ok": true
+      }
+    ],
+    "garde_fous": [
+      {
+        "critere": "Porte qualité ≥ 98.0 % sur les données d'entraînement (p. 105)",
+        "valeur": 100.0,
+        "ok": true
+      },
+      {
+        "critere": "Équité : aucun groupe au-delà de 1.5 fois le taux moyen de cartes bloquées à tort (p. 103)",
+        "valeur": 1.22,
+        "ok": true
+      },
+      {
+        "critere": "Robustesse : attaques T1 et T2 font perdre au plus 15 points (p. 103)",
+        "valeur": 25.9,
+        "ok": false
+      },
+      {
+        "critere": "Dérive : PSI < 0.25 sur chaque mois du pilote (p. 105)",
+        "valeur": 0.111,
+        "ok": true
+      }
+    ]
+  }
+}

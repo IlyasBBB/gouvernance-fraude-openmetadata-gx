@@ -9,7 +9,7 @@ glossaire:
     de la fraude aux paiements. En cas de doute sur le sens d'un champ, c'est ce glossaire qui fait foi.
   domaine: Monétique et fraude
   business_data_owner: Ilyas Ben Alla
-  date_maj: 2026-12-20
+  date_maj: 2026-12-21
   maj_par: Ilyas Ben Alla
 
 termes:
@@ -22,7 +22,7 @@ termes:
       entraîner un modèle.
     synonymes: [fraude confirmée]
     statut: Approved
-    colonnes: [date_confirmation, type_fraude, montant_perdu, source_detection]
+    colonnes: [date_confirmation, type_fraude, montant_perdu, source_detection, fraude]
     lies: [Alerte, Faux_positif]
 
   - id: GL-02
@@ -33,7 +33,7 @@ termes:
       L'alerte est traitée à la main par un analyste, qui conclut à une fraude avérée ou à un faux positif.
     synonymes: [alerte fraude]
     statut: Approved
-    colonnes: [alerte_generee, id_alerte, regle_declenchee, horodatage_alerte]
+    colonnes: [alerte_generee, id_alerte, regle_declenchee, horodatage_alerte, regle_principale]
     lies: [Score_de_risque, Faux_positif]
 
   - id: GL-03
@@ -56,7 +56,7 @@ termes:
       périmètre (carte, virement instantané, mobile). Elle est identifiée par son id_transaction, unique.
     synonymes: [opération]
     statut: Approved
-    colonnes: [id_transaction, type_operation, statut_transaction, horodatage_transaction, horodatage_parse, date_chargement]
+    colonnes: [id_transaction, type_operation, statut_transaction, horodatage_transaction, horodatage_parse, date_chargement, id_operation, horodatage_operation, statut_operation]
     lies: [Canal_de_paiement]
 
   - id: GL-05
@@ -151,7 +151,7 @@ termes:
       banque détient. La donnée reste personnelle au sens de la loi, mais elle ne désigne plus personne pour
       qui n'a pas la clé. Règle détaillée dans docs/regle_pseudonymisation.md.
     statut: Approved
-    colonnes: [client_pseudo, cin_pseudo, compte_pseudo, appareil_pseudo, reseau_ip]
+    colonnes: [client_pseudo, cin_pseudo, compte_pseudo, appareil_pseudo, reseau_ip, carte_pseudo]
     lies: [Donnee_personnelle]
 
   - id: GL-14
@@ -189,7 +189,7 @@ termes:
       Ville et pays où l'opération a été réalisée ou initiée. Une opération dans un pays où le client n'a jamais
       payé est l'un des signaux de fraude les plus utilisés par le moteur de règles.
     statut: Approved
-    colonnes: [ville_transaction, pays_transaction]
+    colonnes: [ville_transaction, pays_transaction, ville_operation, pays_operation, ville_residence, region]
 
   - id: GL-18
     nom: Score_qualite
@@ -201,3 +201,91 @@ termes:
     statut: Approved
     colonnes: [id_execution, date_execution, perimetre, id_regle, dimension, criticite, lignes_controlees, lignes_non_conformes, taux_conformite]
     lies: [Champ_critique, Quarantaine_qualite]
+
+  # ---- Termes ajoutés en phase 1 (pilote de scoring des cartes) ----
+  - id: GL-19
+    nom: Carte_bancaire
+    nom_affiche: Carte bancaire
+    definition: >
+      Carte de paiement émise au nom d'un client particulier, identifiée par un numéro de 16 chiffres dont le
+      dernier est une clé de contrôle (Luhn). Le numéro est une donnée bancaire : le modèle ne le lit jamais en
+      clair, seulement son pseudonyme.
+    synonymes: [carte de paiement, PAN]
+    statut: Approved
+    colonnes: [numero_carte, date_emission_carte, carte_valide]
+    lies: [Pseudonymisation, Mode_de_saisie]
+
+  - id: GL-20
+    nom: Mode_de_saisie
+    nom_affiche: Mode de saisie
+    definition: >
+      Façon dont la carte a été lue lors de l'opération : puce avec code, sans contact (plafonné), piste
+      magnétique (facile à copier, donc à risque) ou paiement en ligne (carte absente).
+    synonymes: [mode de lecture]
+    statut: Approved
+    colonnes: [mode_saisie]
+    lies: [Carte_bancaire]
+
+  - id: GL-21
+    nom: Score_de_fraude
+    nom_affiche: Score de fraude du modèle
+    definition: >
+      Probabilité qu'une opération soit frauduleuse, calculée par le modèle de scoring à partir des habitudes de
+      la carte. À ne pas confondre avec le score de risque du moteur de règles. Au-dessus du seuil retenu,
+      l'opération est refusée et part en alerte.
+    synonymes: [probabilité de fraude, score du modèle]
+    statut: Approved
+    colonnes: [score_modele, version_modele, date_scoring]
+    lies: [Score_de_risque, Mode_parallele]
+
+  - id: GL-22
+    nom: Mode_parallele
+    nom_affiche: Mode parallèle
+    definition: >
+      Période du pilote pendant laquelle le modèle score chaque opération sans rien bloquer, à côté du moteur de
+      règles qui reste seul à décider. On compare ensuite les deux décisions sur les mêmes opérations (cours
+      p. 31 : « modèle de scoring en parallèle des règles, puis en production »).
+    synonymes: [shadow mode, pilote en parallèle]
+    statut: Approved
+    colonnes: [decision_modele, decision_regles, raisons]
+    lies: [Score_de_fraude, Alerte]
+
+  - id: GL-23
+    nom: Porte_qualite
+    nom_affiche: Porte qualité
+    definition: >
+      Contrôle qualité qui doit passer avant tout entraînement du modèle : score qualité d'au moins 98 % sur
+      l'historique et étiquettes cohérentes. Porte fermée, pas d'entraînement.
+    statut: Approved
+    colonnes: [operation_connue, confirmation_apres]
+    lies: [Score_qualite, Fraude_averee]
+
+  - id: GL-24
+    nom: Carte_bloquee_a_tort
+    nom_affiche: Carte bloquée à tort
+    definition: >
+      Carte dont au moins une opération légitime a été refusée à cause d'une alerte. Indicateur du COMEX
+      (cours p. 31) : il mesure la gêne causée aux clients honnêtes.
+    synonymes: [refus injustifié]
+    statut: Approved
+    lies: [Faux_positif]
+
+  - id: GL-25
+    nom: Derive_du_modele
+    nom_affiche: Dérive du modèle
+    definition: >
+      Écart entre les données vues à l'entraînement et celles vues en production, mesuré par l'indice de
+      stabilité (PSI). Au-delà de 0,10 on analyse, au-delà de 0,25 on réentraîne ou on revient aux règles.
+    synonymes: [PSI, data drift]
+    statut: Approved
+    lies: [Score_de_fraude]
+
+  - id: GL-26
+    nom: Attribut_equite
+    nom_affiche: Attribut d'équité
+    definition: >
+      Caractéristique d'un groupe de clients (tranche d'âge, région) qui sert à vérifier que le modèle ne
+      bloque pas à tort un groupe plus que les autres. Elle n'est jamais donnée au modèle.
+    statut: Approved
+    lies: [Carte_bloquee_a_tort]
+

@@ -18,6 +18,9 @@ echo "2. Données fictives et chargement"
 docker exec fraude-db psql -q -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" -f /sql/01_schemas.sql -f /sql/02_depot.sql -f /sql/03_remediation.sql
 docker exec fraude-db psql -q -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v cle="$PSEUDO_HMAC_KEY" -f /sql/04_prestataire.sql
 docker exec fraude-db psql -q -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" -f /sql/05_vue_controle.sql
+# phase 1 : historique des cartes
+"$PY" src/phase1/generer_cartes.py
+docker exec fraude-db psql -q -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" -f /sql/10_depot_cartes.sql -f /sql/11_remediation_cartes.sql -f /sql/12_vue_entrainement.sql -f /sql/13_vues_controle_cartes.sql
 
 echo "3. Catalogue OpenMetadata"
 "$PY" scripts/initialiser_om.py
@@ -29,12 +32,17 @@ bash scripts/ingerer.sh profiler
 
 echo "4. Contrôles qualité, score et publication"
 (cd notebooks && "../$PY" -m jupyter nbconvert --to notebook --execute --inplace controle_qualite_gx.ipynb)
+
+echo "5. Phase 1 : porte qualité, pilote du modèle de scoring, publication du modèle"
+(cd notebooks && "../$PY" -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1800 phase1_pilote_cartes.ipynb)
+"$PY" src/phase1/publier_om.py
 "$PY" src/qualite/nommer_cas_de_test.py
 
-echo "5. Livrables"
+echo "6. Livrables"
 "$PY" src/captures/capturer.py
 "$PY" src/restitution/rapport.py
+(cd src/restitution && npm install --silent)   # pptxgenjs et Paged.js
 "$PY" src/restitution/rapport_projet.py
-(cd src/restitution && npm install --silent) && node src/restitution/support.js
+node src/restitution/support.js
 "$PY" -m pytest -q tests
 echo "Terminé."

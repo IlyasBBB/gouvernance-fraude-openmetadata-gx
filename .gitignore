@@ -20,3 +20,6 @@ Thumbs.db
 docker/docker-volume/
 .workflow_rendu.yaml
 node_modules/
+
+# Phase 1 : extraction cartes regeneree par src/phase1/generer_cartes.py (41 Mo, graine fixe)
+data/raw/phase1/operations_cartes.csv

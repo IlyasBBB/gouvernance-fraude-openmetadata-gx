@@ -5,7 +5,7 @@ utilisateur:
   nom: ilyas.benalla
   nom_affiche: Ilyas Ben Alla
   email: ilyas.benalla@outlook.fr
-  roles_tenus: [Data Owner, Data Steward fraude, Data Custodian, System Owner, Data Office]
+  roles_tenus: [Data Owner, Data Steward fraude, Data Custodian, System Owner, Data Office, Responsable IA, Propriétaire du modèle]
 
 domaine:
   nom: Monetique_et_fraude
@@ -29,6 +29,12 @@ equipes:
   - nom: Conformite_DPO_RSSI
     nom_affiche: Conformité, DPO et RSSI
     description: Valident la règle de pseudonymisation et gardent la clé.
+  - nom: Comite_IA
+    nom_affiche: Comité IA
+    description: Phase 1. Sponsor au COMEX, arbitre les projets d'IA, donne le go de mise en service (cours p. 104).
+  - nom: Equipe_IA
+    nom_affiche: Équipe IA
+    description: Phase 1. Construit et suit le modèle de scoring des cartes ; lit uniquement les vues pseudonymisées.
 
 # Propriétaire de chaque schéma : tables rattachées à l'utilisateur, l'équipe indique la fonction
 proprietaires:
@@ -38,3 +44,4 @@ proprietaires:
   fraude: {utilisateur: ilyas.benalla, equipe: Equipe_Fraude}
   qualite: {utilisateur: ilyas.benalla, equipe: Data_Office}
   prestataire: {utilisateur: ilyas.benalla, equipe: Conformite_DPO_RSSI}
+  ia: {utilisateur: ilyas.benalla, equipe: Equipe_IA}

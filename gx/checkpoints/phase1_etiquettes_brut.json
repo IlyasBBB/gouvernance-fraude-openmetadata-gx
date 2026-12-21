@@ -1,0 +1,35 @@
+{
+  "actions": [
+    {
+      "name": "data_docs",
+      "site_names": [],
+      "type": "update_data_docs"
+    },
+    {
+      "config_file_path": "../gx/openmetadata",
+      "database_name": "banque_fraude",
+      "database_service_name": "banque_fraude_pg",
+      "expectation_suite_table_config_map": null,
+      "name": "OpenMetadataValidationAction",
+      "ometa_conn": null,
+      "schema_name": "depot",
+      "table_name": "v_etiquettes_cartes_brutes",
+      "type": "open_metadata_validation_action"
+    }
+  ],
+  "id": "69f7dca8-c6fa-4f8e-8f95-7f4e7c2fe0b4",
+  "name": "phase1_etiquettes_brut",
+  "result_format": {
+    "partial_unexpected_count": 100000,
+    "result_format": "COMPLETE",
+    "unexpected_index_column_names": [
+      "id_operation"
+    ]
+  },
+  "validation_definitions": [
+    {
+      "id": "fd603bf7-958d-471d-8c04-1f6d3389bc24",
+      "name": "phase1_etiquettes_brut"
+    }
+  ]
+}

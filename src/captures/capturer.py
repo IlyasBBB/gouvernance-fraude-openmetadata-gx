@@ -19,8 +19,10 @@ TX = f"{BASE}.operations.transactions"
 BRUT = f"{BASE}.depot.v_transactions_typees"
 CTRL = f"{BASE}.operations.v_transactions_controle"
 PRESTA = f"{BASE}.prestataire.v_transactions_pseudonymisees"
+MODELE = "registre_ia_banque.scoring_fraude_cartes"
+LARGEUR, HAUTEUR, MENU = 1440, 860, 232   # fenêtre du navigateur et largeur du menu latéral (pixels CSS)
 
-# numéro, nom du fichier, chemin de la page, texte à attendre sur la page
+# numéro, nom du fichier, chemin de la page, texte à attendre sur la page, [réglage de cadrage]
 CAPTURES = [
     (1, "service_postgres_ingere", f"/database/{BASE}", "prestataire"),
     (2, "table_transactions_description", f"/table/{TX}/schema", "Transactions prêtes"),
@@ -34,6 +36,13 @@ CAPTURES = [
     (10, "profilage_completude", f"/table/{BASE}.depot.transactions_brutes/profiler/column-profile", "montant"),
     (11, "data_quality_resultats_gx", f"/table/{BRUT}/profiler/data-quality", "R1 · Montant"),
     (12, "data_quality_apres_correction", f"/table/{CTRL}/profiler/data-quality", "R1 · Montant"),
+    # phase 1 : pilote de scoring des cartes
+    (13, "p1_registre_modele_ia", f"/mlmodel/{MODELE}", "Scoring fraude cartes"),
+    (14, "p1_variables_du_modele", f"/mlmodel/{MODELE}", "ratio_montant_habituel", "variables"),
+    (15, "p1_lineage_modele", f"/mlmodel/{MODELE}/lineage", "scores_pilote", "lineage"),
+    (16, "p1_vue_entrainement_pseudonymisee", f"/table/{BASE}.ia.v_entrainement_cartes/schema", "VariableModele"),
+    (17, "p1_porte_qualite_cartes", f"/table/{BASE}.operations.v_operations_cartes_controle/profiler/data-quality", "Q1 · Montant"),
+    (18, "p1_glossaire_mode_parallele", "/glossary/Monetique_et_fraude.Mode_parallele", "parallèle"),
 ]
 
 
@@ -49,9 +58,10 @@ def main(choix):
     SORTIE.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
         navigateur = p.chromium.launch()
-        page = navigateur.new_page(viewport={"width": 1600, "height": 900}, locale="fr-FR")
+        # densité de pixels x2 : captures nettes une fois réduites à la largeur d'une page A4
+        page = navigateur.new_page(viewport={"width": LARGEUR, "height": HAUTEUR}, device_scale_factor=2, locale="fr-FR")
         connecter(page)
-        for num, nom, chemin, attendu in CAPTURES:
+        for num, nom, chemin, attendu, *reglage in CAPTURES:
             if choix and num not in choix:
                 continue
             page.goto(OM + quote(chemin, safe="/:?=&-"))
@@ -60,8 +70,23 @@ def main(choix):
             except Exception:
                 print(f"  {num:02d} : texte « {attendu} » non trouvé, capture prise quand même")
             page.wait_for_timeout(3000)  # l'interface interroge le serveur en continu : pas d'état « réseau inactif »
+            if reglage == ["variables"]:   # la liste des variables est sous la description du modèle
+                page.evaluate("""() => { const t = [...document.querySelectorAll('*')].find(e => e.childElementCount === 0
+                                 && /fonctionnalités utilisées/i.test(e.textContent)); if (t) t.scrollIntoView(); }""")
+                bascule = page.locator("div.m-t-sm div.layout-space", has_text="Sources").nth(1)
+                bascule.locator("div.layout-space-item").first.click()   # colonnes sources de ratio_montant_habituel
+                page.wait_for_timeout(1200)
+                page.evaluate("""() => { const t = [...document.querySelectorAll('*')].find(e => e.childElementCount === 0
+                                 && e.textContent.trim() === 'ratio_montant_habituel'); if (t) t.scrollIntoView(); }""")
+                page.wait_for_timeout(500)
+            if reglage == ["lineage"]:     # masque la mini-carte et agrandit le graphe
+                page.add_style_tag(content=".react-flow__minimap { display: none !important; }")
+                for _ in range(1):
+                    page.click("[data-testid=zoom-in]")
+                    page.wait_for_timeout(400)
             fichier = SORTIE / f"{num:02d}_{nom}.png"
-            page.screenshot(path=str(fichier))
+            # cadre sans le menu latéral d'OpenMetadata : la place va au contenu
+            page.screenshot(path=str(fichier), clip={"x": MENU, "y": 0, "width": LARGEUR - MENU, "height": HAUTEUR})
             print(f"{fichier.name}")
         navigateur.close()
 

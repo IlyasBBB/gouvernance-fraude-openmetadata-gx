@@ -105,6 +105,46 @@ fluent_datasources:
             partitioner:
         table_name: v_transactions_controle
         schema_name: operations
+      depot.v_operations_cartes_typees:
+        type: table
+        id: d744b202-1134-4938-84aa-fdfcab9e6cc0
+        batch_metadata: {}
+        batch_definitions:
+          toute_la_table:
+            id: b38f1d57-8fba-42c7-a7b6-0c05588155b3
+            partitioner:
+        table_name: v_operations_cartes_typees
+        schema_name: depot
+      depot.v_etiquettes_cartes_brutes:
+        type: table
+        id: 7697f95f-f14c-414e-9052-be99e906af99
+        batch_metadata: {}
+        batch_definitions:
+          toute_la_table:
+            id: e4f26a42-255e-442b-8156-e3857374abc1
+            partitioner:
+        table_name: v_etiquettes_cartes_brutes
+        schema_name: depot
+      operations.v_operations_cartes_controle:
+        type: table
+        id: 22334673-52aa-4b33-b215-d4e95f6e2399
+        batch_metadata: {}
+        batch_definitions:
+          toute_la_table:
+            id: 26a362ca-beb0-47cf-bc0f-f7c310c8d170
+            partitioner:
+        table_name: v_operations_cartes_controle
+        schema_name: operations
+      fraude.v_etiquettes_cartes_controle:
+        type: table
+        id: 66034b34-5cc8-4607-924e-a5f30eedf1e7
+        batch_metadata: {}
+        batch_definitions:
+          toute_la_table:
+            id: 3478e075-2fe1-4aa6-821c-381797030554
+            partitioner:
+        table_name: v_etiquettes_cartes_controle
+        schema_name: fraude
     connection_string: ${FRAUDE_DB_URL}
 analytics_enabled:
 data_context_id: abc44ea6-e5c0-4c82-a791-f8218793fd97

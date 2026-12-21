@@ -1,0 +1,33 @@
+# Catalogue des variables du modèle de scoring (fiche des données, cours p. 105 étape 3).
+# Toutes sont calculées à partir de la vue pseudonymisée ia.v_entrainement_cartes, avec le seul passé de la carte.
+# « sources » = colonnes de la vue utilisées : elles servent au lineage colonne -> variable -> modèle dans OpenMetadata.
+
+variables:
+  log_montant: {libelle: "Montant de l'opération (échelle log)", sources: [montant], famille: Montant}
+  ratio_montant_habituel: {libelle: "Montant rapporté à la médiane des opérations passées de la carte", sources: [montant, carte_pseudo, horodatage_operation], famille: Habitudes}
+  nb_operations_1h: {libelle: "Opérations de la carte dans l'heure précédente", sources: [carte_pseudo, horodatage_operation], famille: Vitesse}
+  nb_operations_24h: {libelle: "Opérations de la carte dans les 24 h précédentes", sources: [carte_pseudo, horodatage_operation], famille: Vitesse}
+  montant_24h: {libelle: "Montant dépensé avec la carte dans les 24 h précédentes", sources: [montant, carte_pseudo, horodatage_operation], famille: Vitesse}
+  log_minutes_depuis_precedente: {libelle: "Temps écoulé depuis l'opération précédente (log)", sources: [carte_pseudo, horodatage_operation], famille: Vitesse}
+  nouvel_appareil: {libelle: "Appareil jamais vu sur cette carte (paiement en ligne)", sources: [appareil_pseudo, carte_pseudo], famille: Nouveauté}
+  nouveau_reseau_ip: {libelle: "Réseau internet jamais vu sur cette carte", sources: [reseau_ip, carte_pseudo], famille: Nouveauté}
+  nouveau_pays: {libelle: "Pays jamais vu sur cette carte", sources: [pays_operation, carte_pseudo], famille: Nouveauté}
+  nouveau_mcc: {libelle: "Type de commerce jamais vu sur cette carte", sources: [mcc, carte_pseudo], famille: Nouveauté}
+  hors_ville_habituelle: {libelle: "Paiement en magasin hors de la ville habituelle de la carte", sources: [ville_operation, carte_pseudo], famille: Nouveauté}
+  etranger: {libelle: "Opération hors du Maroc", sources: [pays_operation], famille: Contexte}
+  heure: {libelle: "Heure de l'opération", sources: [horodatage_operation], famille: Contexte}
+  nuit: {libelle: "Opération entre minuit et 5 h", sources: [horodatage_operation], famille: Contexte}
+  retrait: {libelle: "Retrait au distributeur", sources: [type_operation], famille: Contexte}
+  mcc_risque: {libelle: "Commerce à risque (bijouterie, jeux, électronique, hôtel)", sources: [mcc], famille: Contexte}
+  mode_puce: {libelle: "Paiement à la puce", sources: [mode_saisie], famille: Contexte}
+  mode_sans_contact: {libelle: "Paiement sans contact", sources: [mode_saisie], famille: Contexte}
+  mode_piste: {libelle: "Lecture de la piste magnétique", sources: [mode_saisie], famille: Contexte}
+  mode_ecommerce: {libelle: "Paiement en ligne", sources: [mode_saisie], famille: Contexte}
+  historique_court: {libelle: "Moins de 5 opérations connues sur la carte", sources: [carte_pseudo, horodatage_operation], famille: Habitudes}
+
+# Colonnes de la vue volontairement NON utilisées par le modèle, et pourquoi
+exclues:
+  score_moteur_regles: "Le modèle tourne en parallèle des règles (p. 31) : il doit être jugé seul, sans recopier les règles."
+  alerte_generee: "Même raison ; c'est aussi la décision passée, pas une information sur l'opération."
+  id_commercant: "Trop de valeurs distinctes pour 18 mois d'historique ; risque d'apprendre par cœur."
+  tranche_age, region: "Servent uniquement à mesurer l'équité (vue ia.v_groupes_equite), jamais à décider (p. 103, principe 5)."

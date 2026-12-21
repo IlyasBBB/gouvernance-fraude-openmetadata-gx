@@ -13,7 +13,7 @@ RACINE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RACINE / "src" / "catalogue"))
 from connexion import entetes  # noqa: E402
 OM = os.environ.get("OM_HOST", "http://localhost:8585") + "/api/v1"
-ORDRE = ["depot", "referentiel", "operations", "fraude", "qualite", "prestataire"]
+ORDRE = ["depot", "referentiel", "operations", "fraude", "qualite", "prestataire", "ia"]
 
 
 def main():

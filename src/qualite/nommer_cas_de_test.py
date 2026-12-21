@@ -1,7 +1,8 @@
 """Donne à chaque cas de test publié par Great Expectations dans OpenMetadata le nom et la justification de sa règle.
 
 L'action de publication nomme un cas d'après l'expectation (« expect_column_values_to_match_regex ») : on ne sait
-pas lequel est R3, R4 ou R5. Ce script relie chaque cas à sa règle de config/qualite/regles.yaml.
+pas lequel est R3, R4 ou R5. Ce script relie chaque cas à sa règle : config/qualite/regles.yaml pour la phase 0
+(vues des transactions), config/phase1/regles_qualite_cartes.yaml pour la porte qualité de la phase 1 (vues cartes).
 """
 import json
 import re
@@ -19,7 +20,16 @@ LIBELLES = {
     "R1": "Montant renseigné", "R2": "Date renseignée", "R3": "Date au format AAAA-MM-JJ HH:MM:SS",
     "R4": "CIN bien formé", "R5": "IBAN marocain bien formé", "R6": "Identifiant unique",
     "R7": "Même opération jamais chargée deux fois", "R8": "Montant strictement positif",
+    # phase 1 : porte qualité de l'historique cartes
+    "Q1": "Montant renseigné", "Q2": "Horodatage renseigné", "Q3": "Code MCC renseigné",
+    "Q4": "Horodatage au format AAAA-MM-JJ HH:MM:SS", "Q5": "Montant au format 1234.56", "Q6": "Clé de Luhn de la carte juste",
+    "Q7": "Code pays en deux majuscules", "Q8": "Identifiant d'opération unique",
+    "E1": "Fraude rattachée à une opération connue", "E2": "Fraude confirmée après l'opération",
 }
+# table contrôlée -> (règles, périmètre affiché)
+PHASE0 = {"v_transactions_typees": "données reçues", "v_transactions_controle": "données corrigées"}
+PHASE1 = {"v_operations_cartes_typees": "phase 1, données reçues", "v_operations_cartes_controle": "phase 1, données corrigées",
+          "v_etiquettes_cartes_brutes": "phase 1, étiquettes reçues", "v_etiquettes_cartes_controle": "phase 1, étiquettes corrigées"}
 
 
 def serpent(nom):
@@ -27,22 +37,30 @@ def serpent(nom):
 
 
 def main():
-    regles = yaml.safe_load(open(RACINE / "config" / "qualite" / "regles.yaml", encoding="utf-8"))["socle"]
-    cle = {(r.get("colonne"), serpent(r["expectation"])): r for r in regles}
+    socle = yaml.safe_load(open(RACINE / "config" / "qualite" / "regles.yaml", encoding="utf-8"))["socle"]
+    p1 = yaml.safe_load(open(RACINE / "config" / "phase1" / "regles_qualite_cartes.yaml", encoding="utf-8"))
+    cles = {"phase0": {(r.get("colonne"), serpent(r["expectation"])): r for r in socle},
+            "phase1": {(r.get("colonne"), serpent(r["expectation"])): r for r in p1["operations"] + p1["etiquettes"]}}
     h = entetes()
-    cas = requests.get(f"{OM}/dataQuality/testCases", headers=h, params={"limit": 100}).json()["data"]
+    cas = requests.get(f"{OM}/dataQuality/testCases", headers=h, params={"limit": 1000}).json()["data"]
     n = 0
     for c in cas:
         morceaux = c["fullyQualifiedName"].split(".")
         type_ = morceaux[-1]
         colonne = morceaux[-2] if len(morceaux) == 6 else None
-        r = cle.get((colonne, type_))
+        table = morceaux[3]
+        if table in PHASE0:
+            r, perimetre = cles["phase0"].get((colonne, type_)), PHASE0[table]
+        elif table in PHASE1:
+            r, perimetre = cles["phase1"].get((colonne, type_)), PHASE1[table]
+        else:
+            continue
         if not r:
             continue
-        perimetre = "données reçues" if ".depot." in c["fullyQualifiedName"] else "données corrigées"
+        details = f"Famille : {r['famille'].replace('_', ' ')}, d" if "famille" in r else "D"
         ops = [{"op": "add", "path": "/displayName", "value": f"{r['id']} · {LIBELLES[r['id']]} ({perimetre})"},
                {"op": "add", "path": "/description",
-                "value": f"{r['justification']} Famille : {r['famille'].replace('_', ' ')}, dimension : {r['dimension']}, criticité : {r['criticite']}."}]
+                "value": f"{r['justification']} {details}imension : {r['dimension']}, criticité : {r['criticite']}."}]
         requests.patch(f"{OM}/dataQuality/testCases/{c['id']}", headers={**h, "Content-Type": "application/json-patch+json"},
                        data=json.dumps(ops)).raise_for_status()
         n += 1
