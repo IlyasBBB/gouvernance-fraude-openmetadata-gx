@@ -1,6 +1,6 @@
 # Notice pour les analystes fraude : lire une alerte du modèle
 
-Version 1.0 du 21/12/2026 (condition C4 du comité IA). Support d'une séance de formation d'une heure. Le cours demande de « dire qu'il s'agit d'une IA, expliquer le résultat » et de « prévoir un humain qui valide ou peut annuler » (p. 103).
+Version 1.0 du 21/12/2026 (condition C4 du comité IA). Support d'une séance de formation d'une heure. Deux principes guident cette notice : dire qu'il s'agit d'une IA et expliquer le résultat, et « prévoir un humain qui valide ou peut annuler ».
 
 ## Ce que vous voyez
 

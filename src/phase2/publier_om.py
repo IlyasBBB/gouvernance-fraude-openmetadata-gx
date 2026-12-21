@@ -1,4 +1,4 @@
-"""Publie les modèles de la phase 2 dans le registre IA d'OpenMetadata (cours p. 104 et 105).
+"""Publie les modèles de la phase 2 dans le registre IA d'OpenMetadata.
 
 - modèle « scoring_fraude_canaux » (virements instantanés et paiements mobiles), variables reliées aux colonnes
   des vues pseudonymisées qui les calculent ;
@@ -81,7 +81,7 @@ def main():
         f"Six derniers mois rejoués : {fr(p['modele']['part_fraude_bloquee_montant'])} % de la fraude des nouveaux "
         f"canaux retenue avant l'exécution, contre {fr(p['regles']['part_fraude_bloquee_montant'])} % pour les règles, "
         f"dont l'alerte arrive après le départ des fonds. Tous canaux avec les cartes v1.1 : "
-        f"{fr(tous['part_bloquee_deploiement'])} % de la fraude bloquée (objectif du cours : 60 %). "
+        f"{fr(tous['part_bloquee_deploiement'])} % de la fraude bloquée (objectif : 60 %). "
         f"Décision du comité IA : {dec['decision']}.\n\n"
         "Huit variables croisent les silos : événements de la banque mobile, fraude ou alerte sur la carte du "
         "même client, bénéficiaire déjà reconnu comme compte mule.\n\n"

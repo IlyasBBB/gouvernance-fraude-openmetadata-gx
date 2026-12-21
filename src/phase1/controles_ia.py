@@ -1,9 +1,9 @@
-"""Contrôles d'une IA de confiance appliqués au modèle de scoring (cours p. 103 à 105).
+"""Contrôles d'une IA de confiance appliqués au modèle de scoring.
 
 - équité (principe 5) : écarts de cartes bloquées à tort entre groupes d'âge et régions ;
 - robustesse (principe 2) : le fraudeur s'adapte, que reste-t-il de la détection ?
 - transparence et contrôle humain (principes 4 et 1) : les raisons de chaque alerte, lisibles par l'analyste ;
-- suivi (p. 105 étape 6) : dérive des variables (PSI) et performance mois par mois.
+- suivi (étape 6) : dérive des variables (PSI) et performance mois par mois.
 """
 import numpy as np
 import pandas as pd

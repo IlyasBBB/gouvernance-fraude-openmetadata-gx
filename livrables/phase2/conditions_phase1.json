@@ -131,7 +131,7 @@
       "levee": true
     }
   ],
-  "criteres_cours_v1_1": {
+  "criteres_passage_v1_1": {
     "part_fraude_bloquee_ok": true,
     "alertes_en_baisse": true
   }

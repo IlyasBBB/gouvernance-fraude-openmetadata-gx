@@ -1,5 +1,5 @@
-"""Publie le modèle de scoring des cartes dans OpenMetadata (cours p. 104 : « registre des systèmes, chaque IA
-en service est inventoriée » ; p. 105 : lineage, classification, propriétaires).
+"""Publie le modèle de scoring des cartes dans OpenMetadata ( : « registre des systèmes, chaque IA
+en service est inventoriée » ; : lineage, classification, propriétaires).
 
 - un service de modèles « registre_ia_banque » et l'entité ML Model « scoring_fraude_cartes » ;
 - chaque variable du modèle reliée aux colonnes de ia.v_entrainement_cartes qui la calculent ;
@@ -69,7 +69,7 @@ def main():
     api.put("services/mlmodelServices", {
         "name": SERVICE_ML, "displayName": "Registre IA de la banque", "serviceType": "Sklearn",
         "connection": {"config": {"type": "Sklearn"}}, "owners": owner,
-        "description": "Registre des systèmes d'IA en service ou en pilote (cours p. 104). Un modèle n'y entre "
+        "description": "Registre des systèmes d'IA en service ou en pilote. Un modèle n'y entre "
                        "qu'avec un propriétaire, une classification du risque et une fiche modèle."})
     pilote, dec = res["pilote"], res["decision"]
     algo = "gradient boosting" if res["modele_retenu"] == "boosting" else "régression logistique"

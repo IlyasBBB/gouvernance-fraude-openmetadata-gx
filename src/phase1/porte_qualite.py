@@ -1,6 +1,6 @@
 """Porte qualité de la phase 1 : les règles GX tournent sur l'historique cartes avant tout entraînement.
 
-Cours p. 105 (étape 3 « Préparer les données ») : « Un modèle n'est jamais plus fiable que les données qui
+Étape 3 « Préparer les données » : « Un modèle n'est jamais plus fiable que les données qui
 l'ont entraîné. » On reprend la méthode de la phase 0 : mêmes outils (Great Expectations, publication dans
 OpenMetadata), même score pondéré et même seuil de 98 % (config/qualite/score.yaml).
 """

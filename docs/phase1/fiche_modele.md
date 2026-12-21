@@ -1,6 +1,6 @@
 # Fiche modèle : scoring de la fraude sur les cartes (version scoring-cartes-1.0)
 
-Version 1.0 du 21/12/2026. Étape 4 du cycle de vie (cours p. 105) : « Le modèle est-il fiable et robuste ? ». Le livrable attendu est une fiche modèle accompagnée de tests d'attaque. Le modèle est déclaré dans OpenMetadata (service `registre_ia_banque`, modèle `scoring_fraude_cartes`).
+Version 1.0 du 21/12/2026. Étape 4 du cycle de vie : « Le modèle est-il fiable et robuste ? ». Le livrable attendu est une fiche modèle accompagnée de tests d'attaque. Le modèle est déclaré dans OpenMetadata (service `registre_ia_banque`, modèle `scoring_fraude_cartes`).
 
 ## 1. Identité
 
@@ -8,7 +8,7 @@ Version 1.0 du 21/12/2026. Étape 4 du cycle de vie (cours p. 105) : « Le modè
 |---|---|
 | Usage prévu | Donner, en temps réel, une probabilité de fraude à chaque opération carte d'un particulier. Au-dessus du seuil, l'opération est refusée et part en alerte chez un analyste. |
 | Usages interdits | Crédit, tarification, marketing, toute décision sur un client autre que le blocage d'une opération suspecte (voir l'analyse d'impact). |
-| Propriétaire | Directeur de la monétique (le métier qui l'utilise et en répond, p. 104) |
+| Propriétaire | Directeur de la monétique (le métier qui l'utilise et en répond) |
 | Algorithme | `HistGradientBoostingClassifier` de scikit-learn 1.6.1 : 300 itérations, taux d'apprentissage 0,05, 31 feuilles au plus, 40 exemples au moins par feuille |
 | Seuil d'alerte | 0,0524 |
 | Données | `ia.v_entrainement_cartes`, 18 mois d'entraînement (voir [fiche_donnees.md](fiche_donnees.md)) |
@@ -17,7 +17,7 @@ Version 1.0 du 21/12/2026. Étape 4 du cycle de vie (cours p. 105) : « Le modè
 
 ## 2. Trois candidats, une règle de choix
 
-Les trois candidats sont jugés sur la même période de validation (6 mois, 256 fraudes). Pour chacun, le seuil minimise le coût total, c'est-à-dire les pertes plus 120 MAD par alerte traitée (p. 30), sans dépasser un budget de 1 298 alertes. Ce budget correspond à la baisse visée par le tableau de bord du cours (250 000 → 210 000 alertes par an, soit −16 %).
+Les trois candidats sont jugés sur la même période de validation (6 mois, 256 fraudes). Pour chacun, le seuil minimise le coût total, c'est-à-dire les pertes plus 120 MAD par alerte traitée, sans dépasser un budget de 1 298 alertes. Ce budget correspond à la baisse visée par le tableau de bord du COMEX (250 000 → 210 000 alertes par an, soit −16 %).
 
 | Validation | Règles actuelles | Régression logistique | Gradient boosting |
 |---|---|---|---|
@@ -28,7 +28,7 @@ Les trois candidats sont jugés sur la même période de validation (6 mois, 256
 | AUC ROC | | 0,915 | 0,956 |
 | Précision moyenne | | 0,079 | 0,383 |
 
-Règle de sobriété (p. 103, « choisir le plus petit modèle suffisant »), fixée avant le pilote : on garde la régression logistique si elle passe le critère de 50 % en validation et que le boosting gagne moins de 3 points. En validation, la logistique passe (57,6 %) mais le boosting gagne 16,7 points : il est retenu. Le pilote confirme ce choix après coup, la logistique y tombant à 49,5 %, sous le seuil. Entraîner les deux modèles prend moins d'une minute sur le processeur d'un ordinateur portable, et le modèle retenu pèse 663 Ko.
+Règle de sobriété (, « choisir le plus petit modèle suffisant »), fixée avant le pilote : on garde la régression logistique si elle passe le critère de 50 % en validation et que le boosting gagne moins de 3 points. En validation, la logistique passe (57,6 %) mais le boosting gagne 16,7 points : il est retenu. Le pilote confirme ce choix après coup, la logistique y tombant à 49,5 %, sous le seuil. Entraîner les deux modèles prend moins d'une minute sur le processeur d'un ordinateur portable, et le modèle retenu pèse 663 Ko.
 
 ## 3. Résultats au pilote (6 mois jamais vus, en parallèle des règles)
 
@@ -74,13 +74,13 @@ Au niveau de chaque alerte, l'analyste voit les trois variables qui ont le plus 
 
 Le troisième exemple est un achat test de 25 MAD, que les règles ne pouvaient pas voir. Le modèle le bloque parce que l'appareil et le réseau sont nouveaux pour cette carte.
 
-## 5. Équité (principe 5, p. 103)
+## 5. Équité (principe 5)
 
 ![Équité](../../livrables/phase1/figures/p1_equite.png)
 
 On mesure le taux de cartes bloquées à tort par tranche d'âge et par région, dans les groupes d'au moins 100 cartes actives. Le plus fort écart est Fès-Meknès, à 1,22 fois le taux moyen (7,8 % contre 6,4 %). Le garde-fou est fixé à 1,5. En points, le modèle resserre les écarts : 2,7 points entre le groupe le plus et le moins touché, contre 6 avec les règles. En proportion, le pire groupe est un peu plus loin de la moyenne qu'avec les règles (1,22 contre 1,09), parce que la moyenne elle-même est cinq fois plus basse. Avec les règles, de 30 % à 40 % des cartes de chaque groupe subissaient au moins un refus injustifié en 6 mois ; avec le modèle, de 5 % à 8 %.
 
-## 6. Robustesse : tests d'attaque (principe 2, p. 103)
+## 6. Robustesse : tests d'attaque (principe 2)
 
 On modifie les fraudes du pilote comme le ferait un fraudeur qui connaît le modèle, sans changer ni le modèle ni le seuil.
 

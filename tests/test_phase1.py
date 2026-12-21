@@ -107,7 +107,7 @@ def _resultat(part, alertes_m, alertes_r, ratio=1.1, perte=5.0, psi=0.05):
 
 def test_decision_du_comite():
     assert _resultat(60, 100, 200) == "GO"
-    assert _resultat(45, 100, 200) == "NO GO"                # critère du cours : 50 %
+    assert _resultat(45, 100, 200) == "NO GO"                # critère de passage : 50 %
     assert _resultat(60, 300, 200) == "NO GO"                # alertes en hausse
     assert _resultat(60, 100, 200, perte=30) == "GO SOUS CONDITIONS"
     assert _resultat(60, 100, 200, ratio=2.0) == "GO SOUS CONDITIONS"

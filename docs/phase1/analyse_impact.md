@@ -1,6 +1,6 @@
 # Classification du risque et analyse d'impact du modèle de scoring
 
-Version 1.0 du 21/12/2026. Étape 2 du cycle de vie d'un système d'IA (cours p. 105) : « Quel niveau AI Act ? Quel impact sur les personnes ? ». Rédaction : Ilyas Ben Alla, à valider par le DPO, le RSSI et le juridique, experts associés du comité IA (p. 104).
+Version 1.0 du 21/12/2026. Étape 2 du cycle de vie d'un système d'IA : « Quel niveau AI Act ? Quel impact sur les personnes ? ». Rédaction : Ilyas Ben Alla, à valider par le DPO, le RSSI et le juridique, experts associés du comité IA.
 
 ## 1. Niveau de risque AI Act
 
@@ -8,27 +8,27 @@ Le système classe chaque opération carte en « à bloquer » ou « à accepter
 
 | Question | Réponse | Source |
 |---|---|---|
-| Pratique interdite (notation sociale, manipulation) ? | Non | p. 106 et 111 (art. 5) |
-| Haut risque de l'annexe III ? | Non. L'annexe III exclut explicitement la détection de fraude financière. | p. 111, corrigé du quiz, ligne 3 |
-| Obligation de transparence (chatbot, contenu généré) ? | Non, aucune interaction directe avec le client | p. 106 |
+| Pratique interdite (notation sociale, manipulation) ? | Non | (art. 5) |
+| Haut risque de l'annexe III ? | Non. L'annexe III exclut explicitement la détection de fraude financière. | , corrigé du quiz, ligne 3 |
+| Obligation de transparence (chatbot, contenu généré) ? | Non, aucune interaction directe avec le client | |
 | Niveau retenu | Hors haut risque | |
 
-Le cours signale un piège (p. 111) : détection de fraude et scoring de crédit utilisent souvent les mêmes données et les mêmes algorithmes. C'est la finalité qui fixe le niveau. Réutiliser ce modèle, ses variables ou son score pour accorder un crédit ferait basculer le système en haut risque (annexe III, accès à un service financier essentiel). D'où trois verrous :
+Il y a un piège : détection de fraude et scoring de crédit utilisent souvent les mêmes données et les mêmes algorithmes. C'est la finalité qui fixe le niveau. Réutiliser ce modèle, ses variables ou son score pour accorder un crédit ferait basculer le système en haut risque (annexe III, accès à un service financier essentiel). D'où trois verrous :
 
 - la vue d'entraînement `ia.v_entrainement_cartes` porte la finalité dans le script qui la crée (`sql/12_vue_entrainement.sql`) et dans sa description du catalogue ;
 - les tables du schéma `ia` et l'entité ML Model portent le tag `Usage_IA.FinaliteFraudeUniquement` dans OpenMetadata ;
 - le rôle PostgreSQL `equipe_ia` ne lit que les deux vues pseudonymisées et écrit seulement dans le journal du pilote.
 
-L'AI Act ne s'applique pas directement à une banque marocaine qui ne sert pas le marché de l'UE. Le cours conseille pourtant de concevoir dès aujourd'hui selon ses exigences (p. 109). La section 4 fait donc cet exercice de façon volontaire.
+L'AI Act ne s'applique pas directement à une banque marocaine qui ne sert pas le marché de l'UE. Il est pourtant prudent de concevoir dès aujourd'hui selon ses exigences. La section 4 fait donc cet exercice de façon volontaire.
 
-## 2. Droit marocain applicable (p. 109)
+## 2. Droit marocain applicable
 
 | Texte | Ce qu'il impose ici | Ce que nous faisons |
 |---|---|---|
-| Loi 09-08, données personnelles | Le scoring est un profilage des clients. Il faut une finalité déterminée, la proportionnalité des données et une déclaration ou une autorisation de la CNDP. Le cours le rappelle pour ce cas précis (p. 30) : « un profilage soumis à la loi 09-08 et à l'autorisation de la CNDP ». | Demande d'autorisation CNDP à déposer avant la mise en production : c'est une condition du go (voir comité IA). Finalité unique : la fraude carte. |
+| Loi 09-08, données personnelles | Le scoring est un profilage des clients. Il faut une finalité déterminée, la proportionnalité des données et une déclaration ou une autorisation de la CNDP. C'est le cas ici : « un profilage soumis à la loi 09-08 et à l'autorisation de la CNDP ». | Demande d'autorisation CNDP à déposer avant la mise en production : c'est une condition du go (voir comité IA). Finalité unique : la fraude carte. |
 | Loi 09-08, art. 12 e (CIN) | Autorisation préalable pour tout traitement comportant le numéro de CIN | Le modèle ne lit ni le CIN ni sa version pseudonymisée. Le périmètre de la demande s'en trouve réduit. |
 | Loi 09-08, transferts | Hébergement cloud ou prestataire étranger = transfert | Entraînement et scoring dans la base de la banque, au Maroc. Aucun transfert. |
-| Loi 05-20, cybersécurité (p. 76) | Classification des actifs (art. 5), hébergement national des données sensibles (art. 11) | Tables classées Secret, Confidentiel ou Interne dans le catalogue. Le modèle n'est lu que sous forme pseudonymisée. |
+| Loi 05-20, cybersécurité | Classification des actifs (art. 5), hébergement national des données sensibles (art. 11) | Tables classées Secret, Confidentiel ou Interne dans le catalogue. Le modèle n'est lu que sous forme pseudonymisée. |
 | Bank Al-Maghrib | Gestion des risques, contrôle interne | Journal de chaque décision du pilote (`ia.scores_pilote`), validation indépendante, suivi mensuel. |
 
 ## 3. Impact sur les personnes
@@ -41,7 +41,7 @@ L'AI Act ne s'applique pas directement à une banque marocaine qui ne sert pas l
 | Tous les clients | Exposition de leurs données | Forte en cas de fuite | Pseudonymisation HMAC de la carte et de l'appareil, IP réduite au réseau, aucune identité dans la vue d'entraînement. |
 | Analystes fraude | Moins d'alertes, mais un outil qu'ils doivent comprendre | Faible | 360 alertes en 6 mois contre 1 528. Les raisons de chaque alerte sont écrites en clair. |
 
-## 4. Exigences du haut risque, appliquées volontairement (p. 107)
+## 4. Exigences du haut risque, appliquées volontairement
 
 | Exigence (AI Act) | Où elle est traitée |
 |---|---|

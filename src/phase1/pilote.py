@@ -1,6 +1,6 @@
 """Phase 1 de bout en bout : porte qualité, entraînement, pilote en parallèle des règles, go/no go.
 
-Suit le cycle de vie d'un système d'IA du cours (p. 105) :
+Suit le cycle de vie d'un système d'IA :
   3. préparer les données  -> porte qualité GX + variables sur la vue pseudonymisée
   4. valider               -> règles vs logistique vs boosting, seuil, équité, robustesse
   5. déployer              -> pilote de 6 mois en parallèle des règles, décision du comité IA
@@ -31,12 +31,12 @@ VERSION = "scoring-cartes-1.0"
 
 
 def kpi_echelle_banque(r_regles, r_modele, hyp, part_prudente):
-    """Ramène les résultats du pilote à l'échelle de la banque du cours (p. 28 et 31).
+    """Ramène les résultats du pilote à l'échelle de la banque.
 
-    Point de départ du cours : 40 % de la fraude bloquée et 150 M MAD de pertes, donc 250 M MAD de fraude tentée
+    Point de départ : 40 % de la fraude bloquée et 150 M MAD de pertes, donc 250 M MAD de fraude tentée
     par an. On applique à ces 250 M MAD la part bloquée mesurée par le modèle (scénario central) et celle de son
     plus mauvais mois de pilote (scénario prudent). Alertes et cartes bloquées à tort : variation mesurée sur le
-    pilote, appliquée aux volumes du cours.
+    pilote, appliquée aux volumes de la banque.
     """
     tentee = hyp["pertes_fraude_annuelles_mad"] / (1 - hyp["part_fraude_bloquee_aujourdhui"] / 100)
     alertes = hyp["alertes_traitees_par_an"] * r_modele["alertes"] / r_regles["alertes"]
@@ -51,7 +51,7 @@ def kpi_echelle_banque(r_regles, r_modele, hyp, part_prudente):
 
 
 def business_case(echelle, hyp):
-    """Gabarit p. 30 : gains avec le calcul, coûts, gain net année 1 (scénarios central et prudent)."""
+    """Gabarit : gains avec le calcul, coûts, gain net année 1 (scénarios central et prudent)."""
     sortie = {}
     for nom, pertes in (("central", echelle["pertes_annuelles_mad"]), ("prudent", echelle["pertes_annuelles_prudent_mad"])):
         fraude_evitee = hyp["pertes_fraude_annuelles_mad"] - pertes
@@ -60,7 +60,7 @@ def business_case(echelle, hyp):
                        "cout_projet_mad": -hyp["cout_projet_mad"],
                        "gain_net_annee1_avant_run_mad": round(fraude_evitee + alertes_en_moins - hyp["cout_projet_mad"]),
                        "cout_run_annuel_mad": -hyp["cout_run_annuel_mad"]}
-    sortie["cours_p30"] = {"fraude_evitee_mad": 30000000, "alertes_en_moins_mad": 9000000, "cout_projet_mad": -18000000,
+    sortie["exemple_reference"] = {"fraude_evitee_mad": 30000000, "alertes_en_moins_mad": 9000000, "cout_projet_mad": -18000000,
                            "gain_net_annee1_avant_run_mad": 21000000}
     return sortie
 
@@ -69,36 +69,36 @@ def decider(r_modele, r_regles, garde, porte, ratio_equite, robustesse, choix, s
     crit = config("criteres_go.yaml")
     go = crit["go_obligatoire"]
     g = crit["garde_fous"]
-    cours = [
-        {"critere": "Part de la fraude bloquée ≥ 50 % (p. 31)", "valeur": r_modele["part_fraude_bloquee_montant"],
+    criteres = [
+        {"critere": "Part de la fraude bloquée ≥ 50 %", "valeur": r_modele["part_fraude_bloquee_montant"],
          "ok": r_modele["part_fraude_bloquee_montant"] >= go["part_fraude_bloquee_min"]},
-        {"critere": "Alertes en baisse par rapport aux règles (p. 31)",
+        {"critere": "Alertes en baisse par rapport aux règles",
          "valeur": f"{r_modele['alertes']} contre {r_regles['alertes']}", "ok": r_modele["alertes"] < r_regles["alertes"]},
     ]
     pire_attaque = max(t["perte_points_montant"] for t in robustesse if t["test"][:2] in ("T1", "T2"))
     psi_max = max(m["psi_max"] for m in suivi)
     garde_fous = [
-        {"critere": f"Porte qualité ≥ {g['porte_qualite_score_min']} % sur les données d'entraînement (p. 105)",
+        {"critere": f"Porte qualité ≥ {g['porte_qualite_score_min']} % sur les données d'entraînement",
          "valeur": porte, "ok": porte is None or porte >= g["porte_qualite_score_min"]},
-        {"critere": f"Équité : aucun groupe au-delà de {g['equite_ratio_faux_positifs_max']} fois le taux moyen de cartes bloquées à tort (p. 103)",
+        {"critere": f"Équité : aucun groupe au-delà de {g['equite_ratio_faux_positifs_max']} fois le taux moyen de cartes bloquées à tort",
          "valeur": ratio_equite, "ok": ratio_equite <= g["equite_ratio_faux_positifs_max"]},
-        {"critere": f"Robustesse : attaques T1 et T2 font perdre au plus {g['robustesse_perte_rappel_max_points']} points (p. 103)",
+        {"critere": f"Robustesse : attaques T1 et T2 font perdre au plus {g['robustesse_perte_rappel_max_points']} points",
          "valeur": pire_attaque, "ok": pire_attaque <= g["robustesse_perte_rappel_max_points"]},
-        {"critere": f"Dérive : PSI < {g['derive_psi_arret']} sur chaque mois du pilote (p. 105)",
+        {"critere": f"Dérive : PSI < {g['derive_psi_arret']} sur chaque mois du pilote",
          "valeur": psi_max, "ok": psi_max < g["derive_psi_arret"]},
     ]
-    if not all(c["ok"] for c in cours):
+    if not all(c["ok"] for c in criteres):
         decision = "NO GO"
     elif all(c["ok"] for c in garde_fous):
         decision = "GO"
     else:
         decision = "GO SOUS CONDITIONS"
-    return {"decision": decision, "criteres_cours": cours, "garde_fous": garde_fous}
+    return {"decision": decision, "criteres_passage": criteres, "garde_fous": garde_fous}
 
 
 def main(publier_om=True, avec_porte=True):
     crit = config("criteres_go.yaml")
-    hyp = crit["hypotheses_cours"]
+    hyp = crit["hypotheses_depart"]
     cout = hyp["cout_traitement_alerte_mad"]
     SORTIE.mkdir(parents=True, exist_ok=True)
 
@@ -132,7 +132,7 @@ def main(publier_om=True, avec_porte=True):
         seuil, ind = modele.choisir_seuil(val, s, budget, cout)
         comparaison[nom] = {"validation": ind, "seuil": round(seuil, 4), **modele.qualite_classement(y_val, s)}
 
-    # Sobriété (p. 103) : on garde la logistique si elle passe le critère du cours et que le boosting
+    # Sobriété : on garde la logistique si elle passe le critère de passage et que le boosting
     # ne gagne pas au moins N points ; sinon le boosting, justifié par l'écart mesuré.
     g = crit["garde_fous"]
     log_v = comparaison["logistique"]["validation"]["part_fraude_bloquee_montant"]
@@ -172,7 +172,7 @@ def main(publier_om=True, avec_porte=True):
     decision = decider(r_modele, r_regles, None, porte["corrige"]["score_global"] if porte else None,
                        ratio_equite, robustesse, choix, suivi)
 
-    # Journal des décisions du pilote (p. 104, « toujours : journal ») : une ligne par opération alertée
+    # Journal des décisions du pilote (, « toujours : journal ») : une ligne par opération alertée
     # par le modèle ou par les règles, avec les raisons lisibles par l'analyste
     journal = pd.DataFrame({
         "id_operation": pil["id_operation"], "version_modele": VERSION, "score_modele": np.round(s_pil, 4),
@@ -247,5 +247,5 @@ if __name__ == "__main__":
     for t in r["robustesse"]:
         print("  ", t)
     print("décision :", r["decision"]["decision"])
-    for c in r["decision"]["criteres_cours"] + r["decision"]["garde_fous"]:
+    for c in r["decision"]["criteres_passage"] + r["decision"]["garde_fous"]:
         print("  ", "OK " if c["ok"] else "KO ", c["critere"], "->", c["valeur"])

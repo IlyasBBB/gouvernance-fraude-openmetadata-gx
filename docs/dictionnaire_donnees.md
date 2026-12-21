@@ -678,7 +678,7 @@ Type : Regular. Propriétaire : Ilyas Ben Alla. Classification : aucune.
 | date_execution | TIMESTAMP | Date et heure de l'exécution des contrôles. |  | Score qualité |
 | perimetre | TEXT | Données contrôlées (brutes ou corrigées). |  | Score qualité |
 | id_regle | TEXT | Identifiant de la règle qualité (R1 à R8, C1 à C9). |  | Score qualité |
-| dimension | TEXT | Dimension qualité du cours (complétude, validité, unicité, exactitude, cohérence, fraîcheur). |  | Score qualité |
+| dimension | TEXT | Dimension qualité (complétude, validité, unicité, exactitude, cohérence, fraîcheur). |  | Score qualité |
 | criticite | TEXT | Criticité de la règle (critique, majeure, mineure), qui fixe son poids dans le score. |  | Score qualité |
 | lignes_controlees | INT | Nombre de lignes contrôlées par la règle. |  | Score qualité |
 | lignes_non_conformes | INT | Nombre de lignes qui ne respectent pas la règle. |  | Score qualité |
@@ -728,7 +728,7 @@ Type : View. Propriétaire : Ilyas Ben Alla. Classification : Confidentialite.In
 
 Phase 2. Journal des décisions sur les nouveaux canaux : score, décision du modèle (exécuter ou retenir avant l'exécution), décision des règles et raisons de chaque alerte.
 
-Type : Regular. Propriétaire : Ilyas Ben Alla. Classification : Confidentialite.Interne, Usage_IA.FinaliteFraudeUniquement.
+Type : Regular. Propriétaire : Ilyas Ben Alla. Classification : Confidentialite.Interne.
 
 | Colonne | Type | Description | Tags | Terme du glossaire |
 |---|---|---|---|---|
@@ -762,41 +762,41 @@ Type : Regular. Propriétaire : Ilyas Ben Alla. Classification : Confidentialite
 
 Phase 2. Vue pseudonymisée des virements instantanés et des paiements mobiles, lue par le modèle. Aucune donnée d'identité, IBAN et appareils remplacés par leur pseudonyme, adresse IP réduite au réseau.
 
-Type : View. Propriétaire : Ilyas Ben Alla. Classification : Confidentialite.Interne, Usage_IA.FinaliteFraudeUniquement.
+Type : View. Propriétaire : Ilyas Ben Alla. Classification : Confidentialite.Interne.
 
 | Colonne | Type | Description | Tags | Terme du glossaire |
 |---|---|---|---|---|
 | id_operation | TEXT | Identifiant unique de l'opération carte dans le système monétique. Format OC + année et mois + 7 chiffres. |  | Transaction |
-| horodatage_operation | TIMESTAMP | Date et heure de l'opération carte, à la seconde (AAAA-MM-JJ HH:MM:SS). | Usage_IA.VariableModele | Transaction |
-| type_operation | TEXT | Nature de l'opération. Valeurs ACHAT, RETRAIT, VIREMENT, PAIEMENT_MOBILE ; en phase 2, VIREMENT_INSTANTANE ou PAIEMENT_MOBILE. | Usage_IA.VariableModele | Transaction |
-| montant | NUMERIC | Montant débité au client, en dirhams, strictement positif. Décimal à deux chiffres après le point. | Usage_IA.VariableModele | Montant de l'opération |
-| canal_initiation | TEXT | Support depuis lequel le client a lancé l'opération. MOBILE ou WEB. | Usage_IA.VariableModele | Canal de paiement |
-| client_pseudo | TEXT | Pseudonyme stable du client (HMAC-SHA256 avec clé secrète, 16 caractères). | Confidentialite.Interne, Loi_09_08.DonneePersonnelle, Usage_IA.VariableModele | Pseudonymisation |
-| beneficiaire_pseudo | TEXT | Pseudonyme HMAC de l'IBAN bénéficiaire. Permet de reconnaître un compte mule sans connaître l'IBAN. | Confidentialite.Interne, Loi_09_08.DonneePersonnelle, Usage_IA.VariableModele | Pseudonymisation |
+| horodatage_operation | TIMESTAMP | Date et heure de l'opération carte, à la seconde (AAAA-MM-JJ HH:MM:SS). |  | Transaction |
+| type_operation | TEXT | Nature de l'opération. Valeurs ACHAT, RETRAIT, VIREMENT, PAIEMENT_MOBILE ; en phase 2, VIREMENT_INSTANTANE ou PAIEMENT_MOBILE. |  | Transaction |
+| montant | NUMERIC | Montant débité au client, en dirhams, strictement positif. Décimal à deux chiffres après le point. |  | Montant de l'opération |
+| canal_initiation | TEXT | Support depuis lequel le client a lancé l'opération. MOBILE ou WEB. |  | Canal de paiement |
+| client_pseudo | TEXT | Pseudonyme stable du client (HMAC-SHA256 avec clé secrète, 16 caractères). | Confidentialite.Interne, Loi_09_08.DonneePersonnelle | Pseudonymisation |
+| beneficiaire_pseudo | TEXT | Pseudonyme HMAC de l'IBAN bénéficiaire. Permet de reconnaître un compte mule sans connaître l'IBAN. | Confidentialite.Interne, Loi_09_08.DonneePersonnelle | Pseudonymisation |
 | banque_beneficiaire | TEXT | Code de la banque du bénéficiaire (3 chiffres tirés de l'IBAN). Ne permet pas d'identifier le titulaire. |  | Compte mule |
 | id_commercant | TEXT | Identifiant du commerçant ou du bénéficiaire. Format MER + 6 chiffres. |  | Code MCC |
-| appareil_pseudo | TEXT | Pseudonyme stable de l'appareil. | Confidentialite.Interne, Loi_09_08.DonneePersonnelle, Usage_IA.VariableModele | Pseudonymisation |
-| reseau_ip | TEXT | Adresse IP tronquée au réseau /24 (dernier octet à 0). | Confidentialite.Interne, Usage_IA.VariableModele | Pseudonymisation |
+| appareil_pseudo | TEXT | Pseudonyme stable de l'appareil. | Confidentialite.Interne, Loi_09_08.DonneePersonnelle | Pseudonymisation |
+| reseau_ip | TEXT | Adresse IP tronquée au réseau /24 (dernier octet à 0). | Confidentialite.Interne | Pseudonymisation |
 | score_moteur_regles | INT | Score de risque du moteur de règles actuel, de 0 à 100. Alerte à partir de 70. |  | Score de risque |
 | alerte_generee | BOOLEAN | Le moteur de règles a-t-il levé une alerte (O/N dans le dépôt, booléen après correction). |  | Alerte |
 | moment_alerte | TEXT | Moment où le moteur de règles a levé son alerte. AVANT_EXECUTION ou APRES_EXECUTION (virement instantané, fonds déjà partis). |  | Détection tardive |
 | statut_operation | TEXT | Issue de l'opération (ACCEPTEE, REFUSEE après alerte, ANNULEE). |  | Transaction |
-| fraude | BOOLEAN | Étiquette d'entraînement, vraie si l'équipe fraude a confirmé la fraude. | Usage_IA.VariableModele | Fraude avérée |
-| date_confirmation | DATE | Date à laquelle l'équipe fraude a confirmé la fraude. | Usage_IA.VariableModele | Fraude avérée |
+| fraude | BOOLEAN | Étiquette d'entraînement, vraie si l'équipe fraude a confirmé la fraude. |  | Fraude avérée |
+| date_confirmation | DATE | Date à laquelle l'équipe fraude a confirmé la fraude. |  | Fraude avérée |
 | type_fraude | TEXT | Typologie de la fraude. Phase 0 (tous canaux) : carte volée, contrefaçon, prise de contrôle de compte, phishing, usurpation d'identité. Phase 1 (cartes) : CARTE_VOLEE, CONTREFACON_CARTE, FRAUDE_ECOMMERCE, FRACTIONNEMENT_ECOMMERCE. Phase 2 (virements et mobile) : PRISE_CONTROLE_COMPTE, MANIPULATION (faux conseiller), VOL_TELEPHONE. |  | Fraude avérée |
 
 ## ia.v_entrainement_cartes
 
 Phase 1. Seule source lue par le modèle de scoring. Pseudonymisée : numéro de carte et appareil remplacés par un pseudonyme HMAC, adresse IP réduite au réseau. Aucun nom, CIN ni date de naissance.
 
-Type : View. Propriétaire : Ilyas Ben Alla. Classification : Confidentialite.Interne, Usage_IA.FinaliteFraudeUniquement.
+Type : View. Propriétaire : Ilyas Ben Alla. Classification : Confidentialite.Interne.
 
 | Colonne | Type | Description | Tags | Terme du glossaire |
 |---|---|---|---|---|
 | id_operation | TEXT | Identifiant unique de l'opération carte dans le système monétique. Format OC + année et mois + 7 chiffres. |  | Transaction |
-| horodatage_operation | TIMESTAMP | Date et heure de l'opération carte, à la seconde (AAAA-MM-JJ HH:MM:SS). | Usage_IA.VariableModele | Transaction |
+| horodatage_operation | TIMESTAMP | Date et heure de l'opération carte, à la seconde (AAAA-MM-JJ HH:MM:SS). |  | Transaction |
 | montant | NUMERIC | Montant débité au client, en dirhams, strictement positif. Décimal à deux chiffres après le point. |  | Montant de l'opération |
-| carte_pseudo | TEXT | Pseudonyme du numéro de carte (HMAC-SHA256 tronqué, clé gardée hors du catalogue). | Confidentialite.Interne, Loi_09_08.DonneePersonnelle, Usage_IA.VariableModele | Pseudonymisation |
+| carte_pseudo | TEXT | Pseudonyme du numéro de carte (HMAC-SHA256 tronqué, clé gardée hors du catalogue). | Confidentialite.Interne, Loi_09_08.DonneePersonnelle | Pseudonymisation |
 | type_operation | TEXT | Nature de l'opération. Valeurs ACHAT, RETRAIT, VIREMENT, PAIEMENT_MOBILE ; en phase 2, VIREMENT_INSTANTANE ou PAIEMENT_MOBILE. |  | Transaction |
 | mode_saisie | TEXT | Façon dont la carte a été lue (PUCE, SANS_CONTACT, PISTE magnétique, ECOMMERCE). |  | Mode de saisie |
 | id_commercant | TEXT | Identifiant du commerçant ou du bénéficiaire. Format MER + 6 chiffres. |  | Code MCC |
@@ -806,23 +806,23 @@ Type : View. Propriétaire : Ilyas Ben Alla. Classification : Confidentialite.In
 | appareil_pseudo | TEXT | Pseudonyme stable de l'appareil. | Confidentialite.Interne, Loi_09_08.DonneePersonnelle | Pseudonymisation |
 | reseau_ip | TEXT | Adresse IP tronquée au réseau /24 (dernier octet à 0). | Confidentialite.Interne | Pseudonymisation |
 | score_moteur_regles | INT | Score de risque du moteur de règles actuel, de 0 à 100. Alerte à partir de 70. |  | Score de risque |
-| alerte_generee | BOOLEAN | Le moteur de règles a-t-il levé une alerte (O/N dans le dépôt, booléen après correction). | Usage_IA.VariableModele | Alerte |
-| fraude | BOOLEAN | Étiquette d'entraînement, vraie si l'équipe fraude a confirmé la fraude. | Usage_IA.VariableModele | Fraude avérée |
-| date_confirmation | DATE | Date à laquelle l'équipe fraude a confirmé la fraude. | Usage_IA.VariableModele | Fraude avérée |
+| alerte_generee | BOOLEAN | Le moteur de règles a-t-il levé une alerte (O/N dans le dépôt, booléen après correction). |  | Alerte |
+| fraude | BOOLEAN | Étiquette d'entraînement, vraie si l'équipe fraude a confirmé la fraude. |  | Fraude avérée |
+| date_confirmation | DATE | Date à laquelle l'équipe fraude a confirmé la fraude. |  | Fraude avérée |
 | type_fraude | TEXT | Typologie de la fraude. Phase 0 (tous canaux) : carte volée, contrefaçon, prise de contrôle de compte, phishing, usurpation d'identité. Phase 1 (cartes) : CARTE_VOLEE, CONTREFACON_CARTE, FRAUDE_ECOMMERCE, FRACTIONNEMENT_ECOMMERCE. Phase 2 (virements et mobile) : PRISE_CONTROLE_COMPTE, MANIPULATION (faux conseiller), VOL_TELEPHONE. |  | Fraude avérée |
 
 ## ia.v_evenements_mobile
 
 Phase 2. Journal de sécurité de la banque mobile pseudonymisé, lu par le modèle.
 
-Type : View. Propriétaire : Ilyas Ben Alla. Classification : Confidentialite.Interne, Usage_IA.FinaliteFraudeUniquement.
+Type : View. Propriétaire : Ilyas Ben Alla. Classification : Confidentialite.Interne.
 
 | Colonne | Type | Description | Tags | Terme du glossaire |
 |---|---|---|---|---|
 | id_evenement | TEXT | Identifiant unique de l'événement de sécurité. Format EV + 8 chiffres. |  | Événement de sécurité mobile |
-| horodatage_evenement | TIMESTAMP | Date et heure de l'événement de sécurité, heure de Casablanca. | Usage_IA.VariableModele | Événement de sécurité mobile |
-| client_pseudo | TEXT | Pseudonyme stable du client (HMAC-SHA256 avec clé secrète, 16 caractères). | Confidentialite.Interne, Loi_09_08.DonneePersonnelle, Usage_IA.VariableModele | Pseudonymisation |
-| type_evenement | TEXT | Nature de l'événement. NOUVEL_APPAREIL, AJOUT_BENEFICIAIRE, CHANGEMENT_PLAFOND, CHANGEMENT_TELEPHONE, ECHEC_CONNEXION. | Usage_IA.VariableModele | Événement de sécurité mobile |
+| horodatage_evenement | TIMESTAMP | Date et heure de l'événement de sécurité, heure de Casablanca. |  | Événement de sécurité mobile |
+| client_pseudo | TEXT | Pseudonyme stable du client (HMAC-SHA256 avec clé secrète, 16 caractères). | Confidentialite.Interne, Loi_09_08.DonneePersonnelle | Pseudonymisation |
+| type_evenement | TEXT | Nature de l'événement. NOUVEL_APPAREIL, AJOUT_BENEFICIAIRE, CHANGEMENT_PLAFOND, CHANGEMENT_TELEPHONE, ECHEC_CONNEXION. |  | Événement de sécurité mobile |
 | appareil_pseudo | TEXT | Pseudonyme stable de l'appareil. | Confidentialite.Interne, Loi_09_08.DonneePersonnelle | Pseudonymisation |
 | reseau_ip | TEXT | Adresse IP tronquée au réseau /24 (dernier octet à 0). | Confidentialite.Interne | Pseudonymisation |
 | resultat | TEXT | Issue de l'événement de sécurité. OK ou ECHEC. |  | Événement de sécurité mobile |
@@ -843,19 +843,19 @@ Type : View. Propriétaire : Ilyas Ben Alla. Classification : Confidentialite.In
 
 Phase 2. Tranche d'âge et région de chaque client pseudonymisé. Sert uniquement à mesurer l'équité ; interdite comme variable du modèle.
 
-Type : View. Propriétaire : Ilyas Ben Alla. Classification : Confidentialite.Interne, Usage_IA.FinaliteFraudeUniquement.
+Type : View. Propriétaire : Ilyas Ben Alla. Classification : Confidentialite.Interne.
 
 | Colonne | Type | Description | Tags | Terme du glossaire |
 |---|---|---|---|---|
 | client_pseudo | TEXT | Pseudonyme stable du client (HMAC-SHA256 avec clé secrète, 16 caractères). | Confidentialite.Interne, Loi_09_08.DonneePersonnelle | Pseudonymisation |
-| tranche_age | TEXT | Âge du client au moment de l'opération, par tranche de 10 ans. | Confidentialite.Interne, Usage_IA.AttributEquite | Client particulier |
-| region | TEXT | Région administrative de résidence du porteur. Sert uniquement à mesurer l'équité. | Confidentialite.Interne, Usage_IA.AttributEquite | Localisation de l'opération |
+| tranche_age | TEXT | Âge du client au moment de l'opération, par tranche de 10 ans. | Confidentialite.Interne | Client particulier |
+| region | TEXT | Région administrative de résidence du porteur. Sert uniquement à mesurer l'équité. | Confidentialite.Interne | Localisation de l'opération |
 
 ## ia.v_pont_cartes_clients
 
 Phase 2. Pont entre les silos : chaque carte pseudonymisée et son client pseudonymisé, avec la même clé HMAC. Permet de croiser cartes, virements et banque mobile sans lever le pseudonyme.
 
-Type : View. Propriétaire : Ilyas Ben Alla. Classification : Confidentialite.Interne, Usage_IA.FinaliteFraudeUniquement.
+Type : View. Propriétaire : Ilyas Ben Alla. Classification : Confidentialite.Interne.
 
 | Colonne | Type | Description | Tags | Terme du glossaire |
 |---|---|---|---|---|

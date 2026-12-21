@@ -6,7 +6,7 @@ poids:
   majeure: 2
   mineure: 1
 
-# Critère de passage de la phase 0 à la phase 1 (cours p. 31 et 33)
+# Critère de passage de la phase 0 à la phase 1
 decision:
   go:
     score_global_min: 98.0
@@ -17,8 +17,8 @@ decision:
     score_global_min: 95.0   # entre 95 et 98 % avec un plan de correction daté
   # en dessous : NO GO
 
-# Hypothèses du cours (p. 28 à 30), reprises pour traduire le score en impact
-hypotheses_cours:
+# Hypothèses de départ, reprises pour traduire le score en impact
+hypotheses_depart:
   pertes_fraude_annuelles_mad: 150000000
   alertes_traitees_par_an: 250000
   cout_traitement_alerte_mad: 120

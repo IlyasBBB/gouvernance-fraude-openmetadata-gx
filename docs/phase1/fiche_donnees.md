@@ -1,6 +1,6 @@
 # Fiche des données du modèle de scoring des cartes
 
-Version 1.0 du 21/12/2026. Étape 3 du cycle de vie (cours p. 105) : « Données légales, représentatives, de qualité ? ». Le cours rattache cette étape aux chantiers de la gouvernance des données : qualité, lineage, classification, propriétaires. Il ajoute : « Un modèle n'est jamais plus fiable que les données qui l'ont entraîné. »
+Version 1.0 du 21/12/2026. Étape 3 du cycle de vie : « Données légales, représentatives, de qualité ? ». Cette étape s'appuie sur les chantiers de la gouvernance des données : qualité, lineage, classification, propriétaires. Il ajoute : « Un modèle n'est jamais plus fiable que les données qui l'ont entraîné. »
 
 ## 1. Sources et propriétaires
 
@@ -24,7 +24,7 @@ Le jeu est fictif, généré par `src/phase1/generer_cartes.py`, comme celui de 
 | Validation | 01/11/2025 au 30/04/2026 (6 mois) | 45 460 | 256 | Choisir le modèle et le seuil |
 | Pilote | 01/05/2026 au 31/10/2026 (6 mois) | 46 583 | 283 | Mesurer, en parallèle des règles |
 
-Entraînement et validation font les 24 mois d'historique étiqueté exigés en sortie de phase 0 (p. 33). Le découpage suit le temps, il n'est jamais aléatoire : on apprend sur le passé et on mesure sur l'avenir, comme en production.
+Entraînement et validation font les 24 mois d'historique étiqueté exigés en sortie de phase 0. Le découpage suit le temps, il n'est jamais aléatoire : on apprend sur le passé et on mesure sur l'avenir, comme en production.
 
 Maturité des étiquettes : une fraude est confirmée de 1 à 40 jours après l'opération. À la fin de l'entraînement, 34 des 656 fraudes de la période n'étaient pas encore confirmées. Le modèle a appris sans elles, comme il l'aurait fait en vrai.
 
@@ -66,7 +66,7 @@ Ce que la remédiation (`sql/11_remediation_cartes.sql`) en fait :
 
 ## 4. Données légales : minimisation et pseudonymisation
 
-Le modèle ne lit que `ia.v_entrainement_cartes` (cours p. 103, principe « vie privée et données »).
+Le modèle ne lit que `ia.v_entrainement_cartes` (, principe « vie privée et données »).
 
 | Donnée | Dans la vue | Méthode |
 |---|---|---|
@@ -109,4 +109,4 @@ Toutes les tranches sont représentées. Les plus jeunes ont moins de fraudes, p
 
 - Environ 8 % des fraudes simulées n'ont jamais été déclarées (98 opérations). Elles restent comptées comme légitimes, comme dans une vraie banque où le client ne voit pas toujours un petit débit. Le modèle et ses mesures en sont un peu pénalisés.
 - Les fraudes simulées suivent quatre scénarios (carte volée, contrefaçon, fraude en ligne, fractionnement). Les vraies fraudes sont plus variées.
-- Le volume reste réduit (3 000 cartes). À l'échelle de la banque du cours (6 millions de clients), les écarts entre groupes se mesureraient avec plus de précision.
+- Le volume reste réduit (3 000 cartes). À l'échelle de la banque (6 millions de clients), les écarts entre groupes se mesureraient avec plus de précision.

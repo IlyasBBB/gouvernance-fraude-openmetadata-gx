@@ -33,7 +33,7 @@ COLONNES = [
     "ville_transaction", "pays_transaction", "id_appareil", "adresse_ip",
     "score_moteur_regles", "alerte_generee", "date_chargement",
 ]
-# Les 20 champs clés du critère « complétude ≥ 98 % » (cours p. 33)
+# Les 20 champs clés du critère « complétude ≥ 98 % »
 CHAMPS_CLES = [c for c in COLONNES if c not in ("telephone", "email", "id_appareil", "adresse_ip")]
 
 NOMS = ["Benjelloun", "El Amrani", "Alaoui", "Bennani", "Tazi", "Chraibi", "El Idrissi", "Berrada",
@@ -143,7 +143,7 @@ def generer_transactions(rng, clients):
                 ip = f"{rng.randint(11, 223)}.{rng.randint(0, 255)}.{rng.randint(0, 255)}.{rng.randint(1, 254)}"
             if mcc not in ("6011", "4829"):
                 mcc = rng.choice(["5732", "5944", "7995"])
-            # le moteur de règles actuel ne bloque qu'environ 40 % de la fraude (cours p. 28)
+            # le moteur de règles actuel ne bloque qu'environ 40 % de la fraude
             score = rng.randint(70, 100) if rng.random() < 0.40 else rng.randint(20, 69)
         elif rng.random() < 0.045:
             score = rng.randint(70, 95)  # faux positifs du moteur

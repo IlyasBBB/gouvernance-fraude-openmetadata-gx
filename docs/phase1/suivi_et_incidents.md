@@ -1,6 +1,6 @@
 # Tableau de suivi et journal d'incidents du modèle de scoring
 
-Version 1.0 du 21/12/2026. Étape 6 du cycle de vie (cours p. 105) : « Le modèle dérive-t-il ? Quand l'arrêter ? ». Livrables attendus : un tableau de suivi et un journal d'incidents. Le contrôle « en production » du cours (p. 104) demande un contrôle humain et le suivi de la dérive. Le contrôle « toujours » demande un journal des incidents et des audits.
+Version 1.0 du 21/12/2026. Étape 6 du cycle de vie : « Le modèle dérive-t-il ? Quand l'arrêter ? ». Livrables attendus : un tableau de suivi et un journal d'incidents. Le contrôle « en production » demande un contrôle humain et le suivi de la dérive. Le contrôle « toujours » demande un journal des incidents et des audits.
 
 ## 1. Tableau de suivi mensuel du pilote
 

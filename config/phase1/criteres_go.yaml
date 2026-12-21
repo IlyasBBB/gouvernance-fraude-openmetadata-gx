@@ -1,41 +1,41 @@
 # Phase 1 : pilote de scoring sur les cartes des particuliers.
-# Tout ce qui vient du cours est cité avec sa page ; ce qui est un choix du projet est marqué « choix du projet ».
+# Les critères de go viennent de la feuille de route ; ce qui est un choix du projet est marqué « choix du projet ».
 
 calendrier:
-  debut_historique: "2024-05-01"     # 24 mois d'historique étiqueté (critère de sortie de la phase 0, p. 31 et 33)
+  debut_historique: "2024-05-01"     # 24 mois d'historique étiqueté (critère de sortie de la phase 0)
   fin_entrainement: "2025-11-01"     # choix du projet : 18 mois pour apprendre
   debut_pilote: "2026-05-01"         # 6 mois de validation entre les deux, pour choisir le seuil
-  fin_pilote: "2026-11-01"           # p. 29 : « un pilote cartes de 6 mois »
+  fin_pilote: "2026-11-01"           # : « un pilote cartes de 6 mois »
 
-# p. 31 : « Phase 1 · mois 4 à 9 · Pilote sur les cartes · Modèle de scoring en parallèle des règles,
+# : « Phase 1 · mois 4 à 9 · Pilote sur les cartes · Modèle de scoring en parallèle des règles,
 # puis en production. Go/no go si 50 % de fraude bloquée, alertes en baisse »
 go_obligatoire:
-  part_fraude_bloquee_min: 50.0      # en % du montant fraudé (les pertes sont l'indicateur du COMEX, p. 31)
+  part_fraude_bloquee_min: 50.0      # en % du montant fraudé (les pertes sont l'indicateur du COMEX)
   alertes_en_baisse: true            # alertes du modèle < alertes du moteur de règles sur la même période
 
-# p. 31 : tableau de bord COMEX, colonne « Fin du pilote » (aujourd'hui -> fin du pilote)
+# : tableau de bord COMEX, colonne « Fin du pilote » (aujourd'hui -> fin du pilote)
 objectifs_tableau_de_bord:
   part_fraude_bloquee: {aujourdhui: 40, fin_pilote: 50}                 # %
   pertes_annuelles_mad: {aujourdhui: 150000000, fin_pilote: 135000000}
   alertes_par_an: {aujourdhui: 250000, fin_pilote: 210000}
   cartes_bloquees_a_tort_variation: {aujourdhui: "à mesurer", fin_pilote: -20}   # %
 
-# p. 28 et 30 : hypothèses de la banque fictive, pour ramener le pilote à l'échelle de la banque
-hypotheses_cours:
+# : hypothèses de la banque fictive, pour ramener le pilote à l'échelle de la banque
+hypotheses_depart:
   clients_particuliers: 6000000
-  part_fraude_bloquee_aujourdhui: 40          # p. 28 : « 40 % de la fraude bloquée par les règles actuelles »
+  part_fraude_bloquee_aujourdhui: 40          # : « 40 % de la fraude bloquée par les règles actuelles »
   pertes_fraude_annuelles_mad: 150000000
   alertes_traitees_par_an: 250000
   cout_traitement_alerte_mad: 120
-  cout_projet_mad: 18000000          # p. 30, build
-  cout_run_annuel_mad: 6000000       # p. 30
+  cout_projet_mad: 18000000          # , build
+  cout_run_annuel_mad: 6000000       # 
 
-# Choix du projet : garde-fous issus des sept principes d'une IA de confiance (p. 103).
-# Ils ne remplacent pas le go/no go du cours : un garde-fou rouge bloque le GO jusqu'à correction.
+# Choix du projet : garde-fous issus des sept principes d'une IA de confiance.
+# Ils ne remplacent pas le go/no go : un garde-fou rouge bloque le GO jusqu'à correction.
 garde_fous:
-  porte_qualite_score_min: 98.0                 # principe « vie privée et données » + p. 105 étape 3
+  porte_qualite_score_min: 98.0                 # principe « vie privée et données » + étape 3
   equite_ratio_faux_positifs_max: 1.5           # principe « équité » : taux de cartes bloquées à tort d'un groupe / moyenne
   robustesse_perte_rappel_max_points: 15        # principe « robustesse » : test d'attaque par fractionnement
   sobriete_gain_min_points: 3                   # principe « impact environnemental » : un modèle plus lourd doit gagner au moins 3 points
-  derive_psi_alerte: 0.10                       # suivi (p. 105 étape 6) : au-delà, analyse
+  derive_psi_alerte: 0.10                       # suivi (étape 6) : au-delà, analyse
   derive_psi_arret: 0.25                        # au-delà, réentraînement ou retour aux règles

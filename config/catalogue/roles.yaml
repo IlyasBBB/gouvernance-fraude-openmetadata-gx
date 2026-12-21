@@ -1,5 +1,5 @@
-# Rôles de gouvernance (cours p. 50 à 54). Projet individuel : tous les rôles sont tenus par Ilyas Ben Alla.
-# Les équipes reprennent l'organisation du cours ; elles servent à rattacher les tables à un responsable.
+# Rôles de gouvernance. Projet individuel : tous les rôles sont tenus par Ilyas Ben Alla.
+# Les équipes reprennent une organisation classique de la gouvernance ; elles servent à rattacher les tables à un responsable.
 
 utilisateur:
   nom: ilyas.benalla
@@ -19,7 +19,7 @@ equipes:
     description: Pilote le programme de gouvernance, publie le catalogue et le dictionnaire.
   - nom: Direction_Monetique
     nom_affiche: Direction de la monétique
-    description: Data Owner des transactions (fiche cas d'usage du cours, p. 29).
+    description: Data Owner des transactions (fiche cas d'usage).
   - nom: Equipe_Fraude
     nom_affiche: Équipe fraude
     description: Traite les alertes et confirme les fraudes. Data Steward fraude.
@@ -31,7 +31,7 @@ equipes:
     description: Valident la règle de pseudonymisation et gardent la clé.
   - nom: Comite_IA
     nom_affiche: Comité IA
-    description: Phase 1. Sponsor au COMEX, arbitre les projets d'IA, donne le go de mise en service (cours p. 104).
+    description: Phase 1. Sponsor au COMEX, arbitre les projets d'IA, donne le go de mise en service.
   - nom: Equipe_IA
     nom_affiche: Équipe IA
     description: Phases 1 et 2. Construit et suit les modèles de scoring (cartes, virements instantanés, banque mobile) ; lit uniquement les vues pseudonymisées.

@@ -821,9 +821,9 @@
   ],
   "decision": {
     "decision": "GO SOUS CONDITIONS",
-    "criteres_cours": [
+    "criteres_passage": [
       {
-        "critere": "60 % de la fraude bloquée, tous canaux (p. 31)",
+        "critere": "60 % de la fraude bloquée, tous canaux",
         "valeur": 89.9,
         "ok": true
       }

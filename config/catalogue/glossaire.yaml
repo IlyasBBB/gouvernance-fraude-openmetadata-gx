@@ -1,4 +1,4 @@
-# Glossaire métier « Monétique et fraude » (structure du cours p. 66)
+# Glossaire métier « Monétique et fraude » (structure du)
 # Un terme = une définition validée par le Data Owner. « colonnes » liste des noms de colonnes : le terme est
 # rattaché à cette colonne dans toutes les tables où elle existe. Sert au calcul de couverture.
 glossaire:
@@ -41,7 +41,7 @@ termes:
     nom_affiche: Faux positif
     definition: >
       Alerte classée sans suite après enquête : l'opération était légitime. Dans le dispositif actuel, plus
-      de 9 alertes sur 10 sont des faux positifs (cours p. 28) ; chacune coûte du temps d'analyste et peut
+      de 9 alertes sur 10 sont des faux positifs ; chacune coûte du temps d'analyste et peut
       bloquer la carte d'un client à tort.
     synonymes: [fausse alerte]
     statut: Approved
@@ -74,7 +74,7 @@ termes:
     nom_affiche: Canal de paiement
     definition: >
       Moyen par lequel l'opération passe : CARTE, VIREMENT_INSTANTANE ou MOBILE. Le pilote de la phase 1
-      porte sur le canal carte seulement (cours p. 29).
+      porte sur le canal carte seulement.
     statut: Approved
     colonnes: [canal, canal_initiation, banque_mobile]
 
@@ -127,7 +127,7 @@ termes:
     nom_affiche: Score de risque
     definition: >
       Note de 0 à 100 calculée par le moteur de règles actuel pour chaque opération. Une alerte est levée à
-      partir de 70. Le moteur actuel bloque environ 40 % de la fraude (cours p. 28).
+      partir de 70. Le moteur actuel bloque environ 40 % de la fraude.
     statut: Approved
     colonnes: [score_moteur_regles, score]
     lies: [Alerte]
@@ -159,7 +159,7 @@ termes:
     nom_affiche: Champ critique
     definition: >
       L'un des 20 champs de la table des transactions sans lesquels l'opération ne peut pas être analysée.
-      Le critère de passage en phase 1 est une complétude d'au moins 98 % sur ces 20 champs (cours p. 33).
+      Le critère de passage en phase 1 est une complétude d'au moins 98 % sur ces 20 champs.
     synonymes: [champ clé]
     statut: Approved
     lies: [Quarantaine_qualite]
@@ -178,7 +178,7 @@ termes:
     nom_affiche: Taux de fraude bloquée
     definition: >
       Part du montant de fraude arrêtée avant le débit, sur le montant total de fraude. Indicateur principal
-      du cas d'usage : 40 % aujourd'hui, 60 % visés à 18 mois (hypothèses du cours, p. 31).
+      du cas d'usage : 40 % aujourd'hui, 60 % visés à 18 mois (hypothèses de départ).
     statut: Approved
     lies: [Fraude_averee]
 
@@ -243,8 +243,8 @@ termes:
     nom_affiche: Mode parallèle
     definition: >
       Période du pilote pendant laquelle le modèle score chaque opération sans rien bloquer, à côté du moteur de
-      règles qui reste seul à décider. On compare ensuite les deux décisions sur les mêmes opérations (cours
-      p. 31 : « modèle de scoring en parallèle des règles, puis en production »).
+      règles qui reste seul à décider. On compare ensuite les deux décisions sur les mêmes opérations (
+      : « modèle de scoring en parallèle des règles, puis en production »).
     synonymes: [shadow mode, pilote en parallèle]
     statut: Approved
     colonnes: [decision_modele, decision_regles, raisons]
@@ -264,8 +264,7 @@ termes:
     nom: Carte_bloquee_a_tort
     nom_affiche: Carte bloquée à tort
     definition: >
-      Carte dont au moins une opération légitime a été refusée à cause d'une alerte. Indicateur du COMEX
-      (cours p. 31) : il mesure la gêne causée aux clients honnêtes.
+      Carte dont au moins une opération légitime a été refusée à cause d'une alerte. Indicateur du COMEX : il mesure la gêne causée aux clients honnêtes.
     synonymes: [refus injustifié]
     statut: Approved
     lies: [Faux_positif]
@@ -339,7 +338,7 @@ termes:
     nom_affiche: Détection tardive
     definition: >
       Alerte levée après que l'argent est parti. C'est le cas du moteur de règles actuel sur les virements
-      instantanés (cours p. 28) : l'alerte sert à l'enquête, pas à empêcher la perte.
+      instantanés : l'alerte sert à l'enquête, pas à empêcher la perte.
     statut: Approved
     colonnes: [moment_alerte]
     lies: [Alerte, Virement_instantane]
@@ -349,7 +348,7 @@ termes:
     nom_affiche: Vue 360 du client
     definition: >
       Rapprochement, pour un même client pseudonymisé, de ses cartes, de ses virements et de sa banque
-      mobile. Elle lève les silos que le cours décrit p. 28 ; sa complétude est contrôlée par la règle S1.
+      mobile. Elle lève les silos entre canaux ; sa complétude est contrôlée par la règle S1.
     synonymes: [vue client unique]
     statut: Approved
     colonnes: [client_rapproche]

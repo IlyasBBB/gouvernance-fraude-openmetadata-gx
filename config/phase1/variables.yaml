@@ -1,4 +1,4 @@
-# Catalogue des variables du modèle de scoring (fiche des données, cours p. 105 étape 3).
+# Catalogue des variables du modèle de scoring (fiche des données étape 3).
 # Toutes sont calculées à partir de la vue pseudonymisée ia.v_entrainement_cartes, avec le seul passé de la carte.
 # « sources » = colonnes de la vue utilisées : elles servent au lineage colonne -> variable -> modèle dans OpenMetadata.
 
@@ -27,7 +27,7 @@ variables:
 
 # Colonnes de la vue volontairement NON utilisées par le modèle, et pourquoi
 exclues:
-  score_moteur_regles: "Le modèle tourne en parallèle des règles (p. 31) : il doit être jugé seul, sans recopier les règles."
+  score_moteur_regles: "Le modèle tourne en parallèle des règles : il doit être jugé seul, sans recopier les règles."
   alerte_generee: "Même raison ; c'est aussi la décision passée, pas une information sur l'opération."
   id_commercant: "Trop de valeurs distinctes pour 18 mois d'historique ; risque d'apprendre par cœur."
-  tranche_age, region: "Servent uniquement à mesurer l'équité (vue ia.v_groupes_equite), jamais à décider (p. 103, principe 5)."
+  tranche_age, region: "Servent uniquement à mesurer l'équité (vue ia.v_groupes_equite), jamais à décider (, principe 5)."

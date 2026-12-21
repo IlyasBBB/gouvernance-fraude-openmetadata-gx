@@ -1,5 +1,5 @@
 # Porte qualité des nouvelles sources de la phase 2 (virements instantanés, paiements mobiles).
-# Cours p. 32-33 : toute nouvelle source passe les prérequis data avant d'être utilisée ; même score pondéré et même
+# Toute nouvelle source passe les prérequis data avant d'être utilisée ; même score pondéré et même
 # seuil de 98 % qu'en phases 0 et 1 (config/qualite/score.yaml).
 # Data Owner : Directeur de la monétique. Data Steward : Data Steward fraude.
 
@@ -22,7 +22,7 @@ operations:
     criticite: critique
     expectation: ExpectColumnValuesToNotBeNull
     colonne: id_client
-    justification: Sans client, l'opération ne peut pas être croisée avec ses cartes et sa banque mobile (les silos du cours, p. 28).
+    justification: Sans client, l'opération ne peut pas être croisée avec ses cartes et sa banque mobile (les silos entre canaux).
     defauts_vises: [Q05]
   - id: V4
     dimension: Validité

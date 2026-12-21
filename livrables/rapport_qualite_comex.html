@@ -258,13 +258,13 @@ a:focus-visible { outline: 2px solid var(--petrole); outline-offset: 2px; }
   <p class="sous-titre">Un modèle de gradient boosting, entraîné sur 18 mois d’historique pseudonymisé, a scoré chaque opération carte pendant 6 mois sans rien bloquer.
   Les chiffres ci-dessous disent ce qui se serait passé s’il avait décidé à la place des règles, sur les mêmes 46 583 opérations.</p>
   <div class="chiffres">
-    <div class="chiffre"><div class="valeur">69,8 %</div><p class="avant-txt">28,9 % avec les règles</p><p class="libelle">Fraude bloquée, en montant. Critère du cours : 50 %.</p></div>
-    <div class="chiffre"><div class="valeur">360</div><p class="avant-txt">1 528 avec les règles</p><p class="libelle">Alertes en 6 mois. Critère du cours : en baisse.</p></div>
+    <div class="chiffre"><div class="valeur">69,8 %</div><p class="avant-txt">28,9 % avec les règles</p><p class="libelle">Fraude bloquée, en montant. Critère de passage : 50 %.</p></div>
+    <div class="chiffre"><div class="valeur">360</div><p class="avant-txt">1 528 avec les règles</p><p class="libelle">Alertes en 6 mois. Critère de passage : en baisse.</p></div>
     <div class="chiffre"><div class="valeur">43,3 %</div><p class="avant-txt">2,2 % avec les règles</p><p class="libelle">Alertes qui sont vraiment une fraude.</p></div>
     <div class="chiffre"><div class="valeur">186</div><p class="avant-txt">970 avec les règles</p><p class="libelle">Cartes de clients honnêtes bloquées à tort.</p></div>
   </div>
   <div class="decision">
-    <span class="mot cond">GO sous conditions</span><p><b>Décision du comité IA :</b> les deux critères du cours sont atteints, mais un fraudeur qui découpe ses achats sous 1 000 MAD
+    <span class="mot cond">GO sous conditions</span><p><b>Décision du comité IA :</b> les deux critères de passage sont atteints, mais un fraudeur qui découpe ses achats sous 1 000 MAD
     fait retomber la détection à 43,9 %. Avant la production : réentraîner avec des fraudes fractionnées, déposer la demande
     d’autorisation de profilage à la CNDP, garder une règle de cumul en attendant, former les analystes aux raisons d’alerte.</p>
   </div>
@@ -273,7 +273,7 @@ a:focus-visible { outline: 2px solid var(--petrole); outline-offset: 2px; }
 
 <section>
   <h2>Le tableau de bord du COMEX à la fin du pilote</h2>
-  <p class="sous-titre">Cibles du cours pour la fin du pilote, et variations mesurées appliquées à la banque du cours (250 M MAD de fraude tentée par an, 250 000 alertes).</p>
+  <p class="sous-titre">Cibles du COMEX pour la fin du pilote, et variations mesurées appliquées à la banque (250 M MAD de fraude tentée par an, 250 000 alertes).</p>
   <div class="tableau"><table>
     <thead><tr><th>Indicateur</th><th class="num">Aujourd’hui</th><th class="num">Cible fin du pilote</th><th class="num">Pilote, à l’échelle de la banque</th></tr></thead>
     <tbody><tr><th scope='row'>Part de la fraude bloquée</th><td class='num'>40 %</td><td class='num'>50 %</td><td class='num apres-txt'>69,8 %</td></tr><tr><th scope='row'>Pertes de fraude par an</th><td class='num'>150 M MAD</td><td class='num'>135 M MAD</td><td class='num apres-txt'>75,5 M MAD (prudent 105,5 M MAD)</td></tr><tr><th scope='row'>Alertes traitées par an</th><td class='num'>250 000</td><td class='num'>210 000</td><td class='num apres-txt'>58 901</td></tr><tr><th scope='row'>Cartes bloquées à tort</th><td class='num'>à mesurer</td><td class='num'>−20 %</td><td class='num apres-txt'>−80,8 %</td></tr></tbody></table></div>
@@ -282,7 +282,7 @@ a:focus-visible { outline: 2px solid var(--petrole); outline-offset: 2px; }
 
 <section>
   <h2>Les garde-fous d’une IA de confiance</h2>
-  <p class="sous-titre">Fixés avant le pilote, à partir des sept principes du cours. Un garde-fou rouge transforme le GO en GO sous conditions.</p>
+  <p class="sous-titre">Fixés avant le pilote, à partir des sept principes d’une IA de confiance. Un garde-fou rouge transforme le GO en GO sous conditions.</p>
   <div class="tableau"><table>
     <thead><tr><th>Garde-fou</th><th class="num">Seuil</th><th class="num">Mesuré</th><th class="etat">État</th></tr></thead>
     <tbody><tr><th scope='row'>Porte qualité de l’historique d’entraînement</th><td class='num'>≥ 98 %</td><td class='num'>100 %</td><td class='etat'>vert</td></tr><tr><th scope='row'>Équité : cartes bloquées à tort d’un groupe, rapporté à la moyenne</th><td class='num'>≤ 1,5</td><td class='num'>1,22</td><td class='etat'>vert</td></tr><tr><th scope='row'>Robustesse : perte sur les attaques T1 et T2</th><td class='num'>≤ 15 points</td><td class='num'>25,9 points</td><td class='etat'><b class=rouge>rouge</b></td></tr><tr><th scope='row'>Dérive : PSI le plus élevé d’un mois du pilote</th><td class='num'>&lt; 0,25</td><td class='num'>0,111</td><td class='etat'>vert</td></tr></tbody></table></div>
@@ -304,13 +304,13 @@ a:focus-visible { outline: 2px solid var(--petrole); outline-offset: 2px; }
   Un second modèle score les virements et les paiements mobiles avant leur exécution, en une dizaine de millisecondes. Les règles actuelles lèvent leurs alertes
   sur les virements après le départ des fonds : elles n’en bloquent aucun.</p>
   <div class="chiffres">
-    <div class="chiffre"><div class="valeur">89,9 %</div><p class="avant-txt">5,1 % avec les règles</p><p class="libelle">Fraude bloquée tous canaux, en montant. Critère du cours : 60 %.</p></div>
+    <div class="chiffre"><div class="valeur">89,9 %</div><p class="avant-txt">5,1 % avec les règles</p><p class="libelle">Fraude bloquée tous canaux, en montant. Critère de passage : 60 %.</p></div>
     <div class="chiffre"><div class="valeur">631</div><p class="avant-txt">2 051 avec les règles</p><p class="libelle">Alertes en 6 mois, tous canaux.</p></div>
     <div class="chiffre"><div class="valeur">94,8 %</div><p class="avant-txt">84,2 % sans croiser les silos</p><p class="libelle">Fraude des virements et du mobile retenue avant l’exécution.</p></div>
     <div class="chiffre"><div class="valeur">178 763</div><p class="avant-txt">1 687 646 avec les règles</p><p class="libelle">Pertes en MAD sur 6 mois, tous canaux.</p></div>
   </div>
   <div class="decision">
-    <span class="mot cond">GO sous conditions</span><p><b>Décision du comité IA :</b> le critère du cours est atteint sur les six mois, et encore à 71,9 % dans le scénario prudent. Réserve : les clients de l’Oriental sont retenus à tort
+    <span class="mot cond">GO sous conditions</span><p><b>Décision du comité IA :</b> le critère de passage est atteint sur les six mois, et encore à 71,9 % dans le scénario prudent. Réserve : les clients de l’Oriental sont retenus à tort
     1,85 fois plus que la moyenne, sur 11 clients. Avant d’étendre le service : en trouver la cause, déclarer à la CNDP le rapprochement des fichiers
     cartes, virements et mobile, retirer les variables des cartes si elles n’apportent toujours rien, former les analystes au rappel des clients manipulés.</p>
   </div>
@@ -326,7 +326,7 @@ a:focus-visible { outline: 2px solid var(--petrole); outline-offset: 2px; }
 
 <section>
   <h2>Le tableau de bord du COMEX au mois 18</h2>
-  <p class="sous-titre">Cibles du cours pour le mois 18. Le scénario prudent prend moitié cartes, moitié nouveaux canaux, chacun à son plus mauvais mois.</p>
+  <p class="sous-titre">Cibles du COMEX pour le mois 18. Le scénario prudent prend moitié cartes, moitié nouveaux canaux, chacun à son plus mauvais mois.</p>
   <div class="tableau"><table>
     <thead><tr><th>Indicateur</th><th class="num">Aujourd’hui</th><th class="num">Cible mois 18</th><th class="num">Rejeu, à l’échelle de la banque</th></tr></thead>
     <tbody><tr><th scope='row'>Part de la fraude bloquée, tous canaux</th><td class='num'>40 %</td><td class='num'>60 %</td><td class='num apres-txt'>89,9 % (prudent 71,9 %)</td></tr><tr><th scope='row'>Pertes de fraude par an</th><td class='num'>150 M MAD</td><td class='num'>120 M MAD</td><td class='num apres-txt'>25,3 M MAD (prudent 70,3 M MAD)</td></tr><tr><th scope='row'>Alertes traitées par an</th><td class='num'>250 000</td><td class='num'>175 000</td><td class='num apres-txt'>76 914</td></tr><tr><th scope='row'>Cartes bloquées à tort</th><td class='num'>à mesurer</td><td class='num'>−30 %</td><td class='num apres-txt'>−83,6 %</td></tr></tbody></table></div>
@@ -357,7 +357,7 @@ a:focus-visible { outline: 2px solid var(--petrole); outline-offset: 2px; }
   rapport complet <a href="rapport_projet.pdf">rapport_projet.pdf</a>. Résultats phase 0 publiés dans OpenMetadata 2.1
   sur <code>depot.v_transactions_typees</code> et <code>operations.v_transactions_controle</code>.
   Détail des contrôles : <a href="gx_data_docs/index.html">Data Docs Great Expectations</a>. Calculs du 20/12/2026 (phase 0) et du 21/12/2026 (phases 1 et 2).
-  Phase 0 : les montants sont ceux du jeu fictif, sans les hypothèses économiques du cours. Phases 1 et 2 : le tableau de bord applique les variations mesurées aux hypothèses du cours (150 M MAD de pertes, 250 000 alertes par an).</p>
+  Phase 0 : les montants sont ceux du jeu fictif, sans les hypothèses économiques de départ. Phases 1 et 2 : le tableau de bord applique les variations mesurées aux hypothèses de départ (150 M MAD de pertes, 250 000 alertes par an).</p>
 </footer>
 </main>
 </body>

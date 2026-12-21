@@ -1,6 +1,6 @@
 # Fiche modèle : scoring de la fraude sur les virements instantanés et la banque mobile (scoring-canaux-1.0)
 
-Version 1.0 du 21/12/2026. Étape 4 du cycle de vie (cours p. 105). Le modèle est déclaré dans OpenMetadata (service `registre_ia_banque`, modèle `scoring_fraude_canaux`), avec ses 21 variables reliées aux colonnes qui les calculent. Tous les chiffres viennent de `livrables/phase2/resultats_deploiement.json`, produit par `python src/phase2/deploiement.py`.
+Version 1.0 du 21/12/2026. Étape 4 du cycle de vie. Le modèle est déclaré dans OpenMetadata (service `registre_ia_banque`, modèle `scoring_fraude_canaux`), avec ses 21 variables reliées aux colonnes qui les calculent. Tous les chiffres viennent de `livrables/phase2/resultats_deploiement.json`, produit par `python src/phase2/deploiement.py`.
 
 ## 1. Identité
 
@@ -37,7 +37,7 @@ Une information n'est utilisée que si elle existait au moment de l'opération. 
 
 ## 4. Trois candidats, une règle de choix
 
-Seuil choisi pour chaque candidat sur la validation : coût minimal (pertes plus 120 MAD par alerte, p. 30) sous un budget de 1 083 alertes. Ce budget applique aux nouveaux canaux la baisse visée au mois 18 (de 250 000 à 175 000 alertes par an, p. 31).
+Seuil choisi pour chaque candidat sur la validation : coût minimal (pertes plus 120 MAD par alerte) sous un budget de 1 083 alertes. Ce budget applique aux nouveaux canaux la baisse visée au mois 18 (de 250 000 à 175 000 alertes par an).
 
 | Validation | Règles actuelles | Régression logistique | Gradient boosting | Boosting sans variables croisées |
 |---|---|---|---|---|
@@ -48,7 +48,7 @@ Seuil choisi pour chaque candidat sur la validation : coût minimal (pertes plus
 | Clients retenus à tort | | 551 | 142 | 157 |
 | AUC ROC | | 0,987 | 0,991 | 0,987 |
 
-En phase 1, la règle de sobriété (p. 103) gardait la régression logistique si elle passait le seuil du cours et si le boosting gagnait moins de 3 points. Appliquée telle quelle, elle aurait retenu ici la logistique (2,5 points d'écart), qui émet pourtant trois fois plus d'alertes et retient à tort quatre fois plus de clients. Nous avons donc complété la règle avant de regarder les six derniers mois : le modèle simple doit aussi rester sous 1,2 fois les alertes du boosting. Ce n'est pas le cas (930 contre 300). Le boosting est retenu.
+En phase 1, la règle de sobriété gardait la régression logistique si elle passait le seuil fixé et si le boosting gagnait moins de 3 points. Appliquée telle quelle, elle aurait retenu ici la logistique (2,5 points d'écart), qui émet pourtant trois fois plus d'alertes et retient à tort quatre fois plus de clients. Nous avons donc complété la règle avant de regarder les six derniers mois : le modèle simple doit aussi rester sous 1,2 fois les alertes du boosting. Ce n'est pas le cas (930 contre 300). Le boosting est retenu.
 
 ## 5. Résultats sur les six derniers mois
 

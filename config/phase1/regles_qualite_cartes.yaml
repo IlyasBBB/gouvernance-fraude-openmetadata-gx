@@ -1,5 +1,5 @@
 # Porte qualité de la phase 1 : contrôles de l'historique cartes AVANT tout entraînement.
-# Cours p. 105 : « Un modèle n'est jamais plus fiable que les données qui l'ont entraîné. »
+# Un modèle n'est jamais plus fiable que les données qui l'ont entraîné.
 # Même méthode que la phase 0 (config/qualite/regles.yaml) et même score pondéré (config/qualite/score.yaml).
 # Data Owner : Directeur de la monétique. Data Steward : Data Steward fraude.
 
@@ -81,7 +81,7 @@ etiquettes:
     justification: Une confirmation datée avant l'opération trahit une erreur de saisie ou de rattachement de l'étiquette.
     defauts_vises: [P07]
 
-# Champs clés de la complétude (équivalent des 20 champs clés de la phase 0, p. 33) :
+# Champs clés de la complétude (équivalent des 20 champs clés de la phase 0) :
 # toutes les colonnes lues par le modèle ou par le calcul des KPI. id_appareil, adresse_ip et ville_operation
 # sont vides par construction pour une partie des opérations (paiement en magasin, opération à l'étranger).
 champs_cles: [id_operation, horodatage_operation, montant, devise, numero_carte, id_client, type_operation,

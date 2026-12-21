@@ -17,7 +17,7 @@ Toute la gouvernance du projet est écrite ici, en YAML, plutôt que saisie à l
 | Fichier | Contenu |
 |---|---|
 | [`regles.yaml`](qualite/regles.yaml) | Les 8 règles socle (R1 à R8) et les 9 complémentaires (C1 à C9) : expectation, colonne, dimension, criticité, justification, défauts visés |
-| [`score.yaml`](qualite/score.yaml) | Poids par criticité, seuils de la décision go / no go, hypothèses chiffrées du cours |
+| [`score.yaml`](qualite/score.yaml) | Poids par criticité, seuils de la décision go / no go, hypothèses chiffrées de départ |
 
 ## `ingestion/` : workflows lancés par `scripts/ingerer.sh`
 
@@ -27,7 +27,7 @@ Métadonnées, lineage des vues, profilage, et classification automatique (utili
 
 | Fichier | Contenu |
 |---|---|
-| [`criteres_go.yaml`](phase1/criteres_go.yaml) | Calendrier du pilote, critères de go du cours (p. 31), tableau de bord COMEX, hypothèses de la banque, garde-fous d'une IA de confiance |
+| [`criteres_go.yaml`](phase1/criteres_go.yaml) | Calendrier du pilote, critères de go, tableau de bord COMEX, hypothèses de la banque, garde-fous d'une IA de confiance |
 | [`regles_qualite_cartes.yaml`](phase1/regles_qualite_cartes.yaml) | Porte qualité : 8 règles sur les opérations (Q1 à Q8), 2 sur les étiquettes (E1, E2), champs clés |
 | [`variables.yaml`](phase1/variables.yaml) | Les 21 variables du modèle, leur libellé et leurs colonnes sources, et les colonnes volontairement exclues |
 
@@ -35,6 +35,6 @@ Métadonnées, lineage des vues, profilage, et classification automatique (utili
 
 | Fichier | Contenu |
 |---|---|
-| [`criteres_go.yaml`](phase2/criteres_go.yaml) | Go/no go à 60 % (p. 31), tableau de bord du mois 18, budget de latence, garde-fous dont la règle de sobriété complétée |
+| [`criteres_go.yaml`](phase2/criteres_go.yaml) | Go/no go à 60 %, tableau de bord du mois 18, budget de latence, garde-fous dont la règle de sobriété complétée |
 | [`regles_qualite_canaux.yaml`](phase2/regles_qualite_canaux.yaml) | Porte qualité des nouveaux canaux : V1 à V8 sur les opérations, S1 sur le rapprochement des silos |
 | [`variables_v11.yaml`](phase2/variables_v11.yaml) | Libellés des trois variables de cumul du modèle cartes v1.1 |

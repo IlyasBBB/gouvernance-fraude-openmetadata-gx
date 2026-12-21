@@ -156,38 +156,38 @@ def resume(D):
     return f"""
 <section>
 {D.non_numerote("Résumé", "resume")}
-<p>Une banque de détail marocaine veut remplacer son moteur de règles antifraude par un modèle d'apprentissage. Le cours
-chiffre l'enjeu à 150&nbsp;M&nbsp;MAD de pertes par an, avec un moteur qui ne bloque que 40&nbsp;% de la fraude, et découpe le
-projet en trois phases, chacune fermée par un go/no go mesuré (p. 31). Je les ai réalisées toutes les trois, sur des
+<p>Une banque de détail marocaine veut remplacer son moteur de règles antifraude par un modèle d'apprentissage. L'enjeu
+est chiffré à 150&nbsp;M&nbsp;MAD de pertes par an, avec un moteur qui ne bloque que 40&nbsp;% de la fraude, et découpe le
+projet en trois phases, chacune fermée par un go/no go mesuré. Je les ai réalisées toutes les trois, sur des
 données fictives générées par les scripts du dépôt.</p>
 <p><b>Phase 0, prérequis data.</b> C'est l'énoncé du mini-projet : installer OpenMetadata, documenter, classer, contrôler et
 restituer. Sur les données telles qu'elles arrivent, le score qualité est de {pct(AV['score_global'])}, juste sous le seuil de
 {SEUIL:.0f}&nbsp;%, et 200 lignes sont en doublon. Après correction et mise en quarantaine, les quatre critères de passage sont
 remplis : la décision est GO.</p>
-{D.tableau(["Critère de passage en phase 1 (p. 31 et 33)", "Seuil", "Données reçues", "Après correction"], p0,
+{D.tableau(["Critère de passage en phase 1", "Seuil", "Données reçues", "Après correction"], p0,
            "Phase 0 : critères de passage.", [46, 14, 20, 20], gauche=2)}
 <p><b>Phase 1, pilote de scoring sur les cartes.</b> Un modèle de gradient boosting, entraîné sur 18 mois d'historique
 pseudonymisé, tourne pendant 6 mois en parallèle du moteur de règles. Il bloquerait {pc(PM['part_fraude_bloquee_montant'])} de la
 fraude en montant contre {pc(PR['part_fraude_bloquee_montant'])} pour les règles, avec {n(PM['alertes'])} alertes au lieu de
-{n(PR['alertes'])}. Les deux critères du cours sont atteints, ainsi que les garde-fous d'équité, de dérive et de qualité. Le
+{n(PR['alertes'])}. Les deux critères de passage sont atteints, ainsi que les garde-fous d'équité, de dérive et de qualité. Le
 comité IA rend un GO sous conditions : un fraudeur qui découpe ses achats sous 1&nbsp;000&nbsp;MAD fait retomber la détection à
 {pc(R['robustesse'][1]['bloquee_montant'])}, et un réentraînement est exigé avant la production.</p>
-{D.tableau(["Pilote (01/05 au 31/10/2026)", "Critère du cours", "Règles actuelles", "Modèle retenu"], p1,
+{D.tableau(["Pilote (01/05 au 31/10/2026)", "Critère de passage", "Règles actuelles", "Modèle retenu"], p1,
            "Phase 1 : le modèle et les règles sur les mêmes opérations.", [46, 16, 19, 19], gauche=1)}
 <p><b>Phase 2, déploiement aux virements instantanés et à la banque mobile.</b> Le modèle cartes passe en production en
 version 1.1, après la levée des quatre conditions. Un second modèle score les virements et les paiements mobiles avant leur
 exécution, en une dizaine de millisecondes, avec huit variables qui croisent les silos (journal de la banque mobile, carte du même client,
 comptes mules). Sur les six derniers mois rejoués, la fraude bloquée tous canaux passe de {pc(p2.TC['part_bloquee_regles'])} à
-{pc(p2.TC['part_bloquee_deploiement'])}, pour un critère du cours de 60&nbsp;%. Sans les variables croisées, le modèle des nouveaux
+{pc(p2.TC['part_bloquee_deploiement'])}, pour un critère de passage de 60&nbsp;%. Sans les variables croisées, le modèle des nouveaux
 canaux perdrait 10,6 points et ses pertes tripleraient. Le comité IA rend un GO sous conditions : les clients de l'Oriental sont
 retenus à tort {nombre(p2.R2['equite_ratio_max'], 2)} fois plus que la moyenne, sur un petit effectif.</p>
-{D.tableau(["Six derniers mois, tous canaux", "Critère du cours", "Règles actuelles", "Déploiement"],
+{D.tableau(["Six derniers mois, tous canaux", "Critère de passage", "Règles actuelles", "Déploiement"],
            [["Part de la fraude bloquée (montant)", "≥ 60&nbsp;%", pc(p2.TC['part_bloquee_regles']), f"<b>{pc(p2.TC['part_bloquee_deploiement'])}</b>"],
             ["Pertes sur six mois", "", mad(p2.TC['pertes_regles_mad'], 0), mad(p2.TC['pertes_deploiement_mad'], 0)],
             ["Alertes", "", n(p2.TC['alertes_regles']), n(p2.TC['alertes_deploiement'])],
             ["<b>Décision du comité IA</b>", "", "", f"<b>{p2.R2['decision']['decision'].capitalize()}</b>"]],
            "Phase 2 : cartes v1.1, virements et paiements mobiles, sur les mêmes opérations.", [46, 16, 19, 19], gauche=1)}
-<p>Ramené à la banque du cours, le déploiement ferait passer les pertes de 150 à {mmad(p2.EB['pertes_annuelles_mad'])} par an
+<p>Ramené à la banque, le déploiement ferait passer les pertes de 150 à {mmad(p2.EB['pertes_annuelles_mad'])} par an
 ({mmad(p2.EB['prudent']['pertes_annuelles_mad'])} dans un scénario prudent), sous la cible de 120&nbsp;M&nbsp;MAD du mois 18. Ces
 chiffres valident la démarche, pas la performance qu'aurait le système sur les opérations d'une vraie banque.</p>
 </section>"""
@@ -229,39 +229,38 @@ def introduction(D):
 <section>
 {D.chapitre("Introduction", "ch_intro")}
 {D.section("Le cas d'usage")}
-<p>Le cas vient du cours. Une banque de détail de 6 millions de clients traite leurs paiements sur trois canaux : carte,
+<p>Une banque de détail de 6 millions de clients traite leurs paiements sur trois canaux : carte,
 virement instantané et mobile. Son moteur de règles lève une alerte dès que le score de risque d'une opération atteint 70,
 et un analyste traite chaque alerte à la main. Plus de 9 alertes sur 10 sont des faux positifs, et le moteur ne bloque
-qu'environ 40&nbsp;% du montant fraudé, soit 150&nbsp;M&nbsp;MAD de pertes par an (hypothèses illustratives du cours, p. 28). La
+qu'environ 40&nbsp;% du montant fraudé, soit 150&nbsp;M&nbsp;MAD de pertes par an (hypothèses illustratives). La
 banque veut passer à un modèle d'apprentissage.</p>
-<p>Le retour d'expérience présenté en cours (p. 32) montre que ce genre de projet échoue rarement sur le modèle. Il bute sur
+<p>Le retour d'expérience de projets comparables montre que ce genre de projet échoue rarement sur le modèle. Il bute sur
 les données : on ne sait pas qui en est responsable, le dictionnaire met des semaines à arriver, les définitions métier
 manquent et personne ne sait ce qu'on a le droit d'envoyer à un prestataire.</p>
 {D.section("La feuille de route et le périmètre du projet")}
-<p>Le cours propose une feuille de route en trois phases, chacune fermée par un go/no go mesuré (p. 31). L'énoncé du
+<p>Le projet suit une feuille de route en trois phases, chacune fermée par un go/no go mesuré. L'énoncé du
 mini-projet correspond à la phase 0. Je l'ai menée jusqu'à sa décision, puis j'ai joué les phases 1 et 2, en suivant pour
-chacune ce que le cours prescrit avant d'y ajouter mes propres choix.</p>
-{D.tableau(["Phase", "Durée", "Contenu (cours p. 31)", "Go/no go", "Ce rapport"], feuille,
-           "La feuille de route du cours et sa place dans ce rapport.", [11, 13, 38, 24, 14])}
+chacune la démarche attendue avant d'y ajouter mes propres choix.</p>
+{D.tableau(["Phase", "Durée", "Contenu", "Go/no go", "Ce rapport"], feuille,
+           "La feuille de route et sa place dans ce rapport.", [11, 13, 38, 24, 14])}
 {D.section("Le fil conducteur de la phase 0")}
-<p>Le cours associe chaque difficulté du retour d'expérience à un prérequis et à un critère qui dit quand il est rempli
-(p. 33). Chaque livrable de la phase 0 sert à lever une ligne de ce tableau ; le chapitre {D.ref('ch_trac')} reprend chacune
+<p>Chaque difficulté du retour d'expérience est associée à un prérequis et à un critère qui dit quand il est rempli. Chaque livrable de la phase 0 sert à lever une ligne de ce tableau ; le chapitre {D.ref('ch_trac')} reprend chacune
 avec sa preuve.</p>
-{D.tableau(["Difficulté du retour d'expérience (p. 32)", "Prérequis (p. 33)", "Critère « fait »"], diff,
+{D.tableau(["Difficulté du retour d'expérience", "Prérequis", "Critère « fait »"], diff,
            "Les six difficultés et les prérequis qui les lèvent.", [38, 32, 30])}
 {D.section("Le fil conducteur de la phase 1")}
-<p>Pour la phase 1, le cours donne le cycle de vie d'un système d'IA en six étapes, avec une question et un livrable pour
-chacune (p. 105). La partie II suit cet ordre, et chaque livrable existe dans le dossier {code("docs/phase1/")} du dépôt.</p>
+<p>Pour la phase 1, je suis le cycle de vie d'un système d'IA en six étapes, avec une question et un livrable pour
+chacune. La partie II suit cet ordre, et chaque livrable existe dans le dossier {code("docs/phase1/")} du dépôt.</p>
 {D.section("Le fil conducteur de la phase 2")}
 <p>La phase 2 reprend le même cycle de vie pour les nouveaux canaux, après avoir levé les conditions laissées par la phase 1.
-Elle vise les deux limites du dispositif actuel que la phase 1 n'avait pas traitées (p. 28) : la détection trop tardive et les
+Elle vise les deux limites du dispositif actuel que la phase 1 n'avait pas traitées : la détection trop tardive et les
 données en silos. Ses livrables sont dans {code("docs/phase2/")}.</p>
 {D.section("Organisation du rapport")}
 <p>Le chapitre 2 présente la démarche et l'architecture communes aux trois phases. La partie I (chapitres 3 à 8) traite la
 phase 0, étape par étape, dans l'ordre de l'énoncé. La partie II (chapitres 9 à 14) traite la phase 1, étape par étape, dans
-l'ordre du cycle de vie, et la partie III (chapitres 15 à 19) la phase 2. Le chapitre {D.ref('ch_trac')} rassemble la traçabilité entre le cours et le dépôt, et le dernier
-chapitre les limites et la suite. Le projet est individuel : j'occupe tous les rôles de gouvernance, et les équipes du
-cours servent à rattacher chaque table et le modèle à une fonction.</p>
+l'ordre du cycle de vie, et la partie III (chapitres 15 à 19) la phase 2. Le chapitre {D.ref('ch_trac')} rassemble la traçabilité entre les exigences et le dépôt, et le dernier
+chapitre les limites et la suite. Le projet est individuel : j'occupe tous les rôles de gouvernance, et les équipes
+servent à rattacher chaque table et le modèle à une fonction.</p>
 </section>"""
 
 
@@ -379,15 +378,14 @@ porte le même nom dans plusieurs tables reçoit la même description. Le dictio
 {D.figure(CAPT / "02_table_transactions_description.png", "La table <code>operations.transactions</code> : description, propriétaire, domaine et colonnes documentées.", 92)}
 {D.section("Responsables")}
 <p>Chaque table a un propriétaire nommé (Ilyas Ben Alla) et appartient au domaine « Monétique et fraude ». Les équipes
-reprennent l'organisation du cours (p. 50 à 54) : cinq en phase 0, auxquelles la phase 1 ajoute le comité IA et l'équipe IA
-(p. 104).</p>
+reprennent une organisation classique de la gouvernance : cinq en phase 0, auxquelles la phase 1 ajoute le comité IA et l'équipe IA.</p>
 {D.tableau(["Équipe", "Rôle"], roles, "Les équipes déclarées dans OpenMetadata.", [28, 72])}
 {D.figure(CAPT / "03_data_owner_et_roles.png", "Les équipes de gouvernance dans OpenMetadata.", 92)}
 {D.section("Glossaire métier")}
-<p>Le glossaire « Monétique et fraude » est unique pour toute l'organisation, comme le demande le cours (p. 66). Il comptait
+<p>Le glossaire « Monétique et fraude » est unique pour toute l'organisation. Il comptait
 18 termes à la fin de la phase 0 ; la phase 1 en ajoute 8 (carte bancaire, mode de saisie, score de fraude, mode parallèle,
 porte qualité, carte bloquée à tort, dérive, attribut d'équité), la phase 2 en ajoute 7 (virement instantané, compte mule,
-événement de sécurité mobile, prise de contrôle de compte, détection tardive, vue 360 du client, scoring en temps réel). Chaque terme suit la structure du cours : nom, définition,
+événement de sécurité mobile, prise de contrôle de compte, détection tardive, vue 360 du client, scoring en temps réel). Chaque terme suit une structure classique : nom, définition,
 synonymes, termes liés, propriétaire et statut. Les trois termes que le plan des prérequis demande de valider, fraude avérée,
 alerte et faux positif, en font partie. Les {N_COLONNES} colonnes du catalogue sont toutes rattachées à au moins un terme. Les
 définitions complètes sont en annexe&nbsp;A.</p>
@@ -439,7 +437,7 @@ quand un système source ajoute une colonne, sous validation du Data Steward.</p
 {D.section("Règle de pseudonymisation")}
 <p>Le prestataire n'a besoin ni du nom ni du CIN pour apprendre à reconnaître une fraude. Il a besoin de suivre un même
 client dans le temps, de connaître sa tranche d'âge, la banque du compte et le réseau d'origine de la connexion. La règle
-({code("docs/regle_pseudonymisation.md")}) traite chaque colonne avec l'une des méthodes du cours (p. 77). Elle est appliquée
+({code("docs/regle_pseudonymisation.md")}) traite chaque colonne avec une méthode reconnue. Elle est appliquée
 dans la base par la vue {code("prestataire.v_transactions_pseudonymisees")} : le prestataire s'y connecte et ne reçoit pas de
 copie, ce qui respecte l'hébergement au Maroc exigé par l'article 11 de la loi 05-20.</p>
 {D.tableau(["Colonne source", "Méthode", "Colonne dans la vue"], pseudo, "La règle de pseudonymisation, colonne par colonne.", [40, 36, 24])}
@@ -476,7 +474,7 @@ def controler(D):
 {D.chapitre("Étape 4 : contrôler la qualité", "ch_controler")}
 {D.section("Les 8 règles socle")}
 <p>L'énoncé demande au moins 8 expectations couvrant la complétude, le format, les doublons et les montants positifs. Chaque
-règle est décrite dans {code("config/qualite/regles.yaml")} avec sa dimension (vocabulaire du cours), sa criticité, qui fixe son
+règle est décrite dans {code("config/qualite/regles.yaml")} avec sa dimension (vocabulaire de la qualité des données), sa criticité, qui fixe son
 poids dans le score, et une justification métier. Le notebook lit ce fichier : modifier une règle ne demande pas de toucher au
 code.</p>
 {D.tableau(["Id", "Règle", "Dimension", "Criticité", "Colonne", "Pourquoi"], socle, "Les 8 règles socle.", [6, 17, 12, 10, 17, 38], classe="petit")}
@@ -538,7 +536,7 @@ pèse {poids['critique']}, une règle majeure {poids['majeure']}. Avec six règl
 {code("src/qualite/score.py")}, couvert par quatre tests unitaires.</p>
 {D.tableau(["Dimension", "Données reçues", "Après correction"], dims, "Score par dimension de qualité.", [50, 25, 25], gauche=1)}
 {D.section("La décision de passage en phase 1")}
-<p>Les seuils viennent du cours et sont écrits dans {code("config/qualite/score.yaml")}. GO si le score atteint
+<p>Les seuils sont écrits dans {code("config/qualite/score.yaml")}. GO si le score atteint
 {SEUIL:.0f}&nbsp;%, si la complétude des 20 champs clés atteint 98&nbsp;%, s'il n'y a aucun doublon technique et si l'historique de
 fraudes couvre au moins 24 mois. GO sous conditions si le score est entre 95 et {SEUIL:.0f}&nbsp;%, avec un plan de correction daté.
 NO GO en dessous.</p>
@@ -576,49 +574,48 @@ def cadrer(D):
         ["Objectif de la phase 1", "Faire mieux que les règles sur les cartes, avec moins d'alertes"],
         ["Périmètre", "Cartes des particuliers (magasin, retrait, paiement en ligne), hors entreprises"],
         ["Durée", "Pilote de 6 mois, du 01/05/2026 au 31/10/2026, en parallèle des règles"],
-        ["Sponsor, Data Owner", "Directeur des risques ; Directeur de la monétique, aussi propriétaire du modèle (p. 104)"],
+        ["Sponsor, Data Owner", "Directeur des risques ; Directeur de la monétique, aussi propriétaire du modèle"],
         ["Données", "Opérations cartes, référentiel des porteurs, appareils et réseaux, 24 mois de fraudes confirmées"],
         ["KPI de succès", "Part de la fraude bloquée, volume d'alertes, cartes bloquées à tort"],
     ]
     lbc = [
         ["Fraude évitée", "150 M − 250 M × (1 − part bloquée)", mmad(BC["central"]["fraude_evitee_mad"]), mmad(BC["prudent"]["fraude_evitee_mad"]), "30,0&nbsp;M&nbsp;MAD"],
         ["Alertes en moins", f"(250 000 − {n(E['alertes_par_an'])}) × 120 MAD", mmad(BC["central"]["alertes_en_moins_mad"]), mmad(BC["prudent"]["alertes_en_moins_mad"]), "9,0&nbsp;M&nbsp;MAD"],
-        ["Coût du projet", "hypothèse du cours", "−18,0&nbsp;M&nbsp;MAD", "−18,0&nbsp;M&nbsp;MAD", "−18,0&nbsp;M&nbsp;MAD"],
+        ["Coût du projet", "hypothèse de départ", "−18,0&nbsp;M&nbsp;MAD", "−18,0&nbsp;M&nbsp;MAD", "−18,0&nbsp;M&nbsp;MAD"],
         ["<b>Gain net année 1, avant run</b>", "", f"<b>{mmad(BC['central']['gain_net_annee1_avant_run_mad'])}</b>",
          f"<b>{mmad(BC['prudent']['gain_net_annee1_avant_run_mad'])}</b>", "<b>21,0&nbsp;M&nbsp;MAD</b>"],
     ]
     return f"""
 <section>
 {D.chapitre("Cadrer le pilote", "ch_cadrer")}
-<p>Première étape du cycle de vie (p. 105) : le besoin justifie-t-il une IA ? Le livrable attendu est une fiche cas d'usage ;
-le cours y ajoute un business case (p. 30). Les deux sont dans {code("docs/phase1/")}.</p>
+<p>Première étape du cycle de vie : le besoin justifie-t-il une IA ? Le livrable attendu est une fiche cas d'usage,
+accompagnée d'un business case. Les deux sont dans {code("docs/phase1/")}.</p>
 {D.section("La fiche cas d'usage")}
-{D.tableau(["Rubrique (p. 29)", "Contenu"], fiche, "Fiche cas d'usage de la phase 1.", [26, 74])}
+{D.tableau(["Rubrique", "Contenu"], fiche, "Fiche cas d'usage de la phase 1.", [26, 74])}
 {D.section("Le besoin justifie-t-il une IA ?")}
-<p>Le cours dit des règles actuelles qu'elles sont figées et que « les fraudeurs les contournent en quelques semaines »
-(p. 28). Notre historique le montre : d'un trimestre à l'autre, la part de fraude bloquée par les règles varie, mais elle
+<p>Les règles actuelles sont figées, et les fraudeurs les contournent en quelques semaines. Notre historique le montre : d'un trimestre à l'autre, la part de fraude bloquée par les règles varie, mais elle
 recule nettement, {bornes}.</p>
 {D.tableau(["Année", "T1", "T2", "T3", "T4"], trimestres, "Part de la fraude (en montant) bloquée par les règles, par trimestre ; le pilote commence au T2 2026.", [20, 20, 20, 20, 20], gauche=1)}
 <p>Un modèle apporte ce qu'une règle commune ne peut pas faire : comparer chaque opération aux habitudes de sa carte. Et la
-phase 0 a levé le dernier frein cité par le cours, « les fraudes confirmées ne sont pas étiquetées : impossible d'entraîner un
+phase 0 a levé le dernier frein identifié au départ, « les fraudes confirmées ne sont pas étiquetées : impossible d'entraîner un
 modèle ».</p>
 {D.section("Le business case")}
-<p>Gabarit du cours en six points (p. 30). Pour passer du pilote à la banque, je pars du point de départ du cours : 40&nbsp;%
+<p>Gabarit en six points. Pour passer du pilote à la banque, je pars du point de départ : 40&nbsp;%
 bloqués et 150&nbsp;M&nbsp;MAD de pertes, donc 250&nbsp;M&nbsp;MAD de fraude tentée par an. J'y applique la part bloquée mesurée
 (scénario central) ou celle du plus mauvais mois du pilote, {pc(E['part_bloquee_prudente'])} (scénario prudent).</p>
-{D.tableau(["Ligne", "Calcul", "Central", "Prudent", "Exemple du cours"], lbc, "Business case à l'échelle de la banque du cours.", [22, 30, 16, 16, 16], gauche=2)}
-<p>Nos gains dépassent l'exemple du cours. Je retiens le scénario prudent pour le COMEX : les fraudes simulées sont plus
+{D.tableau(["Ligne", "Calcul", "Central", "Prudent", "Exemple de référence"], lbc, "Business case à l'échelle de la banque.", [22, 30, 16, 16, 16], gauche=2)}
+<p>Nos gains dépassent l'exemple de référence. Je retiens le scénario prudent pour le COMEX : les fraudes simulées sont plus
 régulières que les vraies, et un test d'attaque (chapitre {D.ref('ch_valider')}) montre que la détection peut chuter.</p>
 </section>"""
 
 
 def risque(D):
     cl = [
-        ["Pratique interdite (art. 5)", "Non", "p. 106 et 111"],
-        ["Haut risque (annexe III)", "Non : l'annexe III exclut la détection de fraude financière", "p. 111"],
-        ["Transparence (chatbot, contenu généré)", "Non : aucune interaction directe avec le client", "p. 106"],
-        ["Loi 09-08", "Oui : profilage des clients, autorisation CNDP à demander", "p. 30 et 109"],
-        ["Loi 05-20", "Oui : classification des actifs, hébergement au Maroc", "p. 76 et 109"],
+        ["Pratique interdite (art. 5)", "Non"],
+        ["Haut risque (annexe III)", "Non : l'annexe III exclut la détection de fraude financière"],
+        ["Transparence (chatbot, contenu généré)", "Non : aucune interaction directe avec le client"],
+        ["Loi 09-08", "Oui : profilage des clients, autorisation CNDP à demander"],
+        ["Loi 05-20", "Oui : classification des actifs, hébergement au Maroc"],
     ]
     exig = [["Gestion des risques (art. 9)", "analyse d'impact, garde-fous chiffrés"],
             ["Qualité et gouvernance des données (art. 10)", "porte qualité, catalogue OpenMetadata"],
@@ -630,22 +627,22 @@ def risque(D):
     return f"""
 <section>
 {D.chapitre("Évaluer le risque", "ch_risque")}
-<p>Deuxième étape (p. 105) : quel niveau AI Act, quel impact sur les personnes ? « La finalité du système fixe le niveau, pas sa
-technique » (p. 111). L'analyse complète est dans {code("docs/phase1/analyse_impact.md")}.</p>
+<p>Deuxième étape : quel niveau AI Act, quel impact sur les personnes ? « La finalité du système fixe le niveau, pas sa
+technique ». L'analyse complète est dans {code("docs/phase1/analyse_impact.md")}.</p>
 {D.section("Classification du système")}
-{D.tableau(["Question", "Réponse", "Cours"], cl, "Classification du modèle de scoring.", [32, 52, 16])}
+{D.tableau(["Question", "Réponse"], cl, "Classification du modèle de scoring.", [38, 62])}
 <p>Le modèle classe des opérations carte pour détecter la fraude : il est hors haut risque au sens de l'AI Act. La loi 09-08
 s'applique pourtant, parce que c'est un profilage des clients.</p>
 {D.section("Le piège du crédit")}
-<p>Le cours prévient que détection de fraude et scoring de crédit « utilisent souvent les mêmes données et les mêmes
+<p>Détection de fraude et scoring de crédit « utilisent souvent les mêmes données et les mêmes
 algorithmes ». Réutiliser ce score pour accorder un crédit ferait basculer le système en haut risque. J'ai donc posé trois
 verrous : la finalité est écrite dans la vue d'entraînement, toutes les tables du schéma {code("ia")} et le modèle portent le
 tag {code("Usage_IA.FinaliteFraudeUniquement")} dans OpenMetadata, et le rôle {code("equipe_ia")} ne lit que deux vues
 pseudonymisées. La classification Usage_IA porte aussi les tags {code("VariableModele")} (colonne lue par le modèle) et
 {code("AttributEquite")} (colonne réservée à la mesure de l'équité).</p>
 {D.section("Les exigences du haut risque, appliquées quand même")}
-<p>Le cours conseille de « concevoir dès aujourd'hui selon les exigences de l'AI Act » (p. 109). J'ai repris les sept exigences
-du haut risque (p. 107) comme une liste de contrôle volontaire.</p>
+<p>Il est prudent de concevoir dès aujourd'hui selon les exigences de l'AI Act. J'ai repris les sept exigences
+du haut risque comme une liste de contrôle volontaire.</p>
 {D.tableau(["Exigence", "Où elle est traitée"], exig, "Auto-évaluation sur les exigences du haut risque.", [45, 55])}
 </section>"""
 
@@ -668,7 +665,7 @@ def preparer(D):
     return f"""
 <section>
 {D.chapitre("Préparer les données", "ch_preparer")}
-<p>Troisième étape (p. 105) : les données sont-elles légales, représentatives et de qualité ? Le cours rattache cette étape à
+<p>Troisième étape : les données sont-elles légales, représentatives et de qualité ? Cette étape relève de
 la gouvernance des données : « Un modèle n'est jamais plus fiable que les données qui l'ont entraîné. » La fiche des données
 est dans {code("docs/phase1/fiche_donnees.md")}.</p>
 {D.section("L'historique des cartes")}
@@ -722,15 +719,15 @@ def valider(D):
     return f"""
 <section>
 {D.chapitre("Valider le modèle", "ch_valider")}
-<p>Quatrième étape (p. 105) : le modèle est-il fiable et robuste ? Livrables : la fiche modèle et les tests d'attaque
+<p>Quatrième étape : le modèle est-il fiable et robuste ? Livrables : la fiche modèle et les tests d'attaque
 ({code("docs/phase1/fiche_modele.md")}).</p>
 {D.section("Trois candidats et une règle de choix")}
 <p>Trois candidats sont jugés sur la même période de validation : le moteur de règles actuel, une régression logistique et un
-gradient boosting. Pour chaque modèle, le seuil d'alerte minimise le coût total, pertes plus 120&nbsp;MAD par alerte (p. 30),
+gradient boosting. Pour chaque modèle, le seuil d'alerte minimise le coût total, pertes plus 120&nbsp;MAD par alerte,
 sans dépasser un budget de {n(R['budget_alertes_validation'])} alertes, soit la baisse de 16&nbsp;% visée par le tableau de bord
-du cours.</p>
+du COMEX.</p>
 {D.tableau(["Validation (nov. 2025 à avr. 2026)", "Règles", "Logistique", "Boosting"], lv, "Les trois candidats sur la période de validation.", [40, 20, 20, 20], gauche=1)}
-<p>La règle de sobriété (p. 103, « choisir le plus petit modèle suffisant ») est fixée avant le pilote : je garde la régression
+<p>La règle de sobriété (, « choisir le plus petit modèle suffisant ») est fixée avant le pilote : je garde la régression
 logistique si elle passe 50&nbsp;% en validation et que le boosting gagne moins de 3 points. La logistique passe
 ({pc(RC['logistique_validation'])}), mais le boosting gagne {nombre(RC['ecart_points'], 1)} points : il est retenu. Le pilote
 confirme ce choix après coup, la logistique y tombant à {pc(LOG['part_fraude_bloquee_montant'])}. Entraîner les deux modèles prend
@@ -771,10 +768,10 @@ def deployer(D):
           ["Cartes bloquées à tort", "à mesurer", "−20&nbsp;%", moins(f"{nombre(E['variation_cartes_bloquees_a_tort_pct'], 1)}&nbsp;%"), "oui"]]
     pire = max(t["perte_points_montant"] for t in R["robustesse"] if t["test"][:2] in ("T1", "T2"))
     psi = max(x["psi_max"] for x in R["suivi_mensuel"])
-    vals = [("Porte qualité de l'historique d'entraînement (p. 105)", f"≥ {g['porte_qualite_score_min']:.0f}&nbsp;%", pc(PORTE["corrige"]["score_global"], 0)),
-            ("Équité : cartes bloquées à tort d'un groupe, rapporté à la moyenne (p. 103)", f"≤ {nombre(g['equite_ratio_faux_positifs_max'], 1)}", nombre(R["equite_ratio_max"], 2)),
-            ("Robustesse : perte sur les attaques T1 et T2 (p. 103)", f"≤ {g['robustesse_perte_rappel_max_points']} points", f"{nombre(pire, 1)} points"),
-            ("Dérive : PSI le plus élevé d'un mois du pilote (p. 105)", f"&lt; {nombre(g['derive_psi_arret'], 2)}", nombre(psi, 3))]
+    vals = [("Porte qualité de l'historique d'entraînement", f"≥ {g['porte_qualite_score_min']:.0f}&nbsp;%", pc(PORTE["corrige"]["score_global"], 0)),
+            ("Équité : cartes bloquées à tort d'un groupe, rapporté à la moyenne", f"≤ {nombre(g['equite_ratio_faux_positifs_max'], 1)}", nombre(R["equite_ratio_max"], 2)),
+            ("Robustesse : perte sur les attaques T1 et T2", f"≤ {g['robustesse_perte_rappel_max_points']} points", f"{nombre(pire, 1)} points"),
+            ("Dérive : PSI le plus élevé d'un mois du pilote", f"&lt; {nombre(g['derive_psi_arret'], 2)}", nombre(psi, 3))]
     gf = [[a, b, c, "vert" if x["ok"] else "<b>rouge</b>"] for (a, b, c), x in zip(vals, d["garde_fous"])]
     principes = [
         ["1. Contrôle humain", "chaque blocage revu par un analyste, qui peut l'annuler ; les règles restent en place"],
@@ -796,18 +793,18 @@ def deployer(D):
     return f"""
 <section>
 {D.chapitre("Déployer : la décision du comité IA", "ch_deployer")}
-<p>Cinquième étape (p. 105) : qui supervise, l'utilisateur est-il informé ? Le cours confie la décision à un comité IA (p. 104) :
+<p>Cinquième étape : qui supervise, l'utilisateur est-il informé ? La décision revient à un comité IA :
 sponsor au COMEX, responsable IA, propriétaire du modèle, experts associés. Le compte rendu est dans
 {code("docs/phase1/comite_ia.md")}.</p>
 {D.section("Le tableau de bord du COMEX")}
-{D.tableau(["KPI", "Aujourd'hui (cours)", "Cible fin du pilote", "Pilote, à l'échelle de la banque", "Atteint"], tb,
-           "Tableau de bord du cours (p. 31) à la fin du pilote.", [24, 15, 15, 36, 10], gauche=1)}
+{D.tableau(["KPI", "Aujourd'hui", "Cible fin du pilote", "Pilote, à l'échelle de la banque", "Atteint"], tb,
+           "Tableau de bord du COMEX à la fin du pilote.", [24, 15, 15, 36, 10], gauche=1)}
 {D.section("Les garde-fous d'une IA de confiance")}
 {D.tableau(["Garde-fou (choix du projet)", "Seuil", "Mesuré", "État"], gf, "Garde-fous fixés avant le pilote.", [52, 16, 20, 12])}
-{D.tableau(["Principe (p. 103)", "Preuve dans le projet"], principes, "Une preuve pour chacun des sept principes d'une IA de confiance.", [28, 72])}
-{D.tableau(["Fonction du NIST AI RMF (p. 104)", "Où c'est fait"], nist, "Correspondance avec le NIST AI RMF. La norme ISO/IEC 42001 reprend les mêmes briques ; aucune certification n'est visée pour un seul modèle.", [28, 72])}
+{D.tableau(["Principe", "Preuve dans le projet"], principes, "Une preuve pour chacun des sept principes d'une IA de confiance.", [28, 72])}
+{D.tableau(["Fonction du NIST AI RMF", "Où c'est fait"], nist, "Correspondance avec le NIST AI RMF. La norme ISO/IEC 42001 reprend les mêmes briques ; aucune certification n'est visée pour un seul modèle.", [28, 72])}
 {D.section("La décision")}
-<p>Décision : <b>GO sous conditions</b>. Les critères du cours sont atteints avec de la marge. Le modèle n'est pas mis en
+<p>Décision : <b>GO sous conditions</b>. Les critères de passage sont atteints avec de la marge. Le modèle n'est pas mis en
 production sans réserve, parce qu'un fraudeur qui fractionne ses achats le fait passer sous le seuil.</p>
 {D.tableau(["N°", "Condition", "Responsable", "Critère « fait »"], cond, "Conditions à lever avant la production.", [7, 51, 20, 22])}
 {D.section("Supervision et traçabilité")}
@@ -831,7 +828,7 @@ def suivre(D):
     return f"""
 <section>
 {D.chapitre("Suivre et savoir s'arrêter", "ch_suivre")}
-<p>Sixième étape (p. 105) : le modèle dérive-t-il, quand l'arrêter ? Livrables : le tableau de suivi et le journal d'incidents
+<p>Sixième étape : le modèle dérive-t-il, quand l'arrêter ? Livrables : le tableau de suivi et le journal d'incidents
 ({code("docs/phase1/suivi_et_incidents.md")}).</p>
 {D.section("Le tableau de suivi")}
 {D.figure(FIG / "p1_suivi_mensuel.png", "Fraude bloquée et dérive des variables, mois par mois du pilote.", 100)}
@@ -863,38 +860,36 @@ def tracabilite(D):
         ["Fraudes étiquetées sur 24 mois", "Fraudes avérées rapprochées des transactions", f"Chapitre {D.ref('ch_donnees0')}", "Oui : 24 mois"],
     ]
     p1 = [
-        ["p. 29", "Fiche cas d'usage, pilote cartes de 6 mois", f"Chapitre {D.ref('ch_cadrer')}"],
-        ["p. 30", "Business case en six points, 120 MAD par alerte", f"Chapitre {D.ref('ch_cadrer')}"],
-        ["p. 31", "Go si 50 % bloqués et alertes en baisse ; tableau de bord", f"Chapitres {D.ref('ch_valider')} et {D.ref('ch_deployer')}"],
-        ["p. 28", "Règles figées contournées ; fraudes non étiquetées", f"Chapitres {D.ref('ch_cadrer')} et {D.ref('ch_preparer')}"],
-        ["p. 103", "Sept principes d'une IA de confiance", f"Chapitre {D.ref('ch_deployer')}"],
-        ["p. 104", "Comité IA, registre, contrôles, NIST AI RMF, ISO/IEC 42001", f"Chapitre {D.ref('ch_deployer')}"],
-        ["p. 105", "Six étapes, six livrables", f"Chapitres {D.ref('ch_cadrer')} à {D.ref('ch_suivre')}"],
-        ["p. 106 à 111", "AI Act, exigences du haut risque, droit marocain, piège du crédit", f"Chapitre {D.ref('ch_risque')}"],
-        ["p. 66", "Un glossaire unique pour toute l'organisation", f"Chapitre {D.ref('ch_documenter')}"],
+        ["Fiche cas d'usage, pilote cartes de 6 mois", f"Chapitre {D.ref('ch_cadrer')}"],
+        ["Business case en six points, 120 MAD par alerte", f"Chapitre {D.ref('ch_cadrer')}"],
+        ["Go si 50 % bloqués et alertes en baisse ; tableau de bord", f"Chapitres {D.ref('ch_valider')} et {D.ref('ch_deployer')}"],
+        ["Règles figées contournées ; fraudes non étiquetées", f"Chapitres {D.ref('ch_cadrer')} et {D.ref('ch_preparer')}"],
+        ["Sept principes d'une IA de confiance", f"Chapitre {D.ref('ch_deployer')}"],
+        ["Comité IA, registre, contrôles, NIST AI RMF, ISO/IEC 42001", f"Chapitre {D.ref('ch_deployer')}"],
+        ["Six étapes, six livrables", f"Chapitres {D.ref('ch_cadrer')} à {D.ref('ch_suivre')}"],
+        ["AI Act, exigences du haut risque, droit marocain, piège du crédit", f"Chapitre {D.ref('ch_risque')}"],
+        ["Un glossaire unique pour toute l'organisation", f"Chapitre {D.ref('ch_documenter')}"],
     ]
     return f"""
 <section>
 {D.chapitre("Matrice de traçabilité", "ch_trac")}
-{D.section("Phase 0 : des difficultés du cours aux preuves")}
-<p>Chaque difficulté du retour d'expérience (p. 32), ce que le projet a fait pour la lever, où le voir et le résultat obtenu par
-rapport au critère « fait » de la p. 33.</p>
+{D.section("Phase 0 : des difficultés aux preuves")}
+<p>Chaque difficulté du retour d'expérience, ce que le projet a fait pour la lever, où le voir et le résultat obtenu par
+rapport au critère « fait ».</p>
 {D.tableau(["Difficulté", "Ce que fait le projet", "Où", "Critère atteint"], p0, "Phase 0 : traçabilité.", [28, 36, 14, 22], classe="petit")}
-{D.section("Phase 1 : des exigences du cours aux preuves")}
-{D.tableau(["Cours", "Exigence", "Où"], p1, "Phase 1 : traçabilité.", [14, 56, 30])}
-{D.section("Phase 2 : des exigences du cours aux preuves")}
-{D.tableau(["Cours", "Exigence", "Où"], [
-    ["p. 31", "Production du modèle cartes après le pilote", f"Chapitre {D.ref('ch_conditions')}"],
-    ["p. 29 et 31", "Extension aux virements instantanés et à la banque mobile ; go si 60&nbsp;% bloqués", f"Chapitres {D.ref('ch_cadrer2')} et {D.ref('ch_deployer2')}"],
-    ["p. 28", "Détection trop tardive ; données en silos", f"Chapitres {D.ref('ch_cadrer2')}, {D.ref('ch_preparer2')} et {D.ref('ch_valider2')}"],
-    ["p. 29", "Temps réel", f"Chapitre {D.ref('ch_valider2')}"],
-    ["p. 31", "Tableau de bord du mois 18", f"Chapitre {D.ref('ch_deployer2')}"],
-    ["p. 32 et 33", "Prérequis data pour toute nouvelle source", f"Chapitre {D.ref('ch_preparer2')}"],
-    ["p. 103 à 105", "Principes, comité IA, cycle de vie", f"Chapitres {D.ref('ch_cadrer2')} à {D.ref('ch_deployer2')}"],
-    ["p. 109 à 111", "Loi 09-08 (interconnexion, données bancaires), AI Act", f"Chapitre {D.ref('ch_cadrer2')}"]],
-    "Phase 2 : traçabilité.", [14, 56, 30])}
-<p>Les numéros de page du cours sont ceux imprimés sur les diapositives quand ils existent (p. 28 à 33, p. 103 à 111), sinon
-le rang de la diapositive dans le PDF du cours (p. 66, p. 76, p. 77).</p>
+{D.section("Phase 1 : des exigences aux preuves")}
+{D.tableau(["Exigence", "Où"], p1, "Phase 1 : traçabilité.", [70, 30])}
+{D.section("Phase 2 : des exigences aux preuves")}
+{D.tableau(["Exigence", "Où"], [
+    ["Production du modèle cartes après le pilote", f"Chapitre {D.ref('ch_conditions')}"],
+    ["Extension aux virements instantanés et à la banque mobile ; go si 60&nbsp;% bloqués", f"Chapitres {D.ref('ch_cadrer2')} et {D.ref('ch_deployer2')}"],
+    ["Détection trop tardive ; données en silos", f"Chapitres {D.ref('ch_cadrer2')}, {D.ref('ch_preparer2')} et {D.ref('ch_valider2')}"],
+    ["Temps réel", f"Chapitre {D.ref('ch_valider2')}"],
+    ["Tableau de bord du mois 18", f"Chapitre {D.ref('ch_deployer2')}"],
+    ["Prérequis data pour toute nouvelle source", f"Chapitre {D.ref('ch_preparer2')}"],
+    ["Principes, comité IA, cycle de vie", f"Chapitres {D.ref('ch_cadrer2')} à {D.ref('ch_deployer2')}"],
+    ["Loi 09-08 (interconnexion, données bancaires), AI Act", f"Chapitre {D.ref('ch_cadrer2')}"]],
+    "Phase 2 : traçabilité.", [70, 30])}
 </section>"""
 
 
@@ -904,7 +899,7 @@ def conclusion(D):
 {D.chapitre("Limites et perspectives", "ch_fin")}
 {D.section("Ce que le projet montre")}
 <p>Les trois phases forment une seule chaîne. La phase 0 rend les données dignes de confiance et le dit avec un chiffre ; la
-phase 1 s'appuie sur ce socle et ajoute ce que le cours demande pour une IA : un cadrage, une évaluation du risque, une validation
+phase 1 s'appuie sur ce socle et ajoute ce qu'exige une IA : un cadrage, une évaluation du risque, une validation
 honnête, une décision collégiale et un suivi. La phase 2 applique la même méthode à deux nouvelles sources, lève les silos sans
 lever le pseudonyme et montre ce que ce croisement rapporte. Les trois décisions, GO puis deux GO sous conditions, sont calculées
 par script à partir de critères écrits avant les mesures. Quand une règle écrite d'avance s'est révélée insuffisante, comme la
@@ -928,10 +923,10 @@ indépendante serait faite par une autre équipe.</li>
 <li>L'interface d'OpenMetadata affiche « Rédigé par admin » sur certaines descriptions, car elle garde le premier auteur.</li>
 </ul>
 {D.section("Après le mois 18")}
-<p>La feuille de route du cours s'arrête au mois 18. La suite relève de l'exploitation : lever les conditions C5 à C8, réentraîner
+<p>La feuille de route s'arrête au mois 18. La suite relève de l'exploitation : lever les conditions C5 à C8, réentraîner
 les deux modèles à intervalle régulier avec les décisions des analystes, corriger à la source les lignes mises en quarantaine et
 rejouer les contrôles à chaque chargement. Une extension au crédit, qui réutiliserait les mêmes données, ferait basculer le
-système en haut risque au sens de l'AI Act (p. 111) : elle demanderait un nouveau cycle complet, pas une mise à jour.</p>
+système en haut risque au sens de l'AI Act : elle demanderait un nouveau cycle complet, pas une mise à jour.</p>
 </section>"""
 
 
@@ -976,12 +971,12 @@ def corps(D, toc_html=""):
         resume(D), toc_html, introduction(D), demarche(D),
         D.partie("I", "Phase 0 : les prérequis data",
                  "<p>Les cinq étapes de l'énoncé du mini-projet : installer, documenter, classer, contrôler, restituer. "
-                 "Elles lèvent les six difficultés du retour d'expérience du cours et se terminent sur la décision de passer, ou non, "
+                 "Elles lèvent les six difficultés du retour d'expérience et se terminent sur la décision de passer, ou non, "
                  "à la phase 1.</p>"),
         donnees0(D), installer(D), documenter(D), classer(D), controler(D), restituer(D),
         D.partie("II", "Phase 1 : le pilote de scoring des cartes",
                  "<p>Un modèle de scoring en parallèle du moteur de règles pendant 6 mois, conduit selon le cycle de vie d'un système "
-                 "d'IA du cours : cadrer, évaluer le risque, préparer les données, valider, déployer, suivre.</p>"),
+                 "d'IA : cadrer, évaluer le risque, préparer les données, valider, déployer, suivre.</p>"),
         cadrer(D), risque(D), preparer(D), valider(D), deployer(D), suivre(D),
         D.partie("III", "Phase 2 : le déploiement aux virements instantanés et à la banque mobile",
                  "<p>Le modèle cartes passe en production, puis le scoring s'étend aux virements instantanés et aux paiements "

@@ -7,16 +7,16 @@
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-1F4E5F)
 ![Docker](https://img.shields.io/badge/Docker-Compose-1F4E5F)
 
-Mini-projet du cours « Stratégie et gouvernance de la data et de l'IA », École Centrale Casablanca, option S2D (sciences des données). Auteur : **Ilyas Ben Alla**.
+Mini-projet « Stratégie et gouvernance de la data et de l'IA », École Centrale Casablanca, option S2D (sciences des données). Auteur : **Ilyas Ben Alla**.
 
-Une banque de détail marocaine veut remplacer son moteur de règles antifraude par un modèle d'apprentissage. Le cours chiffre l'enjeu à 150 M MAD de pertes par an, avec un moteur qui ne bloque que 40 % de la fraude (hypothèses illustratives), et découpe le projet en trois phases fermées chacune par un go/no go mesuré : les prérequis data (phase 0), un pilote sur les cartes (phase 1), puis le déploiement (phase 2).
+Une banque de détail marocaine veut remplacer son moteur de règles antifraude par un modèle d'apprentissage. L'enjeu est chiffré à 150 M MAD de pertes par an, avec un moteur qui ne bloque que 40 % de la fraude (hypothèses illustratives), et découpe le projet en trois phases fermées chacune par un go/no go mesuré : les prérequis data (phase 0), un pilote sur les cartes (phase 1), puis le déploiement (phase 2).
 
 Ce dépôt réalise les trois phases comme une seule chaîne, sur des données fictives :
 
 - **un catalogue OpenMetadata** où chaque table, chaque colonne et le modèle lui-même sont décrits, ont un responsable et un terme de glossaire ;
 - **une classification des données personnelles** fondée sur les lois marocaines 09-08 et 05-20, et une **pseudonymisation** appliquée en SQL et testée, utilisée par le prestataire comme par le modèle ;
 - **des contrôles qualité Great Expectations** avec correction, quarantaine motivée et score traduit en dirhams et en décision : c'est la phase 0, l'énoncé du mini-projet ;
-- **un pilote de scoring des cartes** de 6 mois en parallèle des règles, conduit selon le cycle de vie d'un système d'IA du cours : porte qualité, données pseudonymisées, équité, robustesse, registre du modèle et décision du comité IA. C'est la phase 1 ;
+- **un pilote de scoring des cartes** de 6 mois en parallèle des règles, conduit selon le cycle de vie d'un système d'IA : porte qualité, données pseudonymisées, équité, robustesse, registre du modèle et décision du comité IA. C'est la phase 1 ;
 - **un déploiement aux virements instantanés et à la banque mobile**, avec un score calculé avant l'exécution et des variables qui croisent les silos (journal de la banque mobile, carte du même client, comptes mules), sans lever le pseudonyme. C'est la phase 2.
 
 > **Le rapport complet est [`livrables/rapport_projet.pdf`](livrables/rapport_projet.pdf)** (79 pages mis en page avec LaTeX, phases 0, 1 et 2, captures comprises). La note au COMEX est [`livrables/rapport_qualite_comex.html`](livrables/rapport_qualite_comex.html). Ce README résume les résultats et sert de plan du dépôt.
@@ -25,7 +25,7 @@ Ce dépôt réalise les trois phases comme une seule chaîne, sur des données f
 
 ### Phase 0 : les prérequis data
 
-| Critère de passage en phase 1 (cours p. 31 et 33) | Données reçues | Après correction |
+| Critère de passage en phase 1 | Données reçues | Après correction |
 |---|---|---|
 | Score qualité pondéré des 8 règles (seuil 98 %) | 97,83 % | 100 % |
 | Complétude des 20 champs clés (seuil 98 %) | 99,80 % | 100 % |
@@ -41,14 +41,14 @@ Les 200 lignes en doublon et les 180 doublons supprimés ne se contredisent pas 
 
 | Pilote, 6 mois jamais vus à l'entraînement | Règles actuelles | Modèle retenu (gradient boosting) |
 |---|---|---|
-| Fraude bloquée, en montant (critère du cours : 50 %) | 28,9 % | **69,8 %** |
+| Fraude bloquée, en montant (critère de passage : 50 %) | 28,9 % | **69,8 %** |
 | Fraude bloquée, en nombre | 12,0 % | 55,1 % |
-| Alertes (critère du cours : en baisse) | 1 528 | **360** |
+| Alertes (critère de passage : en baisse) | 1 528 | **360** |
 | Précision des alertes | 2,2 % | 43,3 % |
 | Cartes bloquées à tort | 970 | 186 |
 | **Décision du comité IA** | | **GO sous conditions** |
 
-Le modèle est choisi sur la période de validation, jamais sur le pilote : la règle de sobriété garde la régression logistique si elle passe 50 % et si le gradient boosting gagne moins de 3 points. En validation, la logistique atteint 57,6 % et le boosting 74,3 % : le boosting est retenu, et le pilote le confirme (la logistique y tombe à 49,5 %). Les critères du cours sont atteints, tout comme les garde-fous d'équité (aucun groupe d'âge ou de région bloqué à tort plus de 1,22 fois la moyenne), de dérive et de qualité. Un fraudeur qui découpe ses achats sous 1 000 MAD fait pourtant retomber la détection à 43,9 % : un réentraînement est exigé avant la production. Ramené à la banque du cours, le modèle ferait passer les pertes de 150 à 75,5 M MAD par an (105,5 M MAD dans un scénario prudent).
+Le modèle est choisi sur la période de validation, jamais sur le pilote : la règle de sobriété garde la régression logistique si elle passe 50 % et si le gradient boosting gagne moins de 3 points. En validation, la logistique atteint 57,6 % et le boosting 74,3 % : le boosting est retenu, et le pilote le confirme (la logistique y tombe à 49,5 %). Les critères de passage sont atteints, tout comme les garde-fous d'équité (aucun groupe d'âge ou de région bloqué à tort plus de 1,22 fois la moyenne), de dérive et de qualité. Un fraudeur qui découpe ses achats sous 1 000 MAD fait pourtant retomber la détection à 43,9 % : un réentraînement est exigé avant la production. Ramené à la banque, le modèle ferait passer les pertes de 150 à 75,5 M MAD par an (105,5 M MAD dans un scénario prudent).
 
 ### Phase 2 : le déploiement aux virements instantanés et à la banque mobile
 
@@ -56,14 +56,14 @@ Le modèle cartes passe d'abord en production en version 1.1 : un cumul sur 7 jo
 
 | Six derniers mois rejoués, tous canaux | Règles actuelles | Déploiement (cartes v1.1 + nouveaux canaux) |
 |---|---|---|
-| Fraude bloquée, en montant (critère du cours : 60 %) | 5,1 % | **89,9 %** |
+| Fraude bloquée, en montant (critère de passage : 60 %) | 5,1 % | **89,9 %** |
 | Virements instantanés | 0 % (alertes toutes après l'exécution) | 95,6 % |
 | Paiements mobiles | 0 % | 73,8 % |
 | Pertes sur 6 mois | 1 687 646 MAD | 178 763 MAD |
 | Alertes | 2 051 | 631 |
 | **Décision du comité IA** | | **GO sous conditions** |
 
-Sur les virements, le moteur de règles lève ses alertes après le départ des fonds : il repère une partie de la fraude mais n'en bloque aucune. C'est la « détection trop tardive » du cours, mesurée. Les huit variables qui croisent les silos font la différence : sans elles, le modèle des nouveaux canaux retient 84,2 % de la fraude au lieu de 94,8 %, et ses pertes triplent. La règle de sobriété de la phase 1 aurait retenu la régression logistique (2,5 points d'écart) alors qu'elle triple les alertes ; elle a été complétée par une condition sur le volume d'alertes avant le rejeu. Réserve du comité : les clients de l'Oriental sont retenus à tort 1,85 fois plus que la moyenne, sur 11 clients. Ramené à la banque du cours, le déploiement ferait passer les pertes de 150 à 25,3 M MAD par an (70,3 M MAD dans un scénario prudent), sous la cible de 120 M MAD du mois 18.
+Sur les virements, le moteur de règles lève ses alertes après le départ des fonds : il repère une partie de la fraude mais n'en bloque aucune. La détection arrive trop tard, et on peut le mesurer. Les huit variables qui croisent les silos font la différence : sans elles, le modèle des nouveaux canaux retient 84,2 % de la fraude au lieu de 94,8 %, et ses pertes triplent. La règle de sobriété de la phase 1 aurait retenu la régression logistique (2,5 points d'écart) alors qu'elle triple les alertes ; elle a été complétée par une condition sur le volume d'alertes avant le rejeu. Réserve du comité : les clients de l'Oriental sont retenus à tort 1,85 fois plus que la moyenne, sur 11 clients. Ramené à la banque, le déploiement ferait passer les pertes de 150 à 25,3 M MAD par an (70,3 M MAD dans un scénario prudent), sous la cible de 120 M MAD du mois 18.
 
 Les chiffres viennent de [`livrables/score_qualite.json`](livrables/score_qualite.json) (phase 0), [`livrables/phase1/resultats_pilote.json`](livrables/phase1/resultats_pilote.json) (phase 1) et [`livrables/phase2/resultats_deploiement.json`](livrables/phase2/resultats_deploiement.json) (phase 2). Les rapports sont produits à partir de ces fichiers.
 
@@ -79,7 +79,7 @@ Les chiffres viennent de [`livrables/score_qualite.json`](livrables/score_qualit
 | **4. Contrôler** | 8 expectations socle (complétude, format, doublons, montants positifs) et 9 complémentaires, remédiation et quarantaine | [`notebooks/controle_qualite_gx.ipynb`](notebooks/controle_qualite_gx.ipynb) (exécuté), [`config/qualite/regles.yaml`](config/qualite/regles.yaml), [`sql/03_remediation.sql`](sql/03_remediation.sql) |
 | **5. Restituer** | Résultats publiés dans OpenMetadata, score pondéré, note HTML au COMEX, rapport PDF | [`livrables/`](livrables/), captures [11](livrables/captures/11_data_quality_resultats_gx.png) et [12](livrables/captures/12_data_quality_apres_correction.png) |
 
-**Phase 1, les six étapes du cycle de vie d'un système d'IA** (cours p. 105, partie II du rapport) :
+**Phase 1, les six étapes du cycle de vie d'un système d'IA** (, partie II du rapport) :
 
 | Étape | Livrable | Code et preuves |
 |---|---|---|
@@ -138,7 +138,7 @@ Trois choix structurent le projet.
 
 **Installer.** OpenMetadata tourne avec le Docker Compose officiel de la version 2.1.2, la base des transactions dans un conteneur PostgreSQL 16 séparé (`fraude-db`) sur le même réseau Docker. Les CSV sont chargés tels quels dans le schéma `depot`, toutes les colonnes en texte : un montant « 1 250,50 » doit arriver en base pour être mesuré, pas faire échouer le chargement. Le service est ingéré par trois workflows (métadonnées, lineage, profilage) ; les traitements qui ne sont pas des vues sont déclarés dans [`config/catalogue/lineage.yaml`](config/catalogue/lineage.yaml).
 
-**Documenter.** À la fin de la phase 0, les 13 tables et vues et leurs 168 colonnes étaient décrites, avec un propriétaire, cinq équipes issues de l'organisation du cours et un glossaire de 18 termes, dont les trois que le cours demande de valider (fraude avérée, alerte, faux positif). La phase 1 a ajouté 14 tables et vues, 2 équipes et 8 termes au même catalogue, la phase 2 encore 17 tables et vues et 7 termes : le dictionnaire de données, exporté du catalogue lui-même, compte aujourd'hui 44 tables et 462 colonnes, toutes rattachées à un terme.
+**Documenter.** À la fin de la phase 0, les 13 tables et vues et leurs 168 colonnes étaient décrites, avec un propriétaire, cinq équipes issues d'une organisation classique de la gouvernance et un glossaire de 18 termes, dont les trois à valider en priorité (fraude avérée, alerte, faux positif). La phase 1 a ajouté 14 tables et vues, 2 équipes et 8 termes au même catalogue, la phase 2 encore 17 tables et vues et 7 termes : le dictionnaire de données, exporté du catalogue lui-même, compte aujourd'hui 44 tables et 462 colonnes, toutes rattachées à un terme.
 
 **Classer et protéger.** Deux classifications s'ajoutent à celle d'OpenMetadata : `Loi_09_08` (donnée personnelle, CIN soumis à autorisation de la CNDP, donnée bancaire) et `Confidentialite` (quatre niveaux internes, en application de la loi 05-20). La détection automatique d'OpenMetadata, testée à part, ne trouve que 4 colonnes personnelles sur 10 et ne reconnaît ni le CIN ni l'IBAN ([comparaison](docs/comparaison_classification.md)). La [règle de pseudonymisation](docs/regle_pseudonymisation.md) supprime les noms, le téléphone et l'e-mail, remplace le CIN et les identifiants par des pseudonymes HMAC-SHA256 à clé secrète, généralise la date de naissance et tronque l'adresse IP.
 
@@ -157,15 +157,15 @@ Trois choix structurent le projet.
 
 Le script [`sql/03_remediation.sql`](sql/03_remediation.sql) normalise les formats, reprend le CIN et l'IBAN de chaque client dans un référentiel, supprime les doublons et met en quarantaine ce qui ne peut pas être corrigé sans revenir à la source : 9 640 lignes propres, 360 en quarantaine, 180 copies supprimées.
 
-**Restituer.** Le score global est la moyenne des 8 règles socle pondérée par leur criticité (critique 3, majeure 2), avec les seuils du cours écrits dans [`config/qualite/score.yaml`](config/qualite/score.yaml). Les cas de test publiés dans OpenMetadata portent le nom de leur règle.
+**Restituer.** Le score global est la moyenne des 8 règles socle pondérée par leur criticité (critique 3, majeure 2), avec les seuils écrits dans [`config/qualite/score.yaml`](config/qualite/score.yaml). Les cas de test publiés dans OpenMetadata portent le nom de leur règle.
 
 ### Phase 1 : le pilote de scoring des cartes
 
-**Cadrer et évaluer le risque.** La fiche cas d'usage et le business case reprennent les gabarits du cours (p. 29 et 30). Le modèle est hors haut risque au sens de l'AI Act, puisque la détection de fraude est exclue de l'annexe III, mais la loi 09-08 s'applique au profilage. Pour éviter qu'il serve un jour au crédit, ce qui le ferait passer en haut risque, sa finalité est écrite dans la vue d'entraînement et taguée dans le catalogue.
+**Cadrer et évaluer le risque.** La fiche cas d'usage et le business case suivent un gabarit classique. Le modèle est hors haut risque au sens de l'AI Act, puisque la détection de fraude est exclue de l'annexe III, mais la loi 09-08 s'applique au profilage. Pour éviter qu'il serve un jour au crédit, ce qui le ferait passer en haut risque, sa finalité est écrite dans la vue d'entraînement et taguée dans le catalogue.
 
 **Préparer les données.** Un second générateur produit l'historique de 3 000 cartes : 6 mois de chauffe, 24 mois étiquetés et 6 mois de pilote. Chaque client a ses habitudes, et les fraudeurs s'adaptent aux règles figées. Avant tout entraînement, une porte qualité Great Expectations rejoue la méthode de la phase 0 (100 % après correction). Le modèle ne lit qu'une vue pseudonymisée avec la clé de la phase 0 ; 21 variables sont calculées avec le seul passé de chaque carte.
 
-**Valider et déployer.** Trois candidats (règles, régression logistique, gradient boosting) sont comparés sur un découpage dans le temps, avec un seuil qui minimise les pertes plus 120 MAD par alerte. Le modèle est ensuite mis à l'épreuve : équité par âge et région, quatre tests d'attaque, raisons de chaque alerte pour l'analyste. Il est inscrit au registre des systèmes d'IA d'OpenMetadata, avec ses variables reliées aux colonnes sources. Le comité IA décide à partir du tableau de bord du cours et de garde-fous fixés avant le pilote.
+**Valider et déployer.** Trois candidats (règles, régression logistique, gradient boosting) sont comparés sur un découpage dans le temps, avec un seuil qui minimise les pertes plus 120 MAD par alerte. Le modèle est ensuite mis à l'épreuve : équité par âge et région, quatre tests d'attaque, raisons de chaque alerte pour l'analyste. Il est inscrit au registre des systèmes d'IA d'OpenMetadata, avec ses variables reliées aux colonnes sources. Le comité IA décide à partir du tableau de bord du COMEX et de garde-fous fixés avant le pilote.
 
 **Suivre.** La performance et la dérive des variables (PSI) sont suivies mois par mois, avec des seuils d'analyse et d'arrêt, un journal d'incidents et une règle de retrait.
 

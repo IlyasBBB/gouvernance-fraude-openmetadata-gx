@@ -226,7 +226,7 @@ svg .fl {{ stroke: #555; stroke-width: 1; }}
 
 def html_complet(corps, titre, titre_court, auteur):
     import re
-    corps = re.sub(r"\b(p\.|art\.) (\d)", r"\1&nbsp;\2", corps)   # « p. 66 » jamais coupé en fin de ligne
+    corps = re.sub(r"\b(p\.|art\.) (\d)", r"\1&nbsp;\2", corps)   # « » jamais coupé en fin de ligne
     return (f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="author" content="{auteur}">'
             f"<title>{escape(titre)}</title><style>{styles(titre_court)}</style>"
             f'<script src="{PAGED.as_uri()}"></script></head><body>{corps}</body></html>')

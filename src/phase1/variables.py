@@ -2,7 +2,7 @@
 
 Règle de construction : chaque variable n'utilise que le passé de la carte au moment de l'opération
 (ce que le système monétique connaît en temps réel). Aucune variable d'identité : ni nom, ni CIN, ni âge,
-ni ville de résidence (cours p. 103, principe « vie privée et données » : minimiser et pseudonymiser).
+ni ville de résidence (, principe « vie privée et données » : minimiser et pseudonymiser).
 Le catalogue des variables, avec leur justification, est dans config/phase1/variables.yaml.
 """
 import numpy as np

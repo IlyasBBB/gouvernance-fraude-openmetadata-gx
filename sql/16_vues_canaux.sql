@@ -1,4 +1,4 @@
--- Phase 2 : vues pseudonymisées des nouveaux canaux et pont entre les silos (cours p. 28 : « cartes, virements et
+-- Phase 2 : vues pseudonymisées des nouveaux canaux et pont entre les silos ( : « cartes, virements et
 -- banque mobile ne sont pas croisés pour un même client »). Même clé HMAC que la phase 0 (securite.pseudo).
 -- Finalité unique : détection de la fraude. Aucune donnée d'identité.
 

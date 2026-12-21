@@ -1,8 +1,8 @@
 """Phase 1 : génère l'historique des opérations cartes des particuliers (banque fictive).
 
-Périmètre fixé par la fiche cas d'usage du cours (p. 29) : cartes des particuliers, hors entreprises.
-Période : 24 mois d'historique étiqueté (critère de sortie de la phase 0, p. 31 et 33)
-suivis des 6 mois du pilote (p. 31 : « modèle de scoring en parallèle des règles »).
+Périmètre fixé par la fiche cas d'usage : cartes des particuliers, hors entreprises.
+Période : 24 mois d'historique étiqueté (critère de sortie de la phase 0)
+suivis des 6 mois du pilote (: « modèle de scoring en parallèle des règles »).
 
 Sorties dans data/raw/phase1/ :
 - clients_cartes.csv : référentiel des porteurs de carte (données personnelles)
@@ -13,7 +13,7 @@ Sorties dans data/raw/phase1/ :
 Ce qui rend le jeu crédible (et pas trivial) :
 - chaque client a ses habitudes (montant, heures, commerces, appareil, voyages) ;
 - une partie des opérations légitimes ressemble à de la fraude (voyage, gros achat, nouveau téléphone, travail de nuit) ;
-- les fraudeurs s'adaptent aux règles figées (cours p. 28 : « les fraudeurs les contournent en quelques
+- les fraudeurs s'adaptent aux règles figées ( : « les fraudeurs les contournent en quelques
   semaines ») : moins d'étranger et de nuit, montants juste sous le seuil, fractionnement en petits achats.
 
 Toutes les données sont fictives. La graine est fixe : deux exécutions donnent les mêmes fichiers.
@@ -34,7 +34,7 @@ DATE_CHARGEMENT = "2026-12-20"
 OPERATIONS_PAR_MOIS = 2.5          # moyenne par client, très variable d'un client à l'autre
 NB_EPISODES_FRAUDE = 450           # une carte compromise = un épisode de 1 à 6 opérations
 SEUIL_ALERTE = 70                  # moteur de règles actuel (inchangé depuis la phase 0)
-TAUX_FRAUDE_NON_DECLAREE = 0.08    # petites fraudes que le client ne remarque pas (cours p. 28 : fraudes non étiquetées)
+TAUX_FRAUDE_NON_DECLAREE = 0.08    # petites fraudes que le client ne remarque pas ( : fraudes non étiquetées)
 
 RACINE = Path(__file__).resolve().parents[2]
 SORTIE = RACINE / "data" / "raw" / "phase1"
@@ -318,7 +318,7 @@ def episode_fraude(rng, cl, commercants, ts0):
     return ops
 
 
-# ---------- moteur de règles actuel (règles figées, cours p. 28) ----------
+# ---------- moteur de règles actuel (règles figées) ----------
 
 def moteur_regles(op, appareils_connus):
     regles = []
@@ -426,7 +426,7 @@ def generer():
             "id_appareil": op["id_appareil"], "adresse_ip": op["adresse_ip"],
             "score_moteur_regles": str(score), "regle_principale": regle if alerte else "",
             "alerte_generee": "O" if alerte else "N",
-            # alerte = opération refusée en temps réel (blocage préventif avant débit, cours p. 32)
+            # alerte = opération refusée en temps réel (blocage préventif avant débit)
             "statut_operation": "REFUSEE" if alerte else rng.choices(["ACCEPTEE", "ANNULEE"], [98, 2])[0],
             "date_chargement": DATE_CHARGEMENT,
         })

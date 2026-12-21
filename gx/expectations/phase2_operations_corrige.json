@@ -29,7 +29,7 @@
       "type": "expect_column_values_to_not_be_null"
     },
     {
-      "description": "V3 : Sans client, l'op\u00e9ration ne peut pas \u00eatre crois\u00e9e avec ses cartes et sa banque mobile (les silos du cours, p. 28).",
+      "description": "V3 : Sans client, l'op\u00e9ration ne peut pas \u00eatre crois\u00e9e avec ses cartes et sa banque mobile (les silos entre canaux).",
       "id": "70e07ced-0620-40a2-9bf5-304562aef388",
       "kwargs": {
         "column": "id_client"

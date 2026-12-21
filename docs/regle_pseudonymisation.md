@@ -1,10 +1,10 @@
 # Règle de pseudonymisation des transactions envoyées au prestataire
 
-Version 1.0 du 20/12/2026. Rédaction : Ilyas Ben Alla (Data Steward fraude). Validation attendue : DPO et RSSI, comme le prévoit le plan des prérequis du cours (p. 33).
+Version 1.0 du 20/12/2026. Rédaction : Ilyas Ben Alla (Data Steward fraude). Validation attendue : DPO et RSSI, comme le prévoit le plan des prérequis data.
 
 ## Pourquoi cette règle
 
-La banque veut confier à un prestataire externe la construction d'un modèle de détection de fraude. Le fichier de transactions contient le nom, le prénom, le CIN, la date de naissance, le téléphone, l'e-mail, l'IBAN et l'adresse IP de chaque client. Lors du projet décrit dans le cours, les équipes se reposaient sans cesse la même question : qu'a-t-on le droit d'envoyer, et sous quelle forme ? Ce document y répond colonne par colonne, une fois pour toutes.
+La banque veut confier à un prestataire externe la construction d'un modèle de détection de fraude. Le fichier de transactions contient le nom, le prénom, le CIN, la date de naissance, le téléphone, l'e-mail, l'IBAN et l'adresse IP de chaque client. Dans les projets de ce type, les équipes se reposaient sans cesse la même question : qu'a-t-on le droit d'envoyer, et sous quelle forme ? Ce document y répond colonne par colonne, une fois pour toutes.
 
 La règle est appliquée dans la base par la vue `prestataire.v_transactions_pseudonymisees`. Le prestataire n'a accès qu'à cette vue, jamais aux tables `depot` ni `operations`.
 
@@ -12,14 +12,14 @@ La règle est appliquée dans la base par la vue `prestataire.v_transactions_pse
 
 - Loi 09-08, article 4 : un traitement de données personnelles suppose le consentement de la personne ou une base légale. Le contrat bancaire couvre la lutte contre la fraude, pas la remise des données en clair à un tiers.
 - Loi 09-08, article 12, alinéa e : tout traitement qui comporte le numéro de la carte d'identité nationale demande une autorisation préalable de la CNDP. Ne pas transmettre le CIN en clair réduit le périmètre de la demande.
-- Transfert à un prestataire (cours p. 83) : la simple consultation des données par un prestataire situé à l'étranger est un transfert. Si le prestataire est hors du Maroc, une autorisation de transfert s'ajoute.
+- Transfert à un prestataire : la simple consultation des données par un prestataire situé à l'étranger est un transfert. Si le prestataire est hors du Maroc, une autorisation de transfert s'ajoute.
 - Loi 05-20, article 11 : les données sensibles d'une entité d'importance vitale (le secteur financier en fait partie) restent hébergées sur le territoire national. La vue est donc servie depuis la base de la banque ; le prestataire s'y connecte, il ne reçoit pas de copie.
 
 Une donnée pseudonymisée reste une donnée personnelle au sens de la loi 09-08, car la banque garde la clé qui permet de revenir à la personne. La pseudonymisation diminue le risque en cas de fuite chez le prestataire. Elle ne dispense pas de déclarer le traitement à la CNDP.
 
 ## Règle colonne par colonne
 
-Les méthodes reprennent celles présentées dans le cours (p. 77).
+Les méthodes sont des techniques classiques de pseudonymisation.
 
 | Colonne source | Méthode | Colonne dans la vue | Exemple avant | Exemple après | Raison |
 |---|---|---|---|---|---|

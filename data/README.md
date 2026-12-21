@@ -23,7 +23,7 @@ Produit par [`src/phase1/generer_cartes.py`](../src/phase1/generer_cartes.py), g
 | [`raw/phase1/fraudes_cartes.csv`](raw/phase1/fraudes_cartes.csv) | 1 208 | Fraudes confirmées : type, date de confirmation, montant perdu, qui l'a détectée |
 | [`raw/phase1/manifeste_defauts_phase1.csv`](raw/phase1/manifeste_defauts_phase1.csv) | 3 848 | Défauts injectés P01 à P08 (doublons, MCC ou horodatage absents, formats, clé de Luhn fausse, étiquettes incohérentes) |
 
-Les fraudeurs simulés s'adaptent aux règles figées (cours p. 28) : avec le temps, ils passent moins par l'étranger et la nuit, restent sous les seuils de montant, fractionnent leurs achats et espacent leurs opérations. Environ 8 % des fraudes ne sont jamais déclarées et restent comptées comme légitimes.
+Les fraudeurs simulés s'adaptent aux règles figées : avec le temps, ils passent moins par l'étranger et la nuit, restent sous les seuils de montant, fractionnent leurs achats et espacent leurs opérations. Environ 8 % des fraudes ne sont jamais déclarées et restent comptées comme légitimes.
 
 ## Phase 2 : virements instantanés et banque mobile
 

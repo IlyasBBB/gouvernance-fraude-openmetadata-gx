@@ -1,7 +1,7 @@
--- Phase 1 : vue d'entraînement du modèle de scoring, pseudonymisée (cours p. 103, principe « vie privée » :
+-- Phase 1 : vue d'entraînement du modèle de scoring, pseudonymisée (, principe « vie privée » :
 -- minimiser et pseudonymiser). Réutilise la fonction securite.pseudo de sql/04_prestataire.sql.
 -- Finalité unique : détection de la fraude carte. Toute autre réutilisation (crédit, marketing) est interdite
--- (cours p. 111 : mêmes données que le scoring de crédit, autre finalité).
+-- ( : mêmes données que le scoring de crédit, autre finalité).
 
 CREATE SCHEMA IF NOT EXISTS ia;
 
@@ -29,7 +29,7 @@ SELECT
 FROM operations.operations_cartes o
 LEFT JOIN fraude.fraudes_cartes f USING (id_operation);
 
--- Attributs servant UNIQUEMENT à mesurer l'équité (cours p. 103, principe 5). Jamais lus par le modèle.
+-- Attributs servant UNIQUEMENT à mesurer l'équité (, principe 5). Jamais lus par le modèle.
 DROP VIEW IF EXISTS ia.v_groupes_equite CASCADE;
 CREATE VIEW ia.v_groupes_equite AS
 SELECT
@@ -43,7 +43,7 @@ SELECT
   p.region
 FROM referentiel.porteurs_cartes p;
 
--- Scores du modèle et décisions (alimenté par src/phase1/pilote.py) : journal exigé par le cours (p. 104, « toujours »)
+-- Scores du modèle et décisions (alimenté par src/phase1/pilote.py) : journal exigé (« toujours »)
 CREATE TABLE IF NOT EXISTS ia.scores_pilote (
   id_operation TEXT PRIMARY KEY,
   version_modele TEXT,

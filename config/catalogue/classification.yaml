@@ -1,4 +1,4 @@
-# Classification des données (cours p. 75, 81 et 82).
+# Classification des données.
 # PII est la classification fournie par OpenMetadata. Loi_09_08 et Confidentialite sont des classifications internes :
 # les quatre niveaux de confidentialité sont une proposition de la banque, pas les intitulés officiels de la DGSSI.
 
@@ -21,10 +21,10 @@ classifications:
   Qualite:
     description: Marqueurs de gouvernance de la qualité.
     tags:
-      ChampCritique: L'un des 20 champs clés dont la complétude doit atteindre 98 % (cours p. 33).
+      ChampCritique: L'un des 20 champs clés dont la complétude doit atteindre 98 %.
   Usage_IA:
     description: >
-      Phase 1. Ce qu'un système d'IA a le droit de faire d'une donnée (cours p. 103 à 111). La finalité fixe le
+      Phase 1. Ce qu'un système d'IA a le droit de faire d'une donnée. La finalité fixe le
       niveau de risque : la détection de fraude est hors haut risque, le scoring de crédit est à haut risque.
     tags:
       VariableModele: Colonne lue par un modèle de scoring (cartes en phase 1, virements et mobile en phase 2), directement ou pour calculer une variable.

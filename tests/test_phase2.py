@@ -94,7 +94,7 @@ def test_decision_coherente():
     r = json.load(open(RACINE / "livrables" / "phase2" / "resultats_deploiement.json", encoding="utf-8"))
     t = r["tous_canaux"]
     assert abs(t["part_bloquee_deploiement"] - round(100 * (1 - t["pertes_deploiement_mad"] / t["fraude_mad"]), 1)) <= 0.1
-    criteres, gardes = r["decision"]["criteres_cours"], r["decision"]["garde_fous"]
+    criteres, gardes = r["decision"]["criteres_passage"], r["decision"]["garde_fous"]
     attendu = "NO GO" if not all(c["ok"] for c in criteres) else ("GO" if all(c["ok"] for c in gardes) else "GO SOUS CONDITIONS")
     assert r["decision"]["decision"] == attendu
     assert r["latence"]["p99_ms"] <= 100

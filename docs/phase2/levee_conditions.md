@@ -1,6 +1,6 @@
 # Levée des conditions de la phase 1 et mise en production du scoring des cartes
 
-Compte rendu du comité IA du 21/12/2026. Le cours prévoit pour la phase 1 un « modèle de scoring en parallèle des règles, **puis en production** » (p. 31). Le comité de fin de pilote avait rendu un GO sous conditions ([../phase1/comite_ia.md](../phase1/comite_ia.md)). Ce document vérifie chaque condition avant la mise en production, qui ouvre la phase 2. Les chiffres viennent de `livrables/phase2/conditions_phase1.json`, produit par `python src/phase2/conditions_phase1.py`.
+Compte rendu du comité IA du 21/12/2026. La phase 1 prévoit un modèle de scoring en parallèle des règles, **puis en production**. Le comité de fin de pilote avait rendu un GO sous conditions ([../phase1/comite_ia.md](../phase1/comite_ia.md)). Ce document vérifie chaque condition avant la mise en production, qui ouvre la phase 2. Les chiffres viennent de `livrables/phase2/conditions_phase1.json`, produit par `python src/phase2/conditions_phase1.py`.
 
 ## C1. Réentraîner contre le fractionnement
 

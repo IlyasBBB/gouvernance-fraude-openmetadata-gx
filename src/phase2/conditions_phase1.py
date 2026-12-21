@@ -1,6 +1,6 @@
 """Phase 2, étape 0 : lever la condition C1 du comité IA de la phase 1 avant toute mise en production.
 
-Cours p. 31 : phase 1 = « modèle de scoring en parallèle des règles, puis en production ». Le comité IA de la
+Phase 1 = « modèle de scoring en parallèle des règles, puis en production ». Le comité IA de la
 phase 1 a rendu un GO sous conditions (docs/phase1/comite_ia.md). Condition C1 : « réentraîner le modèle avec des
 exemples de fraude fractionnée et ajouter une variable de cumul sur 7 jours ; critère fait : test T1, perte ≤ 15 points ».
 
@@ -49,7 +49,7 @@ def fractionner(fraudes):
 
 def main():
     crit = config("criteres_go.yaml")
-    cout = crit["hypotheses_cours"]["cout_traitement_alerte_mad"]
+    cout = crit["hypotheses_depart"]["cout_traitement_alerte_mad"]
     v10 = json.load(open(RACINE / "livrables" / "phase1" / "resultats_pilote.json", encoding="utf-8"))
     df = variables.calculer(variables.charger())
     p, bornes = modele.periodes(df)
@@ -95,7 +95,7 @@ def main():
             {"id": "C4", "condition": "Former les analystes à la lecture des raisons d'alerte",
              "critere": "notice et support de formation rédigés", "valeur": "docs/phase2/notice_analystes.md", "levee": True},
         ],
-        "criteres_cours_v1_1": {"part_fraude_bloquee_ok": r_pil["part_fraude_bloquee_montant"] >= crit["go_obligatoire"]["part_fraude_bloquee_min"],
+        "criteres_passage_v1_1": {"part_fraude_bloquee_ok": r_pil["part_fraude_bloquee_montant"] >= crit["go_obligatoire"]["part_fraude_bloquee_min"],
                                 "alertes_en_baisse": r_pil["alertes"] < v10["pilote"]["regles"]["alertes"]},
     }
     json.dump(resultat, open(SORTIE / "conditions_phase1.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2,

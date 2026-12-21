@@ -94,13 +94,13 @@ def phase1():
   <p class="sous-titre">Un modèle de gradient boosting, entraîné sur 18 mois d’historique pseudonymisé, a scoré chaque opération carte pendant 6 mois sans rien bloquer.
   Les chiffres ci-dessous disent ce qui se serait passé s’il avait décidé à la place des règles, sur les mêmes {nombre(P1['periodes']['pilote']['operations'])} opérations.</p>
   <div class="chiffres">
-    <div class="chiffre"><div class="valeur">{pct(pm['part_fraude_bloquee_montant'], 1)}</div><p class="avant-txt">{pct(pr['part_fraude_bloquee_montant'], 1)} avec les règles</p><p class="libelle">Fraude bloquée, en montant. Critère du cours : 50{NBSP}%.</p></div>
-    <div class="chiffre"><div class="valeur">{nombre(pm['alertes'])}</div><p class="avant-txt">{nombre(pr['alertes'])} avec les règles</p><p class="libelle">Alertes en 6 mois. Critère du cours : en baisse.</p></div>
+    <div class="chiffre"><div class="valeur">{pct(pm['part_fraude_bloquee_montant'], 1)}</div><p class="avant-txt">{pct(pr['part_fraude_bloquee_montant'], 1)} avec les règles</p><p class="libelle">Fraude bloquée, en montant. Critère de passage : 50{NBSP}%.</p></div>
+    <div class="chiffre"><div class="valeur">{nombre(pm['alertes'])}</div><p class="avant-txt">{nombre(pr['alertes'])} avec les règles</p><p class="libelle">Alertes en 6 mois. Critère de passage : en baisse.</p></div>
     <div class="chiffre"><div class="valeur">{pct(pm['precision_alertes'], 1)}</div><p class="avant-txt">{pct(pr['precision_alertes'], 1)} avec les règles</p><p class="libelle">Alertes qui sont vraiment une fraude.</p></div>
     <div class="chiffre"><div class="valeur">{nombre(pm['cartes_bloquees_a_tort'])}</div><p class="avant-txt">{nombre(pr['cartes_bloquees_a_tort'])} avec les règles</p><p class="libelle">Cartes de clients honnêtes bloquées à tort.</p></div>
   </div>
   <div class="decision">
-    <span class="mot cond">GO sous conditions</span><p><b>Décision du comité IA :</b> les deux critères du cours sont atteints, mais un fraudeur qui découpe ses achats sous 1{NBSP}000{NBSP}MAD
+    <span class="mot cond">GO sous conditions</span><p><b>Décision du comité IA :</b> les deux critères de passage sont atteints, mais un fraudeur qui découpe ses achats sous 1{NBSP}000{NBSP}MAD
     fait retomber la détection à {pct(P1['robustesse'][1]['bloquee_montant'], 1)}. Avant la production : réentraîner avec des fraudes fractionnées, déposer la demande
     d’autorisation de profilage à la CNDP, garder une règle de cumul en attendant, former les analystes aux raisons d’alerte.</p>
   </div>
@@ -109,7 +109,7 @@ def phase1():
 
 <section>
   <h2>Le tableau de bord du COMEX à la fin du pilote</h2>
-  <p class="sous-titre">Cibles du cours pour la fin du pilote, et variations mesurées appliquées à la banque du cours (250 M MAD de fraude tentée par an, 250{NBSP}000 alertes).</p>
+  <p class="sous-titre">Cibles du COMEX pour la fin du pilote, et variations mesurées appliquées à la banque (250 M MAD de fraude tentée par an, 250{NBSP}000 alertes).</p>
   <div class="tableau"><table>
     <thead><tr><th>Indicateur</th><th class="num">Aujourd’hui</th><th class="num">Cible fin du pilote</th><th class="num">Pilote, à l’échelle de la banque</th></tr></thead>
     <tbody>{lignes_tb}</tbody></table></div>
@@ -118,7 +118,7 @@ def phase1():
 
 <section>
   <h2>Les garde-fous d’une IA de confiance</h2>
-  <p class="sous-titre">Fixés avant le pilote, à partir des sept principes du cours. Un garde-fou rouge transforme le GO en GO sous conditions.</p>
+  <p class="sous-titre">Fixés avant le pilote, à partir des sept principes d’une IA de confiance. Un garde-fou rouge transforme le GO en GO sous conditions.</p>
   <div class="tableau"><table>
     <thead><tr><th>Garde-fou</th><th class="num">Seuil</th><th class="num">Mesuré</th><th class="etat">État</th></tr></thead>
     <tbody>{lignes_g}</tbody></table></div>
@@ -157,13 +157,13 @@ def phase2():
   Un second modèle score les virements et les paiements mobiles avant leur exécution, en une dizaine de millisecondes. Les règles actuelles lèvent leurs alertes
   sur les virements après le départ des fonds : elles n’en bloquent aucun.</p>
   <div class="chiffres">
-    <div class="chiffre"><div class="valeur">{pct(t['part_bloquee_deploiement'], 1)}</div><p class="avant-txt">{pct(t['part_bloquee_regles'], 1)} avec les règles</p><p class="libelle">Fraude bloquée tous canaux, en montant. Critère du cours : 60{NBSP}%.</p></div>
+    <div class="chiffre"><div class="valeur">{pct(t['part_bloquee_deploiement'], 1)}</div><p class="avant-txt">{pct(t['part_bloquee_regles'], 1)} avec les règles</p><p class="libelle">Fraude bloquée tous canaux, en montant. Critère de passage : 60{NBSP}%.</p></div>
     <div class="chiffre"><div class="valeur">{nombre(t['alertes_deploiement'])}</div><p class="avant-txt">{nombre(t['alertes_regles'])} avec les règles</p><p class="libelle">Alertes en 6 mois, tous canaux.</p></div>
     <div class="chiffre"><div class="valeur">{pct(pc_['part_fraude_bloquee_montant'], 1)}</div><p class="avant-txt">{pct(ss['part_fraude_bloquee_montant'], 1)} sans croiser les silos</p><p class="libelle">Fraude des virements et du mobile retenue avant l’exécution.</p></div>
     <div class="chiffre"><div class="valeur">{nombre(t['pertes_deploiement_mad'])}</div><p class="avant-txt">{nombre(t['pertes_regles_mad'])} avec les règles</p><p class="libelle">Pertes en MAD sur 6 mois, tous canaux.</p></div>
   </div>
   <div class="decision">
-    <span class="mot cond">GO sous conditions</span><p><b>Décision du comité IA :</b> le critère du cours est atteint sur les six mois, et encore à 71,9 % dans le scénario prudent. Réserve : les clients de l’Oriental sont retenus à tort
+    <span class="mot cond">GO sous conditions</span><p><b>Décision du comité IA :</b> le critère de passage est atteint sur les six mois, et encore à 71,9 % dans le scénario prudent. Réserve : les clients de l’Oriental sont retenus à tort
     {nombre(P2['equite_ratio_max'], 2)} fois plus que la moyenne, sur 11 clients. Avant d’étendre le service : en trouver la cause, déclarer à la CNDP le rapprochement des fichiers
     cartes, virements et mobile, retirer les variables des cartes si elles n’apportent toujours rien, former les analystes au rappel des clients manipulés.</p>
   </div>
@@ -179,7 +179,7 @@ def phase2():
 
 <section>
   <h2>Le tableau de bord du COMEX au mois 18</h2>
-  <p class="sous-titre">Cibles du cours pour le mois 18. Le scénario prudent prend moitié cartes, moitié nouveaux canaux, chacun à son plus mauvais mois.</p>
+  <p class="sous-titre">Cibles du COMEX pour le mois 18. Le scénario prudent prend moitié cartes, moitié nouveaux canaux, chacun à son plus mauvais mois.</p>
   <div class="tableau"><table>
     <thead><tr><th>Indicateur</th><th class="num">Aujourd’hui</th><th class="num">Cible mois 18</th><th class="num">Rejeu, à l’échelle de la banque</th></tr></thead>
     <tbody>{lignes_tb}</tbody></table></div>
@@ -471,7 +471,7 @@ a:focus-visible {{ outline: 2px solid var(--petrole); outline-offset: 2px; }}
   rapport complet <a href="rapport_projet.pdf">rapport_projet.pdf</a>. Résultats phase 0 publiés dans OpenMetadata 2.1
   sur <code>depot.v_transactions_typees</code> et <code>operations.v_transactions_controle</code>.
   Détail des contrôles : <a href="gx_data_docs/index.html">Data Docs Great Expectations</a>. Calculs du 20/12/2026 (phase 0) et du 21/12/2026 (phases 1 et 2).
-  Phase 0 : les montants sont ceux du jeu fictif, sans les hypothèses économiques du cours. Phases 1 et 2 : le tableau de bord applique les variations mesurées aux hypothèses du cours (150 M MAD de pertes, 250 000 alertes par an).</p>
+  Phase 0 : les montants sont ceux du jeu fictif, sans les hypothèses économiques de départ. Phases 1 et 2 : le tableau de bord applique les variations mesurées aux hypothèses de départ (150 M MAD de pertes, 250 000 alertes par an).</p>
 </footer>
 </main>
 </body>

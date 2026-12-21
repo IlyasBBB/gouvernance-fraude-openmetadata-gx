@@ -1,6 +1,6 @@
 # Dossier de demande d'autorisation à la CNDP : scoring de la fraude aux paiements
 
-Version 1.0 du 21/12/2026, préparée pour le DPO (condition C2 du comité IA). Le cours rappelle que le scoring de fraude est « un profilage soumis à la loi 09-08 et à l'autorisation de la CNDP » (p. 30) et que tout modèle entraîné sur des données de clients est concerné (p. 109). Ce document rassemble ce que la demande doit décrire. Il ne remplace pas le formulaire officiel de la CNDP, que le DPO remplit à partir de ces éléments.
+Version 1.0 du 21/12/2026, préparée pour le DPO (condition C2 du comité IA). Le scoring de fraude est un profilage soumis à la loi 09-08 et à l'autorisation de la CNDP, et que tout modèle entraîné sur des données de clients est concerné. Ce document rassemble ce que la demande doit décrire. Il ne remplace pas le formulaire officiel de la CNDP, que le DPO remplit à partir de ces éléments.
 
 ## 1. Le traitement
 
@@ -39,7 +39,7 @@ Les données restent dans la base de la banque, au Maroc (loi 05-20, art. 11). A
 
 | Données | Durée proposée |
 |---|---|
-| Opérations et étiquettes de fraude utilisées pour l'entraînement | 24 mois glissants (le cours demande 24 mois d'historique étiqueté, p. 33) |
+| Opérations et étiquettes de fraude utilisées pour l'entraînement | 24 mois glissants (24 mois d'historique étiqueté sont nécessaires) |
 | Journal des décisions du modèle | 5 ans, pour le contrôle interne et les audits de Bank Al-Maghrib |
 | Scores des opérations non alertées | 3 mois |
 

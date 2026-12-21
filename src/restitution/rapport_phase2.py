@@ -62,7 +62,7 @@ def conditions(D):
     return f"""
 <section>
 {D.chapitre("Lever les conditions de la phase 1", "ch_conditions")}
-<p>Le cours prévoit pour la phase 1 un modèle « en parallèle des règles, puis en production » (p. 31). Le comité IA avait
+<p>La feuille de route prévoit pour la phase 1 un modèle « en parallèle des règles, puis en production ». Le comité IA avait
 rendu un GO sous conditions ; la production, qui ouvre la phase 2, attend que chaque condition soit levée. La plus lourde, C1,
 demande un réentraînement : un fraudeur qui découpait ses achats sous 1&nbsp;000&nbsp;MAD faisait perdre 25,9 points au modèle.</p>
 <p>La version 1.1 ajoute trois variables de cumul sur 7 jours (nombre d'opérations, montant, cumul rapporté aux habitudes de la
@@ -85,15 +85,15 @@ def cadrer2(D):
                ["Titulaire d'un compte marqué « mule »", "marquage seulement après une fraude confirmée par l'équipe fraude, jamais communiqué"]]
     droit = [["Loi 09-08, interconnexion", "cartes, virements et banque mobile rapprochés pour un même client", "rapprochement par pseudonyme HMAC ; déclaré dans le dossier CNDP"],
              ["Loi 09-08, données bancaires", "IBAN émetteur et IBAN bénéficiaire, souvent d'un tiers", "classés Secret ; le modèle ne voit que le pseudonyme du bénéficiaire"],
-             ["AI Act (p. 111)", "retenir un virement, est-ce refuser un service essentiel ?", "non : mise en attente, refus définitif humain ; hors haut risque"],
-             ["Loi 05-20 (p. 76)", "quatre nouvelles tables sensibles", "classification appliquée dans OpenMetadata"]]
+             ["AI Act", "retenir un virement, est-ce refuser un service essentiel ?", "non : mise en attente, refus définitif humain ; hors haut risque"],
+             ["Loi 05-20", "quatre nouvelles tables sensibles", "classification appliquée dans OpenMetadata"]]
     return f"""
 <section>
 {D.chapitre("Cadrer le déploiement et en évaluer le risque", "ch_cadrer2")}
-<p>Étapes 1 et 2 du cycle de vie (p. 105). Livrables : {code('docs/phase2/fiche_cas_usage.md')} et
+<p>Étapes 1 et 2 du cycle de vie. Livrables : {code('docs/phase2/fiche_cas_usage.md')} et
 {code('docs/phase2/analyse_impact.md')}.</p>
 {D.section("Le besoin")}
-<p>Après la phase 1, deux des cinq limites du dispositif actuel restent ouvertes (p. 28). La détection est trop tardive : sur un
+<p>Après la phase 1, deux des cinq limites du dispositif actuel restent ouvertes. La détection est trop tardive : sur un
 virement instantané, l'alerte du moteur de règles arrive après le départ des fonds. Sur les six derniers mois de notre historique,
 le moteur a levé {n(TC['alertes_regles'] - R2['pilote_cartes_v1_1']['regles']['alertes'])} alertes sur les virements, toutes après
 l'exécution, et n'a empêché aucune perte sur les nouveaux canaux. Les données sont en silos : la banque mobile sait qu'un nouveau
@@ -102,7 +102,7 @@ bénéficiaire, mais personne ne rapproche les deux.</p>
 <p>D'où deux exigences de conception : une décision prise pendant l'autorisation, avant l'exécution, donc un score calculé en
 temps réel (budget fixé à {CRIT2['temps_reel']['budget_latence_p99_ms']}&nbsp;ms au 99e centile) ; et des variables qui croisent les
 canaux pour un même client.</p>
-<p>Le critère de go du cours est de 60&nbsp;% de fraude bloquée, tous canaux confondus (p. 31). Le tableau de bord du mois 18 fixe
+<p>Le critère de go est de 60&nbsp;% de fraude bloquée, tous canaux confondus. Le tableau de bord du mois 18 fixe
 aussi 120&nbsp;M&nbsp;MAD de pertes par an, 175&nbsp;000 alertes et une baisse de 30&nbsp;% des cartes bloquées à tort.</p>
 {D.section("Le risque")}
 <p>La finalité ne change pas : le système reste hors haut risque. La phase 2 ajoute trois questions juridiques.</p>
@@ -123,7 +123,7 @@ def preparer2(D):
     return f"""
 <section>
 {D.chapitre("Gouverner les nouvelles sources et lever les silos", "ch_preparer2")}
-<p>Étape 3 du cycle de vie (p. 105) : des données légales, représentatives, de qualité. Les deux nouvelles sources passent par
+<p>Étape 3 du cycle de vie : des données légales, représentatives, de qualité. Les deux nouvelles sources passent par
 la même chaîne que les phases 0 et 1 : dépôt brut, remédiation, quarantaine, porte qualité, vues pseudonymisées.</p>
 {D.section("Les sources et leurs défauts")}
 <p>Le générateur {code('src/phase2/generer_canaux.py')} produit, pour les mêmes 3&nbsp;000 clients que la phase 1, leurs virements
@@ -173,10 +173,10 @@ def valider2(D):
     return f"""
 <section>
 {D.chapitre("Valider le modèle des nouveaux canaux", "ch_valider2")}
-<p>Étape 4 du cycle de vie (p. 105). Livrable : {code('docs/phase2/fiche_modele_canaux.md')}. Mêmes périodes qu'en phase 1 :
+<p>Étape 4 du cycle de vie. Livrable : {code('docs/phase2/fiche_modele_canaux.md')}. Mêmes périodes qu'en phase 1 :
 18 mois d'entraînement, 6 de validation, puis les 6 derniers mois rejoués sur les trois canaux.</p>
 {D.section("Trois candidats et une règle de sobriété complétée")}
-<p>Pour chaque candidat, le seuil minimise le coût total (pertes plus 120&nbsp;MAD par alerte, p. 30) sous un budget de
+<p>Pour chaque candidat, le seuil minimise le coût total (pertes plus 120&nbsp;MAD par alerte) sous un budget de
 {n(R2['budget_alertes_validation'])} alertes, qui applique aux nouveaux canaux la baisse visée au mois 18. La troisième colonne est le
 même boosting sans les huit variables croisées, jugé au même nombre d'alertes.</p>
 {D.tableau(["Validation", "Logistique", "Boosting", "Boosting sans silos"], lv, "Les candidats sur la période de validation des nouveaux canaux.", [40, 20, 20, 20], gauche=1)}
@@ -185,7 +185,7 @@ n'est que de {nombre(RC2['ecart_points'], 1)} points : la règle aurait gardé l
 {n(RC2['alertes_logistique'])} alertes contre {n(RC2['alertes_boosting'])} et retient à tort quatre fois plus de clients. Je l'ai
 complétée avant de rejouer les six derniers mois : le modèle simple doit aussi rester sous
 {nombre(CRIT2['garde_fous']['sobriete_alertes_max_ratio'], 1)} fois les alertes du boosting. Ce n'est pas le cas, le boosting est
-retenu. Le principe de sobriété (p. 103) vise l'impact global du système, et une alerte inutile, c'est un client dérangé et un
+retenu. Le principe de sobriété vise l'impact global du système, et une alerte inutile, c'est un client dérangé et un
 analyste occupé.</p>
 {D.section("Ce que rapporte la levée des silos")}
 {D.figure(FIG2 / "p2_silos.png", "Six derniers mois : le même modèle avec et sans les variables croisées, à nombre d'alertes presque égal.", 100, "fig_silos")}
@@ -236,7 +236,7 @@ def deployer2(D):
     return f"""
 <section>
 {D.chapitre("Déployer : le tableau de bord du mois 18 et la décision", "ch_deployer2")}
-<p>Étapes 5 et 6 du cycle de vie (p. 105). Compte rendu du comité IA : {code('docs/phase2/comite_ia.md')}. Les six derniers mois
+<p>Étapes 5 et 6 du cycle de vie. Compte rendu du comité IA : {code('docs/phase2/comite_ia.md')}. Les six derniers mois
 sont rejoués opération par opération sur les trois canaux : les cartes avec la v1.1, les virements et paiements mobiles avec le
 nouveau modèle.</p>
 {D.figure(FIG2 / "p2_tous_canaux.png", "Fraude bloquée avant la perte, par canal et tous canaux, six derniers mois rejoués.", 100, "fig_tous_canaux")}
@@ -245,14 +245,14 @@ repèrent de 18 à 64&nbsp;% du montant fraudé selon les mois, mais toujours ap
 {pc(TC['part_bloquee_deploiement'])}, avec {n(TC['alertes_deploiement'])} alertes au lieu de {n(TC['alertes_regles'])}. Les pertes
 passent de {mad(TC['pertes_regles_mad'])} à {mad(TC['pertes_deploiement_mad'])} sur six mois.</p>
 {D.section("Le tableau de bord du COMEX")}
-{D.tableau(["KPI", "Aujourd'hui (cours)", "Cible mois 18", "Rejeu, à l'échelle de la banque", "Atteint"], tb,
-           "Tableau de bord du cours (p. 31) au mois 18.", [26, 15, 14, 35, 10], gauche=1)}
+{D.tableau(["KPI", "Aujourd'hui", "Cible mois 18", "Rejeu, à l'échelle de la banque", "Atteint"], tb,
+           "Tableau de bord du COMEX au mois 18.", [26, 15, 14, 35, 10], gauche=1)}
 <p>Le scénario prudent corrige le mélange de canaux de la simulation, où les virements portent 82&nbsp;% du montant fraudé : il
 prend moitié cartes, moitié nouveaux canaux, chacun à son plus mauvais mois ({pc(pr['pire_mois_cartes_pct'])} et
 {pc(pr['pire_mois_canaux_pct'])}). Même ainsi, la cible des 120&nbsp;M&nbsp;MAD est tenue.</p>
 {D.section("Garde-fous et décision")}
 {D.tableau(["Garde-fou", "Mesuré", "État"], gf, "Garde-fous de la phase 2, écrits avant le rejeu.", [64, 20, 16])}
-<p>Décision : <b>{d['decision'].capitalize()}</b>. Le critère du cours est atteint sur les six mois, et encore dans le scénario prudent ; la latence, la dérive, la qualité
+<p>Décision : <b>{d['decision'].capitalize()}</b>. Le critère de passage est atteint sur les six mois, et encore dans le scénario prudent ; la latence, la dérive, la qualité
 et la robustesse sont dans leurs bornes. Le comité ne donne pas un GO sans réserve à cause de l'écart d'équité régional.</p>
 {D.tableau(["N°", "Condition", "Responsable", "Critère « fait »"], cond, "Conditions du comité IA de la phase 2.", [7, 51, 20, 22])}
 {D.section("Suivre")}

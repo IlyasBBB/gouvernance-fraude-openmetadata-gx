@@ -1,7 +1,7 @@
 """Variables du modèle des virements instantanés et des paiements mobiles (phase 2).
 
 Toutes calculées sur les vues pseudonymisées du schéma ia, avec le seul passé du client au moment de l'opération.
-Trois familles lèvent les silos du cours (p. 28), parce qu'elles croisent les canaux pour un même client :
+Trois familles lèvent les silos entre canaux, parce qu'elles croisent les canaux pour un même client :
 - événements de la banque mobile juste avant l'opération (nouvel appareil, ajout de bénéficiaire, plafond...) ;
 - fraude carte récente du même client (pont carte -> client) ;
 - bénéficiaire déjà reconnu comme compte mule dans la fraude d'un autre client.

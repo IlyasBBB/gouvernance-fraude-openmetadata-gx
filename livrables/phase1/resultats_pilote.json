@@ -381,7 +381,7 @@
       "gain_net_annee1_avant_run_mad": 49431880,
       "cout_run_annuel_mad": -6000000
     },
-    "cours_p30": {
+    "exemple_reference": {
       "fraude_evitee_mad": 30000000,
       "alertes_en_moins_mad": 9000000,
       "cout_projet_mad": -18000000,
@@ -993,36 +993,36 @@
   },
   "decision": {
     "decision": "GO SOUS CONDITIONS",
-    "criteres_cours": [
+    "criteres_passage": [
       {
-        "critere": "Part de la fraude bloquée ≥ 50 % (p. 31)",
+        "critere": "Part de la fraude bloquée ≥ 50 %",
         "valeur": 69.8,
         "ok": true
       },
       {
-        "critere": "Alertes en baisse par rapport aux règles (p. 31)",
+        "critere": "Alertes en baisse par rapport aux règles",
         "valeur": "360 contre 1528",
         "ok": true
       }
     ],
     "garde_fous": [
       {
-        "critere": "Porte qualité ≥ 98.0 % sur les données d'entraînement (p. 105)",
+        "critere": "Porte qualité ≥ 98.0 % sur les données d'entraînement",
         "valeur": 100.0,
         "ok": true
       },
       {
-        "critere": "Équité : aucun groupe au-delà de 1.5 fois le taux moyen de cartes bloquées à tort (p. 103)",
+        "critere": "Équité : aucun groupe au-delà de 1.5 fois le taux moyen de cartes bloquées à tort",
         "valeur": 1.22,
         "ok": true
       },
       {
-        "critere": "Robustesse : attaques T1 et T2 font perdre au plus 15 points (p. 103)",
+        "critere": "Robustesse : attaques T1 et T2 font perdre au plus 15 points",
         "valeur": 25.9,
         "ok": false
       },
       {
-        "critere": "Dérive : PSI < 0.25 sur chaque mois du pilote (p. 105)",
+        "critere": "Dérive : PSI < 0.25 sur chaque mois du pilote",
         "valeur": 0.111,
         "ok": true
       }

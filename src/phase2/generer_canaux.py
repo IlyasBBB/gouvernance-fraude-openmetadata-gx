@@ -1,9 +1,9 @@
 """Phase 2 : génère les virements instantanés et la banque mobile des mêmes clients que le pilote cartes.
 
-Périmètre fixé par le cours (p. 29 et 31) : « Phase 2 : virements instantanés et banque mobile ». Mêmes 3 000 clients
+Périmètre de la phase 2 : « Phase 2 : virements instantanés et banque mobile ». Mêmes 3 000 clients
 que src/phase1/generer_cartes.py (même graine), mêmes périodes (chauffe, 24 mois d'historique, 6 derniers mois).
 
-Ce que le jeu doit permettre de montrer (cours p. 28) :
+Ce que le jeu doit permettre de montrer :
 - la détection trop tardive : sur un virement instantané, le moteur de règles actuel lève son alerte APRÈS le départ
   des fonds ; seul un score calculé avant l'exécution peut bloquer ;
 - les données en silos : une partie des prises de contrôle de compte suit une fraude carte du même client, et les
@@ -254,7 +254,7 @@ def generer():
         score, regle = regles(op, c)
         alerte = score >= SEUIL_ALERTE
         instant = op["type_operation"] == "VIREMENT_INSTANTANE"
-        # détection tardive (p. 28) : sur un virement instantané, l'alerte des règles arrive après l'exécution
+        # détection tardive : sur un virement instantané, l'alerte des règles arrive après l'exécution
         statut = "EXECUTE" if (instant or not alerte) else "REFUSE"
         if op["iban_beneficiaire"]:
             c["benef"].add(op["iban_beneficiaire"])

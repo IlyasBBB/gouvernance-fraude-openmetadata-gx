@@ -1,6 +1,6 @@
 """Phase 2 de bout en bout : déploiement aux virements instantanés et à la banque mobile, go/no go à 60 %.
 
-Cycle de vie du cours (p. 105) appliqué aux nouveaux canaux :
+Cycle de vie appliqué aux nouveaux canaux :
   3. préparer : porte qualité des sources (porte_qualite_canaux.py), variables croisées sur les vues pseudonymisées ;
   4. valider  : règles vs régression logistique vs gradient boosting, règle de sobriété, équité, robustesse ;
   5. déployer : 6 mois rejoués sur les trois canaux (cartes v1.1 + nouveaux canaux), score avant l'exécution,
@@ -62,7 +62,7 @@ def indicateurs(df, decision, cout):
 
 def regles_canaux(df):
     """Le moteur actuel ne bloque vraiment que les paiements mobiles : sur un virement instantané, l'alerte
-    arrive après l'exécution (moment_alerte = APRES_EXECUTION), les fonds sont partis (p. 28)."""
+    arrive après l'exécution (moment_alerte = APRES_EXECUTION), les fonds sont partis."""
     return (df["statut_operation"] == "REFUSE").to_numpy()
 
 
@@ -146,8 +146,8 @@ def cartes_v11():
 
 
 def main(publier_om=True, porte="calcul"):
-    cout = config("criteres_go.yaml")["hypotheses_cours"]["cout_traitement_alerte_mad"]
-    hyp = config("criteres_go.yaml")["hypotheses_cours"]
+    cout = config("criteres_go.yaml")["hypotheses_depart"]["cout_traitement_alerte_mad"]
+    hyp = config("criteres_go.yaml")["hypotheses_depart"]
     g = CRIT["garde_fous"]
     SORTIE.mkdir(parents=True, exist_ok=True)
     if isinstance(porte, dict):              # porte déjà calculée (notebook)
@@ -234,7 +234,7 @@ def main(publier_om=True, porte="calcul"):
                "alertes_par_an": round(hyp["alertes_traitees_par_an"] * alertes_mod / alertes_reg),
                "variation_cartes_bloquees_a_tort_pct": round(cartes_var, 1)}
     # Scénario prudent : le mélange de canaux de notre simulation (82 % du montant fraudé sur les virements) n'est
-    # pas celui de la banque, que le cours ne donne pas. On prend moitié cartes, moitié nouveaux canaux, et pour
+    # pas celui de la banque, qu'on ne connaît pas. On prend moitié cartes, moitié nouveaux canaux, et pour
     # chacun son plus mauvais mois des six mois rejoués.
     def pire_mois(d, bloque):
         mois = d["horodatage_operation"].dt.strftime("%Y-%m")
@@ -267,7 +267,7 @@ def main(publier_om=True, porte="calcul"):
 
     pire = max(t["perte_points_montant"] for t in rob if t["test"][:2] in ("T5", "T6"))
     psi_max = max(x["psi_max"] for x in suivi)
-    criteres = [{"critere": "60 % de la fraude bloquée, tous canaux (p. 31)", "valeur": tous["part_bloquee_deploiement"],
+    criteres = [{"critere": "60 % de la fraude bloquée, tous canaux", "valeur": tous["part_bloquee_deploiement"],
                  "ok": tous["part_bloquee_deploiement"] >= CRIT["go_obligatoire"]["part_fraude_bloquee_min"]}]
     gardes = [
         {"critere": "Porte qualité des nouveaux canaux", "valeur": porte["corrige"]["score_global"], "ok": porte["corrige"]["score_global"] >= g["porte_qualite_score_min"]},
@@ -278,7 +278,7 @@ def main(publier_om=True, porte="calcul"):
     ]
     decision = "NO GO" if not all(c["ok"] for c in criteres) else ("GO" if all(c["ok"] for c in gardes) else "GO SOUS CONDITIONS")
 
-    # Journal (p. 104, « toujours ») : opérations alertées par le modèle ou par les règles, avec raisons
+    # Journal (, « toujours ») : opérations alertées par le modèle ou par les règles, avec raisons
     alertes_pil = pil[alerte]
     reference = ent.loc[ent["fraude"] == 0, vc.VARIABLES].median()
     # occlusion en log-odds : un score saturé à 1 garde des raisons lisibles
@@ -319,7 +319,7 @@ def main(publier_om=True, porte="calcul"):
         "equite": eq, "equite_ratio_max": ratio_eq, "robustesse": rob, "latence": lat, "importance_variables": importance,
         "suivi_mensuel": suivi, "journal_lignes": int(len(journal)),
         "exemples_alertes": exemples.sort_values("score_modele", ascending=False).head(6)[["id_operation", "canal", "score_modele", "montant", "fraude", "raisons"]].to_dict("records"),
-        "decision": {"decision": decision, "criteres_cours": criteres, "garde_fous": gardes},
+        "decision": {"decision": decision, "criteres_passage": criteres, "garde_fous": gardes},
     }
     json.dump(resultats, open(SORTIE / "resultats_deploiement.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2,
               default=lambda o: o.item() if hasattr(o, "item") else str(o))
@@ -344,5 +344,5 @@ if __name__ == "__main__":
     for t in r["robustesse"]:
         print("  ", t)
     print("décision", r["decision"]["decision"])
-    for c in r["decision"]["criteres_cours"] + r["decision"]["garde_fous"]:
+    for c in r["decision"]["criteres_passage"] + r["decision"]["garde_fous"]:
         print("  ", "OK" if c["ok"] else "KO", c["critere"], c["valeur"])

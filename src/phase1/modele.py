@@ -1,4 +1,4 @@
-"""Entraînement, choix du seuil et évaluation des candidats au scoring (cours p. 105, étape 4 « Valider »).
+"""Entraînement, choix du seuil et évaluation des candidats au scoring (, étape 4 « Valider »).
 
 Trois candidats, comparés sur les mêmes périodes :
 - le moteur de règles actuel (référence, alerte si score >= 70) ;
@@ -8,7 +8,7 @@ Trois candidats, comparés sur les mêmes périodes :
 Découpage dans le temps, jamais aléatoire : apprendre sur le passé, tester sur l'avenir.
 - entraînement : 18 mois, étiquettes connues à la date de fin d'entraînement (maturité des étiquettes) ;
 - validation : 6 mois, pour choisir le seuil ;
-- pilote : 6 mois, en parallèle des règles (p. 31), jamais vus avant la décision.
+- pilote : 6 mois, en parallèle des règles, jamais vus avant la décision.
 """
 import numpy as np
 import pandas as pd
@@ -86,7 +86,7 @@ def indicateurs(df, alerte, cout_alerte):
 def choisir_seuil(df, score, alertes_max, cout_alerte):
     """Seuil qui minimise pertes + coût de traitement des alertes, sans dépasser le budget d'alertes.
 
-    Cours p. 30 : 120 MAD par alerte traitée. Le budget d'alertes vient du tableau de bord (p. 31) :
+    Hypothèse : 120 MAD par alerte traitée. Le budget d'alertes vient du tableau de bord :
     les alertes doivent baisser (250 000 -> 210 000 par an, soit -16 %).
     """
     meilleurs = None
