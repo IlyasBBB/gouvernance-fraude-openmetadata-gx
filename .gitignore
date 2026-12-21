@@ -25,3 +25,4 @@ node_modules/
 data/raw/phase1/operations_cartes.csv
 # Phase 2 : virements et paiements mobiles regeneres par src/phase2/generer_canaux.py (49 Mo, graine fixe)
 data/raw/phase2/operations_canaux.csv
+build/

@@ -4,7 +4,7 @@ Ce dossier rassemble ce qui se lit sans lancer le projet. Tout y est produit par
 
 | Fichier | Contenu |
 |---|---|
-| [`rapport_projet.pdf`](rapport_projet.pdf) | Rapport complet du projet (73 pages), phases 0, 1 et 2 : partie I, les cinq étapes de l'énoncé avec leurs captures ; partie II, le pilote de scoring des cartes, du cadrage à la décision du comité IA ; partie III, la levée des conditions et le déploiement aux virements instantanés et à la banque mobile ; traçabilité, limites, annexes |
+| [`rapport_projet.pdf`](rapport_projet.pdf) | Rapport complet du projet (79 pages, mis en page avec LaTeX), phases 0, 1 et 2 : partie I, les cinq étapes de l'énoncé avec leurs captures ; partie II, le pilote de scoring des cartes, du cadrage à la décision du comité IA ; partie III, la levée des conditions et le déploiement aux virements instantanés et à la banque mobile ; traçabilité, limites, annexes |
 | [`phase1/`](phase1/) | Phase 1 : `resultats_pilote.json` (tous les chiffres du pilote), `modele_scoring_cartes.joblib` (le modèle et son seuil), `figures/` |
 | [`phase2/`](phase2/) | Phase 2 : `conditions_phase1.json` et `modele_scoring_cartes_v1_1.joblib` (levée des conditions), `resultats_deploiement.json` (tous les chiffres du déploiement), `modele_scoring_canaux.joblib`, `figures/` |
 | [`rapport_qualite_comex.html`](rapport_qualite_comex.html) | Note au comité exécutif : score qualité avant et après correction, coût des défauts en dirhams, pilote cartes, déploiement tous canaux et décisions. À ouvrir dans un navigateur, il ne dépend d'aucune ressource externe |

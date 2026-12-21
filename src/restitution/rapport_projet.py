@@ -4,7 +4,7 @@ Partie I, phase 0 (prérequis data, les cinq étapes de l'énoncé) ; partie II,
 partie III, phase 2 (déploiement aux virements instantanés et à la banque mobile, chapitres dans rapport_phase2.py).
 Le texte est écrit ici. Les chiffres viennent de livrables/score_qualite.json (phase 0), de
 livrables/phase1/resultats_pilote.json (phase 1), de config/ et du manifeste des défauts.
-Mise en page « rapport d'ingénieur » : src/restitution/mise_en_page.py (Paged.js, impression Chromium).
+Mise en page : src/restitution/latex.py (XeLaTeX). L'ancienne version HTML (mise_en_page.py, Paged.js) reste disponible par main().
 Usage : python src/restitution/rapport_projet.py
 """
 import csv
@@ -78,25 +78,29 @@ def moins(texte):
 
 # ---------------------------------------------------------------- schéma de la chaîne (SVG)
 
+# Schéma de la chaîne : x, y, titre, ligne 1, ligne 2, ajouté en phase 1 ?
+BOITES = [  # x, y, titre, ligne 1, ligne 2, phase 1 ?
+    (10, 20, "Génération", "generer.py, generer_cartes.py", "graines fixes", False),
+    (190, 20, "Zone de dépôt", "PostgreSQL, schéma depot", "copie exacte, en texte", False),
+    (370, 20, "Remédiation", "sql/03 et sql/11", "corrige, écarte, dédoublonne", False),
+    (550, 0, "Données corrigées", "operations, referentiel", "fraude (étiquettes)", False),
+    (550, 62, "Quarantaine", "qualite", "motif de chaque ligne", False),
+    (10, 140, "Catalogue", "OpenMetadata 2.1.2", "ingestion, lineage, profil", False),
+    (190, 140, "Gouvernance as code", "config/*.yaml", "descriptions, glossaire, tags", False),
+    (370, 140, "Vue prestataire", "sql/04_prestataire.sql", "pseudonymisée (HMAC)", False),
+    (550, 140, "Contrôles qualité", "Great Expectations 1.25", "phase 0 et porte phase 1", False),
+    (370, 240, "Vue d'entraînement", "ia.v_entrainement_cartes", "pseudonymisée, sans identité", True),
+    (550, 240, "Modèle de scoring", "scikit-learn", "pilote en parallèle des règles", True),
+    (190, 240, "Registre IA", "OpenMetadata (ML Model)", "variables, lineage, tags", True),
+    (10, 240, "Restitution", "rapport PDF, HTML, pptx", "score et décisions", False),
+]
+FLECHES = [(160, 48, 190, 48), (340, 48, 370, 48), (520, 40, 550, 28), (520, 56, 550, 90), (85, 76, 85, 140),
+      (265, 168, 160, 168), (445, 76, 445, 140), (625, 118, 625, 140), (625, 76, 600, 240), (520, 268, 550, 268),
+      (550, 280, 340, 280), (190, 268, 160, 268), (625, 196, 160, 252)]
+
+
 def schema_chaine():
-    b = [  # x, y, titre, ligne 1, ligne 2, phase 1 ?
-        (10, 20, "Génération", "generer.py, generer_cartes.py", "graines fixes", False),
-        (190, 20, "Zone de dépôt", "PostgreSQL, schéma depot", "copie exacte, en texte", False),
-        (370, 20, "Remédiation", "sql/03 et sql/11", "corrige, écarte, dédoublonne", False),
-        (550, 0, "Données corrigées", "operations, referentiel", "fraude (étiquettes)", False),
-        (550, 62, "Quarantaine", "qualite", "motif de chaque ligne", False),
-        (10, 140, "Catalogue", "OpenMetadata 2.1.2", "ingestion, lineage, profil", False),
-        (190, 140, "Gouvernance as code", "config/*.yaml", "descriptions, glossaire, tags", False),
-        (370, 140, "Vue prestataire", "sql/04_prestataire.sql", "pseudonymisée (HMAC)", False),
-        (550, 140, "Contrôles qualité", "Great Expectations 1.25", "phase 0 et porte phase 1", False),
-        (370, 240, "Vue d'entraînement", "ia.v_entrainement_cartes", "pseudonymisée, sans identité", True),
-        (550, 240, "Modèle de scoring", "scikit-learn", "pilote en parallèle des règles", True),
-        (190, 240, "Registre IA", "OpenMetadata (ML Model)", "variables, lineage, tags", True),
-        (10, 240, "Restitution", "rapport PDF, HTML, pptx", "score et décisions", False),
-    ]
-    fl = [(160, 48, 190, 48), (340, 48, 370, 48), (520, 40, 550, 28), (520, 56, 550, 90), (85, 76, 85, 140),
-          (265, 168, 160, 168), (445, 76, 445, 140), (625, 118, 625, 140), (625, 76, 600, 240), (520, 268, 550, 268),
-          (550, 280, 340, 280), (190, 268, 160, 268), (625, 196, 160, 252)]
+    b, fl = BOITES, FLECHES
     s = ['<svg viewBox="0 0 720 300" role="img" aria-label="Chaîne de traitement du projet">',
          '<defs><marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">'
          '<path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>']
@@ -253,7 +257,7 @@ chacune (p. 105). La partie II suit cet ordre, et chaque livrable existe dans le
 Elle vise les deux limites du dispositif actuel que la phase 1 n'avait pas traitées (p. 28) : la détection trop tardive et les
 données en silos. Ses livrables sont dans {code("docs/phase2/")}.</p>
 {D.section("Organisation du rapport")}
-<p>Le chapitre 2 présente la démarche et l'architecture communes aux deux phases. La partie I (chapitres 3 à 8) traite la
+<p>Le chapitre 2 présente la démarche et l'architecture communes aux trois phases. La partie I (chapitres 3 à 8) traite la
 phase 0, étape par étape, dans l'ordre de l'énoncé. La partie II (chapitres 9 à 14) traite la phase 1, étape par étape, dans
 l'ordre du cycle de vie, et la partie III (chapitres 15 à 19) la phase 2. Le chapitre {D.ref('ch_trac')} rassemble la traçabilité entre le cours et le dépôt, et le dernier
 chapitre les limites et la suite. Le projet est individuel : j'occupe tous les rôles de gouvernance, et les équipes du
@@ -268,7 +272,8 @@ def demarche(D):
         ["Great Expectations 1.25.0", "Règles de qualité, exécution, Data Docs, publication dans OpenMetadata", "Notebooks Jupyter"],
         ["scikit-learn 1.6.1", "Régression logistique et gradient boosting du pilote", "Environnement virtuel"],
         ["Python 3.12", "Génération des données, scripts de catalogue, score, contrôles d'IA, rapports", "Versions figées"],
-        ["Playwright, Paged.js", "Captures du catalogue, impression de ce rapport", "Chromium sans interface"],
+        ["Playwright", "Captures automatiques du catalogue", "Chromium sans interface"],
+        ["XeLaTeX", "Mise en page de ce rapport (sommaire, renvois, listes des figures et des tableaux)", "MiKTeX ou TeX Live"],
     ]
     schemas = [
         ["depot", "Copie exacte des fichiers reçus, toutes les colonnes en texte", "phases 0 et 1"],
@@ -950,13 +955,13 @@ tests/       37 tests automatiques"""
 <h2>A. Définitions du glossaire</h2>
 <dl class="glossaire">{gl}</dl>
 <h2>B. Reproduire le projet</h2>
-<p>Il faut Docker (6&nbsp;Go de mémoire et 4 processeurs au moins), Python 3.12, Node.js et, sous Windows, Git Bash.</p>
+<p>Il faut Docker (6&nbsp;Go de mémoire et 4 processeurs au moins), Python 3.12, Node.js, une distribution LaTeX avec XeLaTeX (MiKTeX ou TeX Live) et, sous Windows, Git Bash.</p>
 <pre>cp .env.example .env        # renseigner POSTGRES_PASSWORD et PSEUDO_HMAC_KEY
 python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements.txt
 .venv/Scripts/python -m playwright install chromium
 bash scripts/tout_lancer.sh</pre>
-<p>Le script démarre OpenMetadata et la base, génère et charge les données des deux phases, corrige, pseudonymise, ingère et
+<p>Le script démarre OpenMetadata et la base, génère et charge les données des trois phases, corrige, pseudonymise, ingère et
 documente le catalogue, exécute les trois notebooks, publie les modèles, puis produit les rapports, la présentation et les
 captures. Il se termine par les 37 tests automatiques.</p>
 <h2>C. Organisation du dépôt</h2>
@@ -1014,5 +1019,29 @@ def main():
           f"{len(D3.figures)} figures, {len(D3.tableaux)} tableaux")
 
 
+def main_latex():
+    """Version LaTeX (XeLaTeX) du même rapport : c'est elle qui produit livrables/rapport_projet.pdf."""
+    global schema_chaine
+    import latex
+    schema_chaine = lambda: latex.schema_tikz(BOITES, FLECHES)
+    D = latex.Document()
+    toc = D.L.brut("\n\\clearpage\\tableofcontents\n\\clearpage\\listoffigures\n\\clearpage\\listoftables\n\\clearpage\\pagenumbering{arabic}\n")
+    corps_tex = D.L.convertir(corps(D, toc))
+    titre = "Gouvernance des données et de l'IA pour la détection de la fraude aux paiements"
+    preambule = (latex.PREAMBULE.replace("AUTEUR", AUTEUR).replace("TITRECOURT", "Gouvernance des données et de l'IA · cas fraude")
+                 .replace("TITRE", titre))
+    garde = latex.page_de_garde(AUTEUR, "21 décembre 2026", DEPOT_GITHUB,
+                                "OpenMetadata 2.1.2 · Great Expectations 1.25.0 · scikit-learn 1.6.1 · PostgreSQL 16 · Docker",
+                                "fictives, générées par les scripts du dépôt (graines fixes)")
+    source = preambule + "\n\\begin{document}\n" + garde + "\n\\pagenumbering{roman}\n" + corps_tex + "\n\\end{document}\n"
+    dossier = RACINE / "build" / "latex"
+    if dossier.exists():
+        import shutil
+        shutil.rmtree(dossier)
+    manquants = latex.compiler(source, D.images, SORTIE, dossier)
+    print(f"{SORTIE.relative_to(RACINE)} écrit (LaTeX) : {len(PdfReader(str(SORTIE)).pages)} pages, {len(D.images)} images"
+          + (f" ; {len(manquants)} caractères manquants : {manquants[:3]}" if manquants else ""))
+
+
 if __name__ == "__main__":
-    main()
+    main_latex()

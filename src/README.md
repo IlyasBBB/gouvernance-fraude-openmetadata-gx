@@ -9,7 +9,8 @@
 | `qualite/` | [`score.py`](qualite/score.py) | Calcule le score pondéré et la décision go / no go |
 | | [`nommer_cas_de_test.py`](qualite/nommer_cas_de_test.py) | Donne aux cas de test publiés dans OpenMetadata le nom et la justification de leur règle (R1 à R8 ; Q1 à Q8, E1, E2 pour la phase 1 ; V1 à V8, S1 pour la phase 2) |
 | `restitution/` | [`rapport_projet.py`](restitution/rapport_projet.py) | Produit le rapport de projet PDF (phases 0, 1 et 2 ; la partie III est dans `rapport_phase2.py`) |
-| | [`mise_en_page.py`](restitution/mise_en_page.py) | Mise en page du rapport : numérotation, sommaire, en-têtes, impression avec Paged.js |
+| | [`latex.py`](restitution/latex.py) | Mise en page LaTeX du rapport (XeLaTeX) : chapitres, tableaux, figures, renvois, sommaire ; schéma de la chaîne en TikZ |
+| | [`mise_en_page.py`](restitution/mise_en_page.py) | Ancienne mise en page HTML (Paged.js), gardée pour mémoire |
 | | [`rapport.py`](restitution/rapport.py) | Produit le rapport qualité HTML pour le COMEX |
 | | [`support.js`](restitution/support.js) | Produit la présentation `.pptx` (Node.js, dépendances dans `package.json`) |
 | `captures/` | [`capturer.py`](captures/capturer.py) | Prend les 23 captures du catalogue avec Playwright (12 pour la phase 0, 6 pour la phase 1, 5 pour la phase 2) |

@@ -19,7 +19,7 @@ Ce dépôt réalise les trois phases comme une seule chaîne, sur des données f
 - **un pilote de scoring des cartes** de 6 mois en parallèle des règles, conduit selon le cycle de vie d'un système d'IA du cours : porte qualité, données pseudonymisées, équité, robustesse, registre du modèle et décision du comité IA. C'est la phase 1 ;
 - **un déploiement aux virements instantanés et à la banque mobile**, avec un score calculé avant l'exécution et des variables qui croisent les silos (journal de la banque mobile, carte du même client, comptes mules), sans lever le pseudonyme. C'est la phase 2.
 
-> **Le rapport complet est [`livrables/rapport_projet.pdf`](livrables/rapport_projet.pdf)** (73 pages, phases 0, 1 et 2, captures comprises). La note au COMEX est [`livrables/rapport_qualite_comex.html`](livrables/rapport_qualite_comex.html). Ce README résume les résultats et sert de plan du dépôt.
+> **Le rapport complet est [`livrables/rapport_projet.pdf`](livrables/rapport_projet.pdf)** (79 pages mis en page avec LaTeX, phases 0, 1 et 2, captures comprises). La note au COMEX est [`livrables/rapport_qualite_comex.html`](livrables/rapport_qualite_comex.html). Ce README résume les résultats et sert de plan du dépôt.
 
 ## Résultats
 
@@ -214,7 +214,7 @@ Les dossiers `livrables/`, `config/`, `sql/`, `src/`, `data/` et `gx/` ont chacu
 
 ## Lancer le projet
 
-Prérequis : Docker (6 Go de mémoire et 4 processeurs au moins), Python 3.12, Node.js et, sous Windows, Git Bash.
+Prérequis : Docker (6 Go de mémoire et 4 processeurs au moins), Python 3.12, Node.js, une distribution LaTeX avec XeLaTeX (MiKTeX ou TeX Live) et, sous Windows, Git Bash.
 
 ```bash
 cp .env.example .env                 # renseigner POSTGRES_PASSWORD et PSEUDO_HMAC_KEY

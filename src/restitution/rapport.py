@@ -1,6 +1,6 @@
 """Produit livrables/rapport_qualite_comex.html à partir de livrables/score_qualite.json et des règles YAML.
 
-Un seul fichier HTML autonome : styles, graphiques et polices (EB Garamond, Public Sans, licence OFL) intégrés,
+Un seul fichier HTML autonome : styles, graphiques et police (Archivo, licence OFL, fichier polices/archivo-OFL.txt) intégrés,
 aucune ressource externe. Les chiffres viennent tous du JSON écrit par le notebook : ils sont identiques partout.
 Mise en page de note au COMEX : papier crème, filets fins, un seul accent (pétrole) pour les données corrigées.
 """
@@ -251,114 +251,123 @@ def main():
 <meta name="author" content="Ilyas Ben Alla">
 <title>Données et IA fraude</title>
 <style>
-@font-face {{ font-family: "EB Garamond"; font-weight: 400 800; font-display: swap;
-  src: url(data:font/woff2;base64,{police("eb-garamond-latin.woff2")}) format("woff2"); }}
-@font-face {{ font-family: "Public Sans"; font-weight: 100 900; font-display: swap;
-  src: url(data:font/woff2;base64,{police("public-sans-latin.woff2")}) format("woff2"); }}
+@font-face {{ font-family: "Archivo Note"; font-weight: 400; src: url(data:font/otf;base64,{police("archivo-regular.otf")}) format("opentype"); }}
+@font-face {{ font-family: "Archivo Note"; font-weight: 400; font-style: italic; src: url(data:font/otf;base64,{police("archivo-italic.otf")}) format("opentype"); }}
+@font-face {{ font-family: "Archivo Note"; font-weight: 600; src: url(data:font/otf;base64,{police("archivo-semibold.otf")}) format("opentype"); }}
+@font-face {{ font-family: "Archivo Note"; font-weight: 700; src: url(data:font/otf;base64,{police("archivo-bold.otf")}) format("opentype"); }}
+/* Note interne de banque : papier blanc, encre noire, un seul accent cuivre ; rouge sombre = pertes, vert = décision favorable */
 :root {{
   color-scheme: light;
-  --papier: #F6F2E9; --papier-2: #EDE7DA; --encre: #1C1F24; --encre-2: #4B4F57; --encre-3: #6B6E74;
-  --filet: #C9BFAC; --petrole: #1F4E5F; --brique: #8E2F22; --vert: #2F6B3F; --ambre: #8A5A00;
+  --papier: #FFFFFF; --papier-2: #F1F1EF; --encre: #121314; --encre-2: #45474B; --encre-3: #6A6C70;
+  --filet: #D4D4D1; --petrole: #A45A1C; --brique: #9E1B1B; --vert: #2C6A2E; --ambre: #A45A1C;
 }}
 @media (prefers-color-scheme: dark) {{
   :root:not([data-theme="light"]) {{
     color-scheme: dark;
-    --papier: #191C21; --papier-2: #22262C; --encre: #ECE6D9; --encre-2: #BDB6A8; --encre-3: #9A948A;
-    --filet: #3E434B; --petrole: #7FB3C6; --brique: #E08A78; --vert: #8FC79C; --ambre: #E0B45C;
+    --papier: #141414; --papier-2: #1F1F1F; --encre: #EDEDEA; --encre-2: #B9B9B4; --encre-3: #8F8F8A;
+    --filet: #3A3A38; --petrole: #E39B5B; --brique: #F07D6E; --vert: #86C98A; --ambre: #E39B5B;
   }}
 }}
 :root[data-theme="dark"] {{
   color-scheme: dark;
-  --papier: #191C21; --papier-2: #22262C; --encre: #ECE6D9; --encre-2: #BDB6A8; --encre-3: #9A948A;
-  --filet: #3E434B; --petrole: #7FB3C6; --brique: #E08A78; --vert: #8FC79C; --ambre: #E0B45C;
+  --papier: #141414; --papier-2: #1F1F1F; --encre: #EDEDEA; --encre-2: #B9B9B4; --encre-3: #8F8F8A;
+  --filet: #3A3A38; --petrole: #E39B5B; --brique: #F07D6E; --vert: #86C98A; --ambre: #E39B5B;
 }}
 * {{ box-sizing: border-box; }}
 html {{ background: var(--papier); }}
-body {{ margin: 0; background: var(--papier); color: var(--encre);
-  font: 17px/1.6 "Public Sans", "Segoe UI", system-ui, sans-serif; font-variant-numeric: tabular-nums; }}
-::selection {{ background: var(--petrole); color: var(--papier); }}
-main {{ max-width: 1000px; margin: 0 auto; padding: 32px 24px 80px; }}
-.entete {{ display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-bottom: 14px;
-  border-bottom: 2px solid var(--encre); font-size: .88rem; color: var(--encre-2); }}
-h1, h2 {{ font-family: "EB Garamond", Georgia, serif; font-weight: 600; margin: 0; text-wrap: balance; }}
-h1 {{ font-size: clamp(2.3rem, 5vw, 3.6rem); line-height: 1.05; letter-spacing: -.01em; margin: 56px 0 20px; max-width: 18ch; }}
-h2 {{ font-size: 1.85rem; line-height: 1.15; margin: 72px 0 8px; }}
-.chapeau {{ font-size: 1.15rem; color: var(--encre-2); max-width: 62ch; margin: 0; }}
-.sous-titre {{ color: var(--encre-2); max-width: 66ch; margin: 0 0 24px; }}
-p {{ max-width: 68ch; }}
-.chiffres {{ display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid var(--encre); margin-top: 40px; }}
-.chiffre {{ padding: 20px 20px 4px 0; }}
-.chiffre + .chiffre {{ border-left: 1px solid var(--filet); padding-left: 20px; }}
-.valeur {{ font-family: "EB Garamond", Georgia, serif; font-weight: 600; font-size: 3.1rem; line-height: 1; color: var(--petrole); }}
-.avant-txt {{ font-size: .92rem; color: var(--encre-2); margin: 8px 0 4px; }}
-.libelle {{ font-size: .92rem; margin: 0; }}
-.decision {{ margin-top: 32px; padding: 20px 0; border-top: 1px solid var(--filet); border-bottom: 1px solid var(--filet);
-  display: grid; grid-template-columns: 150px 1fr; gap: 8px 24px; align-items: baseline; }}
-.decision .mot {{ font-family: "EB Garamond", Georgia, serif; font-size: 2rem; font-weight: 700; color: var(--vert); }}
-.decision .mot.cond {{ color: var(--ambre); font-size: 1.25rem; }}
+body {{ margin: 0; background: var(--papier); color: var(--encre); counter-reset: partie;
+  font: 16px/1.55 "Archivo Note", "Arial Narrow", Arial, sans-serif; font-variant-numeric: tabular-nums lining-nums; }}
+::selection {{ background: var(--encre); color: var(--papier); }}
+main {{ max-width: 1060px; margin: 0 auto; padding: 28px 24px 80px 24px; }}
+.entete {{ display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 6px 0;
+  border-top: 6px solid var(--encre); border-bottom: 1px solid var(--encre); font-size: .78rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .06em; color: var(--encre); }}
+h1, h2 {{ font-weight: 700; margin: 0; text-wrap: balance; letter-spacing: -.015em; }}
+h1 {{ font-size: clamp(1.9rem, 4.2vw, 2.9rem); line-height: 1.08; margin: 40px 0 16px; max-width: 24ch; }}
+h2 {{ font-size: 1.45rem; line-height: 1.2; margin: 64px 0 8px; padding-top: 10px; border-top: 1px solid var(--encre); position: relative; }}
+section > h2::before {{ counter-increment: partie; content: counter(partie, decimal-leading-zero); display: block;
+  font-size: .78rem; letter-spacing: .08em; color: var(--petrole); margin-bottom: 4px; }}
+.chapeau {{ font-size: 1.06rem; color: var(--encre-2); max-width: 70ch; margin: 0; }}
+.sous-titre {{ color: var(--encre-2); max-width: 72ch; margin: 0 0 20px; }}
+p {{ max-width: 72ch; }}
+.chiffres {{ display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 28px; border-bottom: 1px solid var(--encre); }}
+.chiffre {{ padding: 12px 16px 12px 14px; border-left: 3px solid var(--encre); }}
+.chiffre + .chiffre {{ margin-left: 18px; }}
+.valeur {{ font-weight: 700; font-size: 2.05rem; line-height: 1; color: var(--encre); letter-spacing: -.02em; }}
+.avant-txt {{ font-size: .82rem; color: var(--encre-3); margin: 6px 0 2px; }}
+
+.libelle {{ font-size: .86rem; margin: 0; color: var(--encre-2); }}
+.decision {{ margin-top: 24px; padding: 14px 18px; background: var(--papier-2);
+  display: grid; grid-template-columns: 170px 1fr; gap: 8px 24px; align-items: baseline; }}
+.decision .mot {{ font-size: 1.05rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--vert); }}
+.decision .mot.cond {{ color: var(--ambre); }}
 .decision p {{ margin: 0; }}
-.impact {{ display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; border-top: 2px solid var(--encre); padding-top: 24px; margin-top: 24px; }}
-.impact .fort {{ font-family: "EB Garamond", Georgia, serif; font-weight: 600; font-size: clamp(4rem, 11vw, 6.5rem); line-height: .95; color: var(--brique); }}
+.impact {{ display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; padding-top: 18px; margin-top: 18px; }}
+.impact .fort {{ font-weight: 700; font-size: clamp(3rem, 8vw, 4.6rem); line-height: .95; color: var(--brique); letter-spacing: -.03em; }}
 .impact ul {{ list-style: none; margin: 0; padding: 0; }}
-.impact li {{ padding: 12px 0; border-bottom: 1px solid var(--filet); }}
+.impact li {{ padding: 10px 0; border-bottom: 1px solid var(--filet); }}
 .impact li:first-child {{ padding-top: 0; }}
-.impact li b {{ font-family: "EB Garamond", Georgia, serif; font-size: 1.6rem; font-weight: 600; display: block; line-height: 1.1; }}
+.impact li b {{ font-size: 1.3rem; font-weight: 700; display: block; line-height: 1.15; }}
 .tableau {{ overflow-x: auto; }}
-table {{ width: 100%; border-collapse: collapse; font-size: .93rem; margin-top: 16px; }}
-th, td {{ text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--filet); vertical-align: top; }}
-thead th {{ font-weight: 600; font-size: .82rem; color: var(--encre-2); border-bottom: 2px solid var(--encre); }}
-tbody th {{ font-weight: 600; white-space: nowrap; }}
-td.num, th.num {{ text-align: right; white-space: nowrap; padding-right: 0; }}
-.apres-txt {{ color: var(--petrole); font-weight: 600; }}
-.jauge {{ display: inline-block; width: 64px; height: 6px; margin-right: 10px; vertical-align: middle;
-  background: linear-gradient(to right, var(--petrole) var(--v), var(--papier-2) var(--v)); }}
+table {{ width: 100%; border-collapse: collapse; font-size: .9rem; margin-top: 14px; }}
+th, td {{ text-align: left; padding: 7px 12px 7px 0; border-bottom: 1px solid var(--filet); vertical-align: top; }}
+thead th {{ font-weight: 600; font-size: .74rem; text-transform: uppercase; letter-spacing: .05em; color: var(--encre-2); border-bottom: 1px solid var(--encre); }}
+tbody tr:nth-child(even) td, tbody tr:nth-child(even) th {{ background: var(--papier-2); }}
+tbody th {{ font-weight: 600; white-space: nowrap; padding-left: 4px; }}
+td.num, th.num {{ text-align: right; white-space: nowrap; padding-right: 4px; }}
+.apres-txt {{ color: var(--encre); font-weight: 700; }}
+.jauge {{ display: inline-block; width: 56px; height: 8px; margin-right: 10px; vertical-align: middle;
+  background: linear-gradient(to right, var(--encre) var(--v), var(--filet) var(--v)); }}
 .graphique {{ width: 100%; height: auto; display: block; margin-top: 12px; }}
 .graphique .grille {{ stroke: var(--filet); stroke-width: 1; }}
-.graphique .seuil {{ stroke: var(--encre); stroke-width: 1.5; stroke-dasharray: 5 4; }}
-.graphique .etiquette-seuil, .graphique .axe {{ fill: var(--encre-3); font-size: 13px; font-family: "Public Sans", sans-serif; }}
-.graphique .libelle {{ fill: var(--encre); font-size: 14px; font-family: "Public Sans", sans-serif; }}
+.graphique .seuil {{ stroke: var(--brique); stroke-width: 1.5; stroke-dasharray: 4 3; }}
+.graphique .etiquette-seuil, .graphique .axe {{ fill: var(--encre-3); font-size: 12px; font-family: "Archivo Note", sans-serif; }}
+.graphique .libelle {{ fill: var(--encre); font-size: 13px; font-family: "Archivo Note", sans-serif; }}
 .graphique .libelle .id {{ font-weight: 700; }}
-.graphique .valeur {{ fill: var(--encre-2); font-size: 13px; font-family: "Public Sans", sans-serif; }}
-.graphique .trait {{ stroke: var(--filet); stroke-width: 2; }}
-.graphique .avant {{ fill: var(--papier); stroke: var(--encre-2); stroke-width: 2; }}
-.graphique .apres {{ fill: var(--petrole); stroke: var(--papier); stroke-width: 2; }}
+.graphique .valeur {{ fill: var(--encre-2); font-size: 12px; font-family: "Archivo Note", sans-serif; }}
+.graphique .trait {{ stroke: var(--filet); stroke-width: 3; }}
+.graphique .avant {{ fill: var(--papier); stroke: var(--encre-3); stroke-width: 2; }}
+.graphique .apres {{ fill: var(--encre); stroke: var(--papier); stroke-width: 1.5; }}
 .graphique .zone {{ fill: transparent; }}
 .graphique .ligne:hover .zone {{ fill: var(--papier-2); }}
-.cle {{ display: flex; gap: 24px; font-size: .88rem; color: var(--encre-2); margin-top: 12px; }}
+.cle {{ display: flex; gap: 24px; font-size: .84rem; color: var(--encre-2); margin-top: 10px; }}
 .cle span::before {{ content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }}
-.cle .k-avant::before {{ border: 2px solid var(--encre-2); width: 6px; height: 6px; }}
-.cle .k-apres::before {{ background: var(--petrole); }}
-ol.suite {{ margin: 16px 0 0; padding: 0; list-style: none; counter-reset: a; }}
-ol.suite li {{ counter-increment: a; display: grid; grid-template-columns: 2rem 1fr 13rem; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--filet); }}
-ol.suite li::before {{ content: counter(a); font-family: "EB Garamond", Georgia, serif; font-weight: 600; font-size: 1.2rem; }}
-ol.suite .qui {{ color: var(--encre-2); font-size: .9rem; }}
-.note {{ font-size: .88rem; color: var(--encre-2); }}
-.entete.phase {{ margin-top: 96px; }}
-h2.titre-phase {{ font-size: clamp(1.9rem, 4vw, 2.7rem); margin: 32px 0 12px; max-width: 22ch; }}
+.cle .k-avant::before {{ border: 2px solid var(--encre-3); width: 6px; height: 6px; }}
+.cle .k-apres::before {{ background: var(--encre); }}
+ol.suite {{ margin: 14px 0 0; padding: 0; list-style: none; counter-reset: a; }}
+ol.suite li {{ counter-increment: a; display: grid; grid-template-columns: 2.2rem 1fr 13rem; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--filet); }}
+ol.suite li::before {{ content: counter(a, decimal-leading-zero); font-weight: 700; color: var(--petrole); }}
+ol.suite .qui {{ color: var(--encre-2); font-size: .86rem; }}
+.note {{ font-size: .86rem; color: var(--encre-2); }}
+.entete.phase {{ margin-top: 88px; }}
+h2.titre-phase {{ font-size: clamp(1.6rem, 3.4vw, 2.2rem); margin: 24px 0 10px; max-width: 28ch; border-top: 0; padding-top: 0; }}
+section > h2.titre-phase::before {{ content: none; }}
 .decision .mot.cond {{ align-self: start; }}
-figure {{ margin: 28px 0 0; }}
+figure {{ margin: 24px 0 0; }}
 figure img {{ width: 100%; height: auto; display: block; background: #fff; }}
-figure.graphe img {{ padding: 8px; border: 1px solid var(--filet); }}
-figure.capture {{ margin-top: 32px; }}
-figure.capture img {{ border: 1px solid var(--filet); }}
-figcaption {{ font-size: .88rem; color: var(--encre-2); margin-top: 8px; }}
+figure.graphe img {{ padding: 6px; border: 1px solid var(--filet); }}
+figure.capture {{ margin-top: 28px; }}
+figure.capture img {{ border: 1px solid var(--encre); }}
+figcaption {{ font-size: .84rem; color: var(--encre-2); margin-top: 6px; }}
 b.rouge {{ color: var(--brique); }}
 td.etat, th.etat {{ padding-left: 28px; }}
-footer {{ margin-top: 72px; padding-top: 14px; border-top: 2px solid var(--encre); color: var(--encre-2); font-size: .85rem; }}
+footer {{ margin-top: 64px; padding-top: 10px; border-top: 6px solid var(--encre); color: var(--encre-2); font-size: .82rem; }}
 footer p {{ max-width: none; }}
-a {{ color: var(--petrole); text-underline-offset: 3px; }}
+a {{ color: var(--encre); text-decoration-color: var(--petrole); text-decoration-thickness: 2px; text-underline-offset: 3px; }}
 a:focus-visible {{ outline: 2px solid var(--petrole); outline-offset: 2px; }}
+.cadre {{ margin: 14px 0 0; padding: 12px 16px; border-left: 3px solid var(--petrole); background: var(--papier-2); max-width: 78ch; }}
+.cadre p {{ margin: 0 0 6px; }} .cadre p:last-child {{ margin: 0; }}
 @media (max-width: 720px) {{
-  .chiffres {{ grid-template-columns: 1fr 1fr; }}
-  .chiffre:nth-child(3) {{ border-left: 0; padding-left: 0; }}
-  .chiffre:nth-child(n+3) {{ border-top: 1px solid var(--filet); }}
+  .chiffres {{ grid-template-columns: 1fr 1fr; gap: 14px 0; border-bottom: 0; }}
+  .chiffre + .chiffre {{ margin-left: 0; }}
+  .chiffre:nth-child(even) {{ margin-left: 12px; }}
   .impact {{ grid-template-columns: 1fr; }}
   .decision {{ grid-template-columns: 1fr; }}
-  ol.suite li {{ grid-template-columns: 2rem 1fr; }}
+  ol.suite li {{ grid-template-columns: 2.2rem 1fr; }}
   ol.suite .qui {{ grid-column: 2; }}
   .tableau table, .large {{ min-width: 640px; }}
 }}
-@media print {{ body {{ background: #fff; }} h2 {{ break-after: avoid; }} }}
+@media print {{ body {{ background: #fff; }} h2 {{ break-after: avoid; }} .entete.phase {{ break-before: page; }} }}
 </style>
 </head>
 <body>
@@ -442,7 +451,14 @@ a:focus-visible {{ outline: 2px solid var(--petrole); outline-offset: 2px; }}
 {phase2()}
 
 <section>
-  <h2>Ce qui reste à faire</h2>
+  <h2>Suites à donner par la banque</h2>
+  <div class="cadre">
+    <p><b>Le projet est complet.</b> Les trois phases de la feuille de route ont été réalisées, mesurées et tranchées par une décision
+    écrite : prérequis data (GO), pilote cartes (GO sous conditions, conditions levées), déploiement tous canaux (GO sous conditions).</p>
+    <p>Les actions ci-dessous ne sont pas des tâches oubliées. Ce sont les décisions et les démarches qui reviennent à la banque
+    elle-même et qu’un projet sur données fictives ne peut pas accomplir : corriger ses systèmes sources, déposer un dossier à la CNDP,
+    former ses équipes. Chacune vient d’un résultat du projet ; la liste dit au COMEX qui en est responsable.</p>
+  </div>
   <ol class="suite">
     <li><span>Renvoyer les {nombre(imp['lignes_inexploitables'])} lignes en quarantaine au système monétique, les {imp['fraudes_en_quarantaine']:.0f} fraudes avérées d’abord.</span><span class="qui">Data Owner monétique</span></li>
     <li><span>Imposer le format de date ISO dans l’extraction : sur 587 dates mal formées, 291 n’ont été rétablies qu’au jour près.</span><span class="qui">System Owner (DSI)</span></li>
