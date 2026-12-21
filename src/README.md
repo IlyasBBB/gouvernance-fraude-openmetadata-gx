@@ -12,7 +12,6 @@
 | | [`latex.py`](restitution/latex.py) | Mise en page LaTeX du rapport (XeLaTeX) : chapitres, tableaux, figures, renvois, sommaire ; schéma de la chaîne en TikZ |
 | | [`mise_en_page.py`](restitution/mise_en_page.py) | Ancienne mise en page HTML (Paged.js), gardée pour mémoire |
 | | [`rapport.py`](restitution/rapport.py) | Produit le rapport qualité HTML pour le COMEX |
-| | [`support.js`](restitution/support.js) | Produit la présentation `.pptx` (Node.js, dépendances dans `package.json`) |
 | `captures/` | [`capturer.py`](captures/capturer.py) | Prend les 23 captures du catalogue avec Playwright (12 pour la phase 0, 6 pour la phase 1, 5 pour la phase 2) |
 
 Le notebook [`notebooks/controle_qualite_gx.ipynb`](../notebooks/controle_qualite_gx.ipynb) appelle `qualite/score.py` et écrit `livrables/score_qualite.json`, dont dépendent tous les livrables.

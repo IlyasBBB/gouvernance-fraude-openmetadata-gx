@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rejoue toute la chaîne, des données aux livrables. Prérequis : Docker, Python 3.12, Node.js, XeLaTeX (MiKTeX ou TeX Live), un fichier .env
+# Rejoue toute la chaîne, des données aux livrables. Prérequis : Docker, Python 3.12, XeLaTeX (MiKTeX ou TeX Live), un fichier .env
 # (copie de .env.example avec POSTGRES_PASSWORD et PSEUDO_HMAC_KEY remplis).
 # Usage (Git Bash ou Linux) : bash scripts/tout_lancer.sh
 set -euo pipefail
@@ -49,8 +49,6 @@ echo "6. Phase 2 : conditions de la phase 1, déploiement aux virements et au mo
 echo "7. Livrables"
 "$PY" src/captures/capturer.py
 "$PY" src/restitution/rapport.py
-(cd src/restitution && npm install --silent)   # pptxgenjs (présentation)
 "$PY" src/restitution/rapport_projet.py
-node src/restitution/support.js
 "$PY" -m pytest -q tests
 echo "Terminé."

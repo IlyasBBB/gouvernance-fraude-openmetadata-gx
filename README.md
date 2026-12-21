@@ -214,7 +214,7 @@ Les dossiers `livrables/`, `config/`, `sql/`, `src/`, `data/` et `gx/` ont chacu
 
 ## Lancer le projet
 
-Prérequis : Docker (6 Go de mémoire et 4 processeurs au moins), Python 3.12, Node.js, une distribution LaTeX avec XeLaTeX (MiKTeX ou TeX Live) et, sous Windows, Git Bash.
+Prérequis : Docker (6 Go de mémoire et 4 processeurs au moins), Python 3.12, une distribution LaTeX avec XeLaTeX (MiKTeX ou TeX Live) et, sous Windows, Git Bash.
 
 ```bash
 cp .env.example .env                 # renseigner POSTGRES_PASSWORD et PSEUDO_HMAC_KEY
@@ -224,7 +224,7 @@ python -m venv .venv
 bash scripts/tout_lancer.sh
 ```
 
-[`scripts/tout_lancer.sh`](scripts/tout_lancer.sh) démarre OpenMetadata et la base, génère et charge les données des trois phases, corrige, pseudonymise, ingère et documente le catalogue, exécute les trois notebooks, publie les modèles, prend les captures, produit le rapport, la note et la présentation, puis lance les tests. Le premier démarrage d'OpenMetadata télécharge plusieurs gigaoctets d'images. Interface : http://localhost:8585.
+[`scripts/tout_lancer.sh`](scripts/tout_lancer.sh) démarre OpenMetadata et la base, génère et charge les données des trois phases, corrige, pseudonymise, ingère et documente le catalogue, exécute les trois notebooks, publie les modèles, prend les captures, produit le rapport et la note, puis lance les tests. Le premier démarrage d'OpenMetadata télécharge plusieurs gigaoctets d'images. Interface : http://localhost:8585.
 
 ## Limites connues
 

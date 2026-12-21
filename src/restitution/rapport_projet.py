@@ -556,7 +556,7 @@ qualité de la phase 1.</p>
 {D.section("Ce qui est restitué, et où")}
 <p>Les résultats des contrôles sont publiés dans OpenMetadata sous forme de 16 cas de test (8 règles sur deux périmètres),
 nommés d'après leur règle par {code("src/qualite/nommer_cas_de_test.py")}. Tous les chiffres sont écrits par le notebook dans
-{code("livrables/score_qualite.json")} ; le rapport HTML destiné au COMEX, la présentation et ce rapport sont produits à partir
+{code("livrables/score_qualite.json")} ; le rapport HTML destiné au COMEX et ce rapport sont produits à partir
 de ce fichier, ce qui garantit les mêmes valeurs partout.</p>
 </section>"""
 
@@ -955,15 +955,15 @@ tests/       37 tests automatiques"""
 <h2>A. Définitions du glossaire</h2>
 <dl class="glossaire">{gl}</dl>
 <h2>B. Reproduire le projet</h2>
-<p>Il faut Docker (6&nbsp;Go de mémoire et 4 processeurs au moins), Python 3.12, Node.js, une distribution LaTeX avec XeLaTeX (MiKTeX ou TeX Live) et, sous Windows, Git Bash.</p>
+<p>Il faut Docker (6&nbsp;Go de mémoire et 4 processeurs au moins), Python 3.12, une distribution LaTeX avec XeLaTeX (MiKTeX ou TeX Live) et, sous Windows, Git Bash.</p>
 <pre>cp .env.example .env        # renseigner POSTGRES_PASSWORD et PSEUDO_HMAC_KEY
 python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements.txt
 .venv/Scripts/python -m playwright install chromium
 bash scripts/tout_lancer.sh</pre>
 <p>Le script démarre OpenMetadata et la base, génère et charge les données des trois phases, corrige, pseudonymise, ingère et
-documente le catalogue, exécute les trois notebooks, publie les modèles, puis produit les rapports, la présentation et les
-captures. Il se termine par les 37 tests automatiques.</p>
+documente le catalogue, exécute les trois notebooks, publie les modèles, puis prend les captures et produit les
+rapports. Il se termine par les 37 tests automatiques.</p>
 <h2>C. Organisation du dépôt</h2>
 <pre>{escape(structure)}</pre>
 </section>"""
